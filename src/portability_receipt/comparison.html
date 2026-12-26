@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8">
+<html lang="en" class="dark"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Regression Guard · Portability Receipt</title>
+<title>Revision Lens · Test comparison</title>
 <style>
 :root{color-scheme:light;--bg:#f8f9fa;--ink:#17232a;--sub:#52646f;--line:#d6dfe3;--accent:#066955;--bad:#b43221;--warn:#895005;--surface:white}
 :root.dark{color-scheme:dark;--bg:#11161a;--ink:#f1f5f7;--sub:#aabdc8;--line:#35434d;--accent:#61deba;--bad:#ff9382;--warn:#ffd080;--surface:#182127}
@@ -28,7 +28,7 @@ table,tbody,tr,td{display:block}tr{padding:12px;border-bottom:1px solid var(--li
 td{padding:4px 0;border:0}td:not(:first-child){display:flex;justify-content:space-between;gap:8px}
 td:not(:first-child):before{content:attr(data-label);color:var(--sub)}input{flex-basis:100%}}
 </style>
-<header><strong><span class="good">/✓</span> Portability Receipt</strong><button id="theme">Dark mode</button><button id="export">Export JSON</button></header>
+<header><strong><img alt="" src="data:image/png;base64,LOGO_DATA">Revision Lens</strong><button id="theme">Light mode</button><button id="export">↓ Export JSON</button></header>
 <main><section>
 <small id="range"></small><h1 id="title"></h1>
 <p id="info"></p><div id="strip" aria-hidden="true"></div><div id="stats"></div>
@@ -40,7 +40,7 @@ td:not(:first-child):before{content:attr(data-label);color:var(--sub)}input{flex
 <span id="count" aria-live="polite"></span></nav>
 <table><thead><tr><th>Test</th><th>Base</th><th>Head</th><th>Head’s own tests</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="empty" hidden>No matching tests.</p>
-<footer>Regression Guard · unittest <span id="trials"></span></footer></main>
+<footer>Portability Receipt <span id="trials"></span></footer></main>
 <script>
 const data=/*DATA*/;
 const byId=id=>document.getElementById(id);
@@ -50,7 +50,7 @@ const titles={passed:'Comparison passed',review:'Review the head tests',regressi
 byId('title').textContent=titles[data.verdict];
 byId('range').textContent='REGRESSION GUARD   /   '+data.base.slice(0,10)+' → '+data.head.slice(0,10);
 byId('info').textContent='Base and head use '+data.directory+' from '+data.suite.slice(0,10)+'. The third result uses the tests shipped with head.';
-byId('trials').textContent=data.trials+' trials per comparison';
+byId('trials').textContent=(data.runner||'unittest')+' · '+data.trials+' trials per comparison';
 byId('details').textContent=['base','head','suite','directory','pattern'].map(key=>key+'  '+data[key]).join('\n')+'\n'+JSON.stringify(data.status,null,2);
 if(data.bisect)byId('searchResult').textContent=data.bisect.blocked?'Search blocked at '+data.bisect.blocked:'First failing revision '+data.bisect.first_bad;
 const totals=[];
@@ -81,6 +81,12 @@ function render(){
      const cell=tr.insertCell();
      cell.dataset.label=labels[i];
      cell.textContent=row[key];
+     if(i===0){
+       const cut=row.test.lastIndexOf('::')>=0?row.test.lastIndexOf('::')+2:row.test.lastIndexOf('.')+1;
+       const scope=document.createElement('small');
+       scope.textContent=row.test.slice(0,cut).replace(/[:.]+$/,'');
+       cell.replaceChildren(scope,row.test.slice(cut));
+     }
      cell.className=i===0?'mono':colors[row[key].split(':')[0]]||'';
    });
  }

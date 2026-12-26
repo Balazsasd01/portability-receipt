@@ -14,9 +14,12 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={"width": width, "height": 920})
         page.goto(report.as_uri())
         assert page.locator("tbody tr").count() == len(data["rows"])
-        page.click("#theme")
         assert page.locator("html.dark").count()
-        page.select_option("#filter", "different")
+        page.click("#theme")
+        assert not page.locator("html.dark").count()
+        page.click("#filter-button")
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("Enter")
         changes = [
             r
             for r in data["rows"]

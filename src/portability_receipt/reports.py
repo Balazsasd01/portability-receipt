@@ -1,5 +1,6 @@
 """Portable artifacts and local integrations."""
 
+import base64
 import json
 import re
 from pathlib import Path
@@ -38,6 +39,19 @@ def load_profiles(path, builtins):
         raise InputError("Invalid probe JSON. See README for allowed keys.") from exc
 
 
+def offline_template(name):
+    root = Path(__file__).parent
+    template = (root / name).read_text(encoding="utf8")
+    logo = base64.b64encode((root / "logo.png").read_bytes()).decode("ascii")
+    css = (root / "lens.css").read_text(encoding="utf8")
+    script = (root / "lens.js").read_text(encoding="utf8")
+    return (
+        template.replace("LOGO_DATA", logo)
+        .replace("</style>", css + "</style>")
+        .replace("</script>", "\n" + script + "\n</script>")
+    )
+
+
 def save(report, out):
     out.mkdir(exist_ok=True, parents=True)
     records = out / "history"
@@ -70,7 +84,7 @@ def save(report, out):
                 history.append(prev)
         except (ValueError, AttributeError):
             continue
-    template = Path(__file__).with_name("dashboard.html").read_text(encoding="utf8")
+    template = offline_template("dashboard.html")
     payload = json.dumps(history, ensure_ascii=True).replace("<", r"\u003c")
     (out / "index.html").write_text(
         template.replace("/*HISTORY*/", payload), encoding="utf8"

@@ -29,7 +29,7 @@ metrics = ["psutil>=5.9"]
 mcp = ["mcp>=1.12,<2"]
 
 [tool.setuptools.package-data]
-portability_receipt = ["*.html", "*.png"]
+portability_receipt = ["*.html", "*.png", "*.css", "*.js"]
 
 [project.urls]
 Repository = "https://github.com/Balazsasd01/portability-receipt"

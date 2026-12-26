@@ -159,9 +159,9 @@ def compare(args, base, head, locate):
 
 def publish(result, html, summary):
     if html:
-        template = (
-            Path(__file__).with_name("comparison.html").read_text(encoding="utf8")
-        )
+        from .reports import offline_template
+
+        template = offline_template("comparison.html")
         payload = json.dumps(result, ensure_ascii=True).replace("<", r"\u003c")
         html.write_text(template.replace("/*DATA*/", payload), encoding="utf8")
     if summary:
