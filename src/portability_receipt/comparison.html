@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regression Guard · Portability Receipt</title>
+<style>
+:root{color-scheme:light;--bg:#f8f9fa;--ink:#17232a;--sub:#52646f;--line:#d6dfe3;--accent:#066955;--bad:#b43221;--warn:#895005;--surface:white}
+:root.dark{color-scheme:dark;--bg:#11161a;--ink:#f1f5f7;--sub:#aabdc8;--line:#35434d;--accent:#61deba;--bad:#ff9382;--warn:#ffd080;--surface:#182127}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui;margin:auto;max-width:1180px;padding:0 4vw 50px}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+strong{letter-spacing:-.4px}header strong{margin-right:auto;font-size:17px}
+code,.mono,small{font:13px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px 12px;max-width:100%;box-sizing:border-box}
+button,select{cursor:pointer}button:hover,:focus-visible{outline:2px solid var(--accent)}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-1.6px;line-height:1.15;margin:12px 0}
+p,small,footer,th,summary{color:var(--sub)}
+section{padding:30px 0}nav{margin:0 0 16px}input{flex:1;min-width:170px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;background:var(--surface)}
+td,th{padding:16px 12px;border-block:1px solid var(--line);overflow-wrap:anywhere}
+th{font-size:13px;font-weight:550}th:first-child{width:38%}
+.good{color:var(--accent)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+footer{justify-content:space-between;margin-top:18px}summary{cursor:pointer}
+#count{min-width:80px}#strip{display:flex;height:7px;gap:2px;margin:20px 0 10px}
+#strip span{background:currentColor}#strip .same{color:var(--line)}
+@media(max-width:750px){
+thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+table,tbody,tr,td{display:block}tr{padding:12px;border-bottom:1px solid var(--line)}
+td{padding:4px 0;border:0}td:not(:first-child){display:flex;justify-content:space-between;gap:8px}
+td:not(:first-child):before{content:attr(data-label);color:var(--sub)}input{flex-basis:100%}}
+</style>
+<header><strong><span class="good">/✓</span> Portability Receipt</strong><button id="theme">Dark mode</button><button id="export">Export JSON</button></header>
+<main><section>
+<small id="range"></small><h1 id="title"></h1>
+<p id="info"></p><div id="strip" aria-hidden="true"></div><div id="stats"></div>
+<p id="searchResult"></p>
+<details><summary>Revisions and run status</summary><pre style="white-space:pre-wrap"><code id="details"></code></pre></details>
+</section>
+<nav aria-label="Test filters"><input type="search" id="query" aria-label="Search tests" placeholder="Search test names">
+<select id="filter" aria-label="Show outcomes"><option value="">All outcomes</option><option value="different">Differences only</option><option value="hidden">Regression missed by head tests</option></select>
+<span id="count" aria-live="polite"></span></nav>
+<table><thead><tr><th>Test</th><th>Base</th><th>Head</th><th>Head’s own tests</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden>No matching tests.</p>
+<footer>Regression Guard · unittest <span id="trials"></span></footer></main>
+<script>
+const data=/*DATA*/;
+const byId=id=>document.getElementById(id);
+const missed=row=>row.change==='regression' && row.native==='pass';
+const colors={pass:'good',fixed:'good',regression:'bad',fail:'bad',uncertain:'warn',error:'warn',unchanged:'same'};
+const titles={passed:'Comparison passed',review:'Review the head tests',regression:'Regression detected',inconclusive:'Comparison inconclusive'};
+byId('title').textContent=titles[data.verdict];
+byId('range').textContent='REGRESSION GUARD   /   '+data.base.slice(0,10)+' → '+data.head.slice(0,10);
+byId('info').textContent='Base and head use '+data.directory+' from '+data.suite.slice(0,10)+'. The third result uses the tests shipped with head.';
+byId('trials').textContent=data.trials+' trials per comparison';
+byId('details').textContent=['base','head','suite','directory','pattern'].map(key=>key+'  '+data[key]).join('\n')+'\n'+JSON.stringify(data.status,null,2);
+if(data.bisect)byId('searchResult').textContent=data.bisect.blocked?'Search blocked at '+data.bisect.blocked:'First failing revision '+data.bisect.first_bad;
+const totals=[];
+for(const label of ['regression','fixed','uncertain','new','unchanged']){
+ const n=data.rows.filter(row=>row.change===label).length;
+ if(!n)continue;
+ totals.push(n+' '+(label==='regression' && n>1?'regressions':label));
+ byId('filter').add(new Option(label+' ('+n+')',label));
+ const bar=document.createElement('span');
+ bar.className=colors[label]||'warn';
+ bar.style.flex=n;
+ byId('strip').append(bar);
+}
+byId('stats').textContent=totals.join('   ·   ')||'No comparable results. Check run status.';
+const labels=[...document.querySelectorAll('th')].map(el=>el.textContent);
+function render(){
+ const mode=byId('filter').value;
+ const term=byId('query').value.toLowerCase();
+ const rows=byId('rows');
+ rows.replaceChildren();
+ for(const row of data.rows){
+   if(!row.test.toLowerCase().includes(term))continue;
+   if(mode==='hidden' && !missed(row))continue;
+   if(mode==='different' && row.change==='unchanged' && row.native===row.head)continue;
+   if(mode && !['different','hidden'].includes(mode) && row.change!==mode)continue;
+   const tr=rows.insertRow();
+   ['test','base','head','native','change'].forEach((key,i)=>{
+     const cell=tr.insertCell();
+     cell.dataset.label=labels[i];
+     cell.textContent=row[key];
+     cell.className=i===0?'mono':colors[row[key].split(':')[0]]||'';
+   });
+ }
+ byId('count').textContent=rows.children.length+' of '+data.rows.length;
+ byId('empty').hidden=rows.children.length>0;
+}
+byId('filter').onchange=byId('query').oninput=render;
+byId('theme').onclick=()=>{byId('theme').textContent=document.documentElement.classList.toggle('dark')?'Light mode':'Dark mode'};
+byId('export').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ link.download='comparison.json';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render();
+</script></html>

@@ -33,7 +33,17 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install . hypothesis
       - run: python checks/properties.py
+      - name: Compare baseline CLI tests against both revisions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          receipt-guard --base "$BASE" --head "$HEAD_SHA" --unittest tests --pattern test_cli.py --timeout 120 --html comparison.html --summary comparison.md --output comparison.json
+      - name: Show test differences
+        if: always() && hashFiles('comparison.md') != ''
+        run: cat comparison.md >> "$GITHUB_STEP_SUMMARY"
       - name: Compare compilation and Python test coverage signals
+        if: always()
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -42,5 +52,9 @@ jobs:
         if: always()
         with:
           name: regression-review
-          path: guard.json
+          path: |
+            guard.json
+            comparison.html
+            comparison.json
+            comparison.md
           retention-days: 7

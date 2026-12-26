@@ -234,18 +234,29 @@ def main():
     parser.add_argument("--timeout", type=float, default=30)
     parser.add_argument("--threshold", type=int, default=25)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--html", type=Path, help="Offline unittest comparison")
+    parser.add_argument("--summary", type=Path, help="Markdown unittest comparison")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.unittest and (args.command or args.compare_output or args.metrics):
         parser.error(
             "Use --unittest separately from command, output comparison and metrics"
         )
-    if not args.unittest and (args.suite_ref or args.pattern != "test*.py"):
-        parser.error("--suite-ref and --pattern require --unittest")
+    if not args.unittest and (
+        args.suite_ref or args.pattern != "test*.py" or args.html or args.summary
+    ):
+        parser.error("--suite-ref, --pattern, --html and --summary require --unittest")
+    outputs = [p.resolve() for p in (args.output, args.html, args.summary) if p]
+    if len(set(outputs)) != len(outputs):
+        parser.error("Use a different output path for each report format")
     if not 0 < args.timeout <= 600:
         parser.error("Expected a timeout greater than zero and at most 600 seconds")
     try:
         result = guard(args)
+        if args.html or args.summary:
+            from .frozen import publish
+
+            publish(result, args.html, args.summary)
         raw = json.dumps(result, indent=2)
         if args.output:
             args.output.write_text(raw, encoding="utf8")

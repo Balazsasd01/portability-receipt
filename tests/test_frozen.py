@@ -60,7 +60,18 @@ class FrozenTests(unittest.TestCase):
         bad = self.commit(10, "self.assertGreaterEqual(price, 0)")
         self.commit(20, "self.assertGreaterEqual(price, 0)")
         before = self.git("rev-parse", "HEAD")
-        report = self.guard(2, "--bisect")
+        report = self.guard(
+            2,
+            "--bisect",
+            "--html",
+            str(self.root / "result.html"),
+            "--summary",
+            str(self.root / "result.md"),
+        )
+        for filename in ("result.html", "result.md"):
+            artifact = self.root / filename
+            self.assertIn("test_delivery", artifact.read_text(encoding="utf8"))
+            artifact.unlink()
         self.assertEqual(report["rows"][0]["native"], "pass")
         self.assertEqual(report["rows"][0]["change"], "regression")
         self.assertEqual(report["bisect"]["first_bad"], bad)

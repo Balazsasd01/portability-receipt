@@ -1,5 +1,6 @@
 """Run in the snapshot interpreter. Send only test identities and outcomes."""
 import json
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -45,6 +46,7 @@ class Outcomes(unittest.TestResult):
 if __name__ == "__main__":
     root = Path.cwd()
     sys.path[:0] = [str(root / "src"), str(root)]
+    os.environ["PYTHONPATH"] = os.pathsep.join(sys.path[:2])
     suite = unittest.defaultTestLoader.discover(sys.argv[1], pattern=sys.argv[2])
     result = Outcomes()
     suite.run(result)

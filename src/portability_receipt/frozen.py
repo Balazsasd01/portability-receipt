@@ -1,6 +1,7 @@
 """Compare the same unittest suite across independent Git snapshots."""
 
 import json
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -93,6 +94,18 @@ def compare(args, base, head, locate):
                     "change": change,
                 }
             )
+        for name in sorted(
+            native["tests"].keys() - (old["tests"].keys() | new["tests"].keys())
+        ):
+            rows.append(
+                {
+                    "test": name,
+                    "base": "missing",
+                    "head": "missing",
+                    "native": native["tests"][name],
+                    "change": "new",
+                }
+            )
         verdict = "passed"
         if failures:
             verdict = "regression"
@@ -137,3 +150,43 @@ def compare(args, base, head, locate):
 
             result["bisect"] = locate(args.repo, base, head, check)
         return result
+
+
+def publish(result, html, summary):
+    if html:
+        template = (
+            Path(__file__).with_name("comparison.html").read_text(encoding="utf8")
+        )
+        payload = json.dumps(result, ensure_ascii=True).replace("<", r"\u003c")
+        html.write_text(template.replace("/*DATA*/", payload), encoding="utf8")
+    if summary:
+        lines = [
+            f"## Regression Guard · {result['verdict']}",
+            f"Base `{result['base'][:12]}` → head `{result['head'][:12]}` with tests from `{result['suite'][:12]}`",
+            "",
+            " · ".join(f"{key} **{value}**" for key, value in result["status"].items()),
+            "",
+        ]
+        changes = [
+            r
+            for r in result["rows"]
+            if r["change"] != "unchanged" or r["native"] != r["head"]
+        ]
+        lines.append(
+            f"Test IDs compared: {len(result['rows'])}. Differences: {len(changes)}."
+        )
+        if changes:
+            lines.extend(
+                [
+                    "",
+                    "| Test | Base | Head | Head’s own tests | Change |",
+                    "|---|---|---|---|---|",
+                ]
+            )
+            for row in changes[:50]:
+                cells = [
+                    re.sub(r"[^\w.:-]", "_", row[key])[:200]
+                    for key in ("test", "base", "head", "native", "change")
+                ]
+                lines.append("| " + " | ".join(f"`{item}`" for item in cells) + " |")
+        summary.write_text("\n".join(lines) + "\n", encoding="utf8")
