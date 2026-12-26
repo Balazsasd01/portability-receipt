@@ -51,6 +51,43 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(p.returncode, code, p.stderr)
         return json.loads(p.stdout)
 
+    def test_replay(self):
+        import zipfile
+
+        bundle = self.repo / "run.zip"
+
+        def replay(action, token):
+            return subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "portability_receipt.replay",
+                    action,
+                    str(bundle),
+                    "--repo",
+                    str(self.repo),
+                    "--profile",
+                    "spaces",
+                    "--",
+                    "{python}",
+                    "{repo}/test_app.py",
+                    token,
+                ],
+                capture_output=True,
+                check=False,
+                timeout=30,
+            )
+
+        p = replay("capture", "private-argument")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        with zipfile.ZipFile(bundle) as z:
+            self.assertEqual(set(z.namelist()), {"Dockerfile", "receipt.json"})
+            self.assertNotIn(b"private-argument", z.read("receipt.json"))
+        self.assertEqual(replay("run", "private-argument").returncode, 0)
+        self.assertIn(b"different command", replay("run", "changed").stderr)
+        self.commit("raise SystemExit(2)")
+        self.assertIn(b"recorded commit", replay("run", "private-argument").stderr)
+
     def test_bisect(self):
         self.commit("print(2)")
         first = self.commit("raise ValueError()")
