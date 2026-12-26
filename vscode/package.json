@@ -1,0 +1,47 @@
+{
+  "name": "revision-lens",
+  "displayName": "Revision Lens",
+  "publisher": "Balazsasd01",
+  "version": "0.3.0",
+  "description": "Compare a fixed pytest or unittest suite with Portability Receipt.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Balazsasd01/portability-receipt.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Testing"
+  ],
+  "main": "./extension.js",
+  "icon": "logo.png",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "revisionLens.compare",
+        "title": "Revision Lens: Compare Revisions"
+      },
+      {
+        "command": "revisionLens.open",
+        "title": "Revision Lens: Open Last Report"
+      }
+    ],
+    "configuration": {
+      "title": "Revision Lens",
+      "properties": {
+        "revisionLens.executable": {
+          "type": "string",
+          "default": "receipt-guard",
+          "description": "Absolute path to receipt-guard or its name on PATH."
+        }
+      }
+    }
+  }
+}

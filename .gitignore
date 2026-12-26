@@ -9,3 +9,6 @@ dist/
 .receipt/
 demo-report/
 .ruff_cache/
+
+.vscode-test/
+*.vsix
