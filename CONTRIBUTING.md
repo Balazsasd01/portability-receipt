@@ -1,5 +1,7 @@
 # Contributing
 
+See the [code of conduct](CODE_OF_CONDUCT.md) and [starter tasks](ROADMAP.md). For optional browser, MCP and generated-input checks follow the [verification log](docs/0.3/verification.md).
+
 We welcome reproducible portability bugs, new probe ideas, and small patches.
 
 1. Open an issue describing the baseline and the failing condition.

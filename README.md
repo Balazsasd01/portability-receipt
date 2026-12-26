@@ -1,5 +1,7 @@
 # Portability Receipt
 
+**0.3.0.dev0** · [Guard, replay and Python tools](docs/0.3/guide.md) · [Verification log](docs/0.3/verification.md) · [Roadmap](ROADMAP.md)
+
 Run the same command under small environment changes, inspect a failing Python frame, then test a proposed fix in a disposable copy. The original checkout stays untouched by the harness. Python 3.10+ and Git are required. The core runner has no third-party runtime dependencies.
 
 ## Try it in under a minute
@@ -63,7 +65,7 @@ The optional Ollama command sends only the bounded diagnostic brief to localhost
 {"mcpServers":{"receipt":{"command":"receipt-tools","args":["mcp","/absolute/path/to/report.json"]}}}
 ```
 
-The MCP server exposes summary and inspect_probe(profile). Both read only the configured report. Neither runs a project command. Treat diagnostic text as untrusted data. A short brief reduces context size by omitting logs and code. No token savings are guaranteed.
+The MCP server exposes summary, inspect_probe(profile) and regression_summary. They read only the configured report. Treat diagnostic text as untrusted data. A short brief reduces context size by omitting logs and code.
 
 ### CI and development
 
@@ -75,8 +77,4 @@ python -m unittest discover -s tests -v
 
 See SECURITY.md for trust limits. The source archive records earlier Linux testing. This import was checked locally on Windows with Python 3.14: installation, the unittest suite and the two-run demo. The POSIX-only timezone test is skipped on Windows. The workflow tests Python 3.10 and 3.12 on Linux, Windows and macOS; inspect its actual runs for hosted results. Contributions welcome under MIT.
 
-### Development direction
-
-The next step is Environment Replay: record a versioned probe configuration and rerun it against a chosen commit, with explicit handling of missing dependencies and platform differences. AI Regression Guard should compare real receipts before and after a proposed change and report inconclusive baselines separately from regressions.
-
-Dependency Time Machine and automatic Git bisect need reproducible installation and a stable pass/fail predicate first. VS Code integration and dashboard improvements should expose that evidence and let users inspect candidate patches. These are planned capabilities, not features of v0.2.0.
+The [development guide](docs/0.3/guide.md) covers the experimental commands and their separate exit codes. Generate a fresh demo to use the new dashboard. The bundled sample preserves the original 0.2 report.
