@@ -14,6 +14,7 @@ dependencies = []
 classifiers = ["Development Status :: 3 - Alpha", "Topic :: Software Development :: Testing", "Programming Language :: Python :: 3"]
 
 [project.scripts]
+receipt-project = "portability_receipt.project:main"
 receipt-replay = "portability_receipt.replay:main"
 receipt-guard = "portability_receipt.guard:main"
 receipt-tools = "portability_receipt.tools:main"
