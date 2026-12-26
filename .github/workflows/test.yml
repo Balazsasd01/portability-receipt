@@ -11,8 +11,35 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install . hypothesis
+      - run: python checks/properties.py
+      - name: Compare compilation and Python test coverage signals
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: receipt-guard --base "$BASE" --head "$HEAD_SHA" --repeat 3 --output guard.json -- "{python}" -m compileall -q src
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-review
+          path: guard.json
+          retention-days: 7

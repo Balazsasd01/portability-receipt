@@ -107,6 +107,19 @@ def serve(path):
             "after": select(result["repair"]) if result.get("repair") else None,
         }
 
+    @app.tool()
+    def regression_summary() -> dict:
+        """Return measured times and outcomes from the configured portability report."""
+        report = read(path)
+        return {
+            "commit": report["commit"],
+            "stable": report["stable_control"],
+            "probes": [
+                {key: c.get(key) for key in ("profile", "verdict", "duration_ms")}
+                for c in report["cases"]
+            ],
+        }
+
     app.run(transport="stdio")
 
 

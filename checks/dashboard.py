@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     for width in (390, 1280):
         page = browser.new_page(viewport={"width": width, "height": 900})
         errors = []
-        page.on("pageerror", lambda exc: errors.append(str(exc)))
+        page.on("pageerror", lambda exc, log=errors: log.append(str(exc)))
         page.goto(Path(sys.argv[1]).resolve().as_uri())
         assert page.locator("#times button").count() >= 7, errors
         page.select_option("#compare", "1")
