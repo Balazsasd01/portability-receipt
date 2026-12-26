@@ -1,0 +1,35 @@
+{
+  "schema": "receipt-suite/v1",
+  "base": "b91081447b68517081089aeb758628036fd79222",
+  "head": "c9e9698c70c8fe1ffe6e13158bb19a6251471b8b",
+  "suite": "c9e9698c70c8fe1ffe6e13158bb19a6251471b8b",
+  "directory": "tests",
+  "pattern": "test_modern_word_boundary.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "test_modern_word_boundary.ModernWordBoundaryTests.test_replacement_delimiters_are_budgeted_and_preserved",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "test_modern_word_boundary.ModernWordBoundaryTests.test_skipped_words_keep_the_existing_order_policy",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "test_modern_word_boundary.ModernWordBoundaryTests.test_replacement_delimiters_are_budgeted_and_preserved": "pass",
+    "test_modern_word_boundary.ModernWordBoundaryTests.test_skipped_words_keep_the_existing_order_policy": "pass"
+  }
+}

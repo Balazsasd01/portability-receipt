@@ -1,5 +1,13 @@
 # Windows verification for 0.3.0.dev0
 
+## Fixed suite comparisons
+
+At b418744 the source suite ran 34 tests on Windows with 33 passes and one timezone skip. The installed build with HTML and Markdown support repeated the same result. Comparing 5da8ab4 to b418744 with `--unittest tests --pattern test_cli.py --timeout 120` produced 15 passes and one skip on each side. All 16 test IDs agreed across both trials and the native suite.
+
+The [python-slugify reproduction](fixed-tests.md) exercised a failing assertion in a subtest. Edge at 390 and 1280 pixels passed the filter, empty search, theme and JSON round-trip checks on both reports via `python checks/comparison.py comparison.html` with a matching comparison.json alongside it.
+
+## Earlier development builds
+
 Local Windows, Python 3.14.6, Git 2.56.1. Counts include the POSIX timezone skip.
 
 The [first hosted development run](https://github.com/Balazsasd01/portability-receipt/actions/runs/51997031852) passed Linux but failed two working-directory checks on macOS 3.12. The runner now resolves its temporary root before substituting paths. Matrix jobs complete independently.

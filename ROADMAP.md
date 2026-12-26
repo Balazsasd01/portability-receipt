@@ -2,7 +2,7 @@
 
 The [0.3 development guide](docs/0.3/guide.md) lists commands available today. These are open tasks.
 
-1. Guard and debugging. Preserve a base test harness across revisions, match failure signatures during bisection, sample child processes and test editor hooks.
+1. Guard and debugging. Extend [fixed unittest comparisons](docs/0.3/fixed-tests.md) to pytest, distinguish separate assertions within a test, sample child processes and test editor hooks.
 2. Replay and isolation. Restore locked dependencies, test container builds with network disabled and resource limits, and scan exports for secrets.
 3. Dependencies. Add advisory and update checks, then JavaScript and TypeScript, Java, Rust and Go adapters.
 4. Context. Measure tokenizer-specific costs and expose the graph through MCP.

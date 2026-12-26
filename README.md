@@ -4,7 +4,18 @@
 
 Run the same command under small environment changes, inspect a failing Python frame, then test a proposed fix in a disposable copy. The original checkout stays untouched by the harness. Python 3.10+ and Git are required. The core runner has no third-party runtime dependencies.
 
-## Try it in under a minute
+## Did a change weaken the test that should catch it?
+
+Run the same committed Python tests against two revisions, then compare the results with the newer revision's own tests. Open `comparison.html` and choose **Regression missed by head tests** to find cases where the old assertion fails but the new test passes.
+
+```sh
+python -m pip install .
+receipt-guard --base HEAD~1 --unittest tests --pattern test_cli.py --timeout 120 --html comparison.html --output comparison.json
+```
+
+Use a trusted checkout with both revisions available. [Reproduce a python-slugify fix](docs/0.3/fixed-tests.md) or inspect the [recorded outcomes](docs/0.3/slugify.json).
+
+## Try the portability demo
 
 From a clone or the extracted source directory, build and install the package:
 

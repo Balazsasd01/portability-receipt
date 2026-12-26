@@ -1,5 +1,7 @@
 # Development guide for 0.3
 
+For changes that touch code and tests together, see [fixed unittest comparisons](fixed-tests.md). The command mode below runs the command supplied for each snapshot.
+
 Install from this checkout in an activated virtual environment. Use Python 3.10+ and Git.
 
 ```sh
