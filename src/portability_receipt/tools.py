@@ -13,6 +13,7 @@ def main():
     parser.add_argument("action", choices=["mcp", "explain", "brief"])
     parser.add_argument("path", type=Path)
     parser.add_argument("--model")
+    parser.add_argument("--stream", choices=["ollama", "lm-studio"])
     args = parser.parse_args()
     try:
         read(args.path)
@@ -20,6 +21,12 @@ def main():
             serve(args.path.resolve())
         elif args.action == "brief":
             print(brief(read(args.path)))
+        elif args.stream:
+            from .local import stream
+
+            for chunk in stream(args.path, args.stream, args.model):
+                print(chunk, end="", flush=True)
+            print()
         elif not args.model:
             parser.error("Specify --model for local generation")
         else:
