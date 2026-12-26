@@ -11,6 +11,7 @@ from pathlib import Path
 
 from . import __version__
 from .cli import PROFILES, InputError, execute, git, revision
+from .containers import inspect_image
 from .reports import save
 
 FILES = (
@@ -50,6 +51,7 @@ def replay(args):
     if not cmd:
         raise InputError("Supply the trusted command after --")
     digest = hashlib.sha256(json.dumps(cmd).encode()).hexdigest()
+    image = inspect_image(args.docker) if args.docker else None
     if args.action == "capture":
         sha = revision(args.repo, args.ref)
         spec = {
@@ -71,6 +73,8 @@ def replay(args):
             ),
             "command_hash": digest,
             "environment": metadata(args.repo, sha),
+            "docker": image,
+            "timeout": args.timeout,
             "compare": args.compare_output,
         }
     else:
@@ -94,21 +98,37 @@ def replay(args):
         sha = revision(args.repo, args.ref)
         if sha != spec.get("commit"):
             raise InputError("Explicitly select the recorded commit with --ref")
-        if metadata(args.repo, sha) != spec.get("environment"):
+        if image != spec.get("docker"):
+            raise InputError("Use the recorded Docker image with --docker")
+        current = metadata(args.repo, sha)
+        fields = ("inputs", "tool") if image else current.keys()
+        if any(current[k] != spec.get("environment", {}).get(k) for k in fields):
             raise InputError(
                 "Platform, Python, tool version or dependency inputs changed"
             )
     report = execute(
-        args.repo, sha, cmd, spec["profiles"], args.timeout, spec["compare"]
+        args.repo,
+        sha,
+        cmd,
+        spec["profiles"],
+        args.timeout,
+        spec["compare"],
+        image=image["id"] if image else None,
     )
+    if image:
+        report["platform"] = "linux/" + image["arch"]
+        report["docker"] = image
     if args.action == "capture":
         spec["verdicts"] = [c["verdict"] for c in report["cases"]]
         with zipfile.ZipFile(args.bundle, "x") as z:
             z.writestr("receipt.json", json.dumps(spec, indent=2))
-            z.writestr(
-                "Dockerfile",
-                f"FROM python:{platform.python_version()}-slim\nWORKDIR /work\nENV PYTHONNOUSERSITE=1 PYTHONUTF8=1 PYTHONHASHSEED=0 LC_ALL=C TZ=UTC\nUSER 65534:65534\n",
-            )
+            if image:
+                z.writestr("image.json", json.dumps(image))
+            else:
+                z.writestr(
+                    "Dockerfile",
+                    f"FROM python:{platform.python_version()}-slim\nWORKDIR /work\nENV PYTHONNOUSERSITE=1 PYTHONUTF8=1 PYTHONHASHSEED=0 LC_ALL=C TZ=UTC\nUSER 65534:65534\n",
+                )
     if args.output:
         save(report, args.output)
     actual = [c["verdict"] for c in report["cases"]]
@@ -132,6 +152,9 @@ def main():
     parser.add_argument("action", choices=["capture", "run"])
     parser.add_argument("bundle", type=Path)
     parser.add_argument("--ref", default="HEAD")
+    parser.add_argument(
+        "--docker", metavar="IMAGE", help="Run in a pre-pulled Linux Python image"
+    )
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--profile", choices=PROFILES, action="append")
     parser.add_argument("--compare-output", action="store_true")

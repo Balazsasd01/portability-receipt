@@ -158,7 +158,18 @@ def digest(stream):
     return {"sha256": h.hexdigest(), "bytes": size}
 
 
-def run_case(archive, work, profile, command, timeout, patch=None, custom=None, measure=False, suite=None):
+def run_case(
+    archive,
+    work,
+    profile,
+    command,
+    timeout,
+    patch=None,
+    custom=None,
+    measure=False,
+    suite=None,
+    image=None,
+):
     work.mkdir()
     checkout, cwd, env = plan(work, profile)
     unpack(archive, checkout)
@@ -176,6 +187,11 @@ def run_case(archive, work, profile, command, timeout, patch=None, custom=None, 
         arg.replace("{repo}", str(checkout)).replace("{python}", sys.executable)
         for arg in command
     ]
+    if image:
+        from .containers import invocation
+
+        container, args = invocation(image, work, cwd, checkout, env, command)
+        env = None
     started = time.monotonic()
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
         try:
@@ -198,6 +214,8 @@ def run_case(archive, work, profile, command, timeout, patch=None, custom=None, 
                 metrics = sample(proc, started + timeout)
             code = proc.wait(timeout=max(0, started + timeout - time.monotonic()))
             status = "passed" if code == 0 else "failed"
+            if image and code in (125, 126, 127):
+                raise InputError("Docker failed to start the image or command")
         except subprocess.TimeoutExpired:
             if os.name != "nt":
                 try:
@@ -207,6 +225,10 @@ def run_case(archive, work, profile, command, timeout, patch=None, custom=None, 
             else:
                 proc.kill()
             proc.wait()
+            if image:
+                from .containers import cleanup
+
+                cleanup(container)
             code, status = None, "timeout"
         # Clean up descendants in the original POSIX process group. This is not a sandbox.
         if os.name != "nt":
@@ -250,6 +272,7 @@ def execute(
     repair=False,
     custom=None,
     measure=False,
+    image=None,
 ):
     custom = custom or {}
     if not command:
@@ -270,7 +293,17 @@ def execute(
         def fresh(profile, patch=None):
             if work.exists():
                 shutil.rmtree(work)
-            return run_case(saved, work, profile, command, timeout, patch, custom, measure)
+            return run_case(
+                saved,
+                work,
+                profile,
+                command,
+                timeout,
+                patch,
+                custom,
+                measure,
+                image=image,
+            )
 
         def matrix(patch=None):
             def run(name):
@@ -279,7 +312,7 @@ def execute(
             baseline = run("baseline")
             cases = []
             for profile in profiles:
-                if profile == "timezone" and os.name == "nt":
+                if profile == "timezone" and os.name == "nt" and not image:
                     cases.append(
                         {
                             "profile": profile,
