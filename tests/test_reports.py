@@ -25,7 +25,7 @@ class ReportTests(unittest.TestCase):
             ["git", "-C", str(self.root), *args], check=True, capture_output=True
         )
 
-    def scan(self, expression='Path("data.csv")', extra="", repair=True):
+    def scan(self, expression='Path("data.csv")', extra="", repair=True, compare=False):
         (self.root / "data.csv").write_text("2")
         (self.root / "test.py").write_text(
             "from pathlib import Path\n# </script>\nassert "
@@ -43,6 +43,7 @@ class ReportTests(unittest.TestCase):
             ["external-cwd", "ascii-stdio"],
             5,
             repair=repair,
+            compare_output=compare,
         )
 
     def test_patch_applies(self):
@@ -53,6 +54,13 @@ class ReportTests(unittest.TestCase):
         save(r, self.out)
         self.git("apply", "--check", "report/candidate.patch")
         self.git("diff", "--exit-code", "test.py")
+
+    def test_patch_must_preserve_original_output(self):
+        report = self.scan(
+            extra="print(Path(__file__).read_text().count('resolve'))\n", compare=True
+        )
+        self.assertTrue(report["repair"]["stable_control"])
+        self.assertEqual(report["repair"]["status"], "needs-review")
 
     def test_partial(self):
         self.assertEqual(

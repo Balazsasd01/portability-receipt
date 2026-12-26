@@ -311,7 +311,11 @@ def execute(
                 ):
                     continue
                 post, checks, end, stable = matrix(patch)
-                clean = stable and all(x["verdict"] == "passed" for x in checks)
+                clean = (
+                    stable
+                    and evaluate(baseline, post, compare_output) == "passed"
+                    and all(x["verdict"] == "passed" for x in checks)
+                )
                 candidate = {
                     "status": "verified" if clean else "needs-review",
                     "diff": patch[2],
