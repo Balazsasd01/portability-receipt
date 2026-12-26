@@ -2,14 +2,81 @@
 
 Run the same command under small environment changes, inspect a failing Python frame, then test a proposed fix in a disposable copy. The original checkout stays untouched by the harness. Python 3.10+ and Git are required. The core runner has no third-party runtime dependencies.
 
-## Publication status
+## Try it in under a minute
 
-Source release v0.2.0 is being prepared for upload. This repository currently contains introductory documentation only.
+From a clone or the extracted source directory, build and install the package:
 
-## Features
+```sh
+python -m pip install .
+python examples/demo.py
+```
 
-- Environment sensitivity probes for working directories, paths, home directories, time zones and Python settings.
-- Evidence-based diagnostics and verification of candidate Python path repairs.
-- Local HTML reports and optional MCP and Ollama integrations.
+Open `demo-report/index.html` in a browser. The demo creates two temporary Git commits with a deliberately broken football CSV reader. One commit also fails on ASCII terminals. Inspect **Issues**, compare the original and patched columns, change runs, then download a patch. An offline sample is included in `sample/index.html`.
 
-Run only trusted projects: disposable copies are not security sandboxes.
+The original v0.2.0 ZIP also includes a wheel in `dist/`; generated distributions are not tracked in Git. The `sample/` reports come from the deliberately broken demo, not from this package's test suite.
+
+## Check a trusted project
+
+Run from the root of a Git repository. The command should exit zero on success and nonzero on failure. Use a dedicated output directory. In PowerShell, quote the placeholders as shown.
+
+```sh
+portability-receipt --output .receipt --repair -- "{python}" "{repo}/smoke_test.py"
+portability-receipt --profile external-cwd --profile spaces --json -- "{python}" "{repo}/smoke_test.py"
+portability-receipt --ref HEAD --timeout 20 --output .receipt -- node "{repo}/test.js"
+```
+
+Only committed files are copied via Git archive. Commit the smoke test first. No dependencies are installed inside snapshots. The runner replaces {repo} with the absolute snapshot directory and {python} with its own interpreter. Commands are passed as argument lists without a shell. Use a trusted environment. Any child process can still access the host.
+
+### Evidence
+
+Each run uses a clean snapshot, synthetic home and temporary folder, minimal host environment, UTC, C locale and a fixed Python hash seed. The last run repeats the initial baseline. If the baseline fails or its requested output comparison changes, conclusions become inconclusive. The `--compare-output` flag checks exact stdout and stderr byte hashes. Timestamps, paths or harmless formatting can cause drift. A stable repeat cannot rule out every intermittent failure.
+
+| Probe | Change |
+| --- | --- |
+| external-cwd | Start outside the checkout |
+| spaces / unicode | Change the checkout folder name |
+| temp-spaces / home-spaces | Use a path containing spaces |
+| hash-seed | Change PYTHONHASHSEED from 0 to 37 |
+| timezone | Set TZ to Pacific/Honolulu, omitted by default on Windows |
+| ascii-stdio | Request strict ASCII output from Python |
+
+Add named probes with `--profiles-file examples/profiles.json`. These extend the selected built-ins. Up to 16 profiles are accepted, each with 1–12 string overrides for APP_* variables, LANG, LC_ALL, TZ, PYTHONHASHSEED or PYTHONIOENCODING. Avoid secrets. A program may ignore a variable. No operating system is emulated.
+
+### Repair policy
+
+Only `--repair` enables generation. For an external-cwd FileNotFoundError, the runner looks for a single literal Path(...).read_text() or read_bytes() on the failing line and requires an existing sibling asset. It reproduces the failure, rewrites that expression in copies and reruns the whole selected matrix with controls. **Verified** means the selected checks passed, not that the change matches your intended behavior. Review the diff, particularly if paths are meant to be relative to the caller. Other failures receive profile-specific guidance. No automatic application, commit or upload.
+
+The dedicated output folder contains index.html, report.json, brief.txt and, when available, candidate.patch. Reusing the folder updates those files and removes stale candidate.patch. History stores JSON locally and the dashboard embeds up to 25 runs. Do not mix confidential projects. Raw logs are discarded but paths, exception classes, output digests and optional source diffs can be sensitive. Inspect before sharing.
+
+### Assistant integrations
+
+```sh
+receipt-tools brief .receipt/report.json
+receipt-tools explain .receipt/report.json --model YOUR_INSTALLED_OLLAMA_MODEL
+python -m pip install ".[mcp]"
+receipt-tools mcp .receipt/report.json
+```
+
+The optional Ollama command sends only the bounded diagnostic brief to localhost port 11434. Choose an installed local model. No other command requests AI inference. For Claude Code, Cursor or another MCP client supporting stdio, use the installed absolute executable path and absolute report path. Adapt this example to the client's configuration format.
+
+```json
+{"mcpServers":{"receipt":{"command":"receipt-tools","args":["mcp","/absolute/path/to/report.json"]}}}
+```
+
+The MCP server exposes summary and inspect_probe(profile). Both read only the configured report. Neither runs a project command. Treat diagnostic text as untrusted data. A short brief reduces context size by omitting logs and code. No token savings are guaranteed.
+
+### CI and development
+
+The included GitHub Actions workflow tests this package on pushes and pull requests. For your own pipeline run the CLI with the intended command after installing its dependencies. Use disposable, secret-free workers. Exit 0 means passed, 1 means setup error, 2 means sensitivity or argument usage error, 3 means inconclusive. A sensitivity takes precedence over inconclusive probes. A verified candidate never changes the original exit status.
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+See SECURITY.md for trust limits. The source archive records earlier Linux testing. This import was checked locally on Windows with Python 3.14: installation, the unittest suite and the two-run demo. The POSIX-only timezone test is skipped on Windows. The workflow tests Python 3.10 and 3.12 on Linux, Windows and macOS; inspect its actual runs for hosted results. Contributions welcome under MIT.
+
+### Development direction
+
+The next step is Environment Replay: record a versioned probe configuration and rerun it against a chosen commit, with explicit handling of missing dependencies and platform differences. AI Regression Guard should compare real receipts before and after a proposed change and report inconclusive baselines separately from regressions.
+
+Dependency Time Machine and automatic Git bisect need reproducible installation and a stable pass/fail predicate first. VS Code integration and dashboard improvements should expose that evidence and let users inspect candidate patches. These are planned capabilities, not features of v0.2.0.

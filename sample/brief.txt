@@ -1,0 +1,5 @@
+Commit d6f3ff06f014a9d937c2f6953dae9f3aeb73c774 on linux | sensitive
+Stable baseline: True
+external-cwd / sensitive / FileNotFoundError league.py:4
+Resolve bundled assets relative to their module. Keep user-supplied paths relative to the caller.
+Candidate patch: verified

@@ -1,0 +1,9 @@
+--- a/league.py
++++ b/league.py
+@@ -2,5 +2,5 @@
+ 
+ def read_teams():
+-    return Path("teams.csv").read_text(encoding="utf-8")
++    return (Path(__file__).resolve().parent / Path("teams.csv")).read_text(encoding="utf-8")
+ 
+ assert "Budapest,2" in read_teams()

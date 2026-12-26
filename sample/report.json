@@ -1,0 +1,337 @@
+{
+  "timestamp": "2026-12-26T18:45:39+00:00",
+  "repair": {
+    "status": "verified",
+    "diff": "--- a/league.py\n+++ b/league.py\n@@ -2,5 +2,5 @@\n \n def read_teams():\n-    return Path(\"teams.csv\").read_text(encoding=\"utf-8\")\n+    return (Path(__file__).resolve().parent / Path(\"teams.csv\")).read_text(encoding=\"utf-8\")\n \n assert \"Budapest,2\" in read_teams()\n",
+    "cases": [
+      {
+        "profile": "ascii-stdio",
+        "status": "passed",
+        "exit_code": 0,
+        "duration_ms": 65,
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "verdict": "passed",
+        "hint": "Choose an explicit output encoding or handle terminals that cannot display Unicode."
+      },
+      {
+        "profile": "temp-spaces",
+        "status": "passed",
+        "exit_code": 0,
+        "duration_ms": 32,
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "verdict": "passed",
+        "hint": "Pass temporary paths as single arguments and avoid splitting paths on whitespace."
+      },
+      {
+        "profile": "spaces",
+        "status": "passed",
+        "exit_code": 0,
+        "duration_ms": 32,
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "verdict": "passed",
+        "hint": "Pass paths as individual arguments. Look for split() or a shell command assembled from text."
+      },
+      {
+        "profile": "unicode",
+        "status": "passed",
+        "exit_code": 0,
+        "duration_ms": 32,
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "verdict": "passed",
+        "hint": "Check for ASCII conversions. Keep paths as Unicode strings and use explicit file encodings."
+      },
+      {
+        "profile": "external-cwd",
+        "status": "passed",
+        "exit_code": 0,
+        "duration_ms": 65,
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "verdict": "passed",
+        "hint": "Resolve bundled assets relative to their module. Keep user-supplied paths relative to the caller."
+      },
+      {
+        "profile": "home-spaces",
+        "status": "passed",
+        "exit_code": 0,
+        "duration_ms": 33,
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "verdict": "passed",
+        "hint": "Check command construction and handling of paths under the user home."
+      },
+      {
+        "profile": "hash-seed",
+        "status": "passed",
+        "exit_code": 0,
+        "duration_ms": 66,
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "verdict": "passed",
+        "hint": "Sort unordered collections before serializing them. Avoid using hash() as a persistent identifier."
+      },
+      {
+        "profile": "timezone",
+        "status": "passed",
+        "exit_code": 0,
+        "duration_ms": 32,
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "verdict": "passed",
+        "hint": "Specify a time zone when converting timestamps and check date boundaries."
+      }
+    ],
+    "stable_control": true,
+    "baseline": {
+      "profile": "baseline",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 64,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "control_repeat": {
+      "profile": "baseline",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 32,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  },
+  "schema": "portability-receipt/v1",
+  "tool_version": "0.2.0",
+  "commit": "d6f3ff06f014a9d937c2f6953dae9f3aeb73c774",
+  "platform": "linux",
+  "compare_output": false,
+  "baseline": {
+    "profile": "baseline",
+    "status": "passed",
+    "exit_code": 0,
+    "duration_ms": 32,
+    "stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "control_repeat": {
+    "profile": "baseline",
+    "status": "passed",
+    "exit_code": 0,
+    "duration_ms": 64,
+    "stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "stable_control": true,
+  "cases": [
+    {
+      "profile": "ascii-stdio",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 32,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "verdict": "passed",
+      "hint": "Choose an explicit output encoding or handle terminals that cannot display Unicode."
+    },
+    {
+      "profile": "temp-spaces",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 64,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "verdict": "passed",
+      "hint": "Pass temporary paths as single arguments and avoid splitting paths on whitespace."
+    },
+    {
+      "profile": "spaces",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 32,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "verdict": "passed",
+      "hint": "Pass paths as individual arguments. Look for split() or a shell command assembled from text."
+    },
+    {
+      "profile": "unicode",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 32,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "verdict": "passed",
+      "hint": "Check for ASCII conversions. Keep paths as Unicode strings and use explicit file encodings."
+    },
+    {
+      "profile": "external-cwd",
+      "status": "failed",
+      "exit_code": 1,
+      "duration_ms": 65,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "sha256": "8cb167d541a9afeb61ca6d0e2bb3bdd5f583aa5b6240cec65ed1e36c95ccad40",
+        "bytes": 960
+      },
+      "diagnostic": {
+        "error": "FileNotFoundError",
+        "file": "league.py",
+        "line": 4
+      },
+      "verdict": "sensitive",
+      "hint": "Resolve bundled assets relative to their module. Keep user-supplied paths relative to the caller."
+    },
+    {
+      "profile": "home-spaces",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 32,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "verdict": "passed",
+      "hint": "Check command construction and handling of paths under the user home."
+    },
+    {
+      "profile": "hash-seed",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 64,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "verdict": "passed",
+      "hint": "Sort unordered collections before serializing them. Avoid using hash() as a persistent identifier."
+    },
+    {
+      "profile": "timezone",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 67,
+      "stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "verdict": "passed",
+      "hint": "Specify a time zone when converting timestamps and check date boundaries."
+    }
+  ],
+  "verdict": "sensitive",
+  "note": "Clean committed Git snapshots; no raw output or environment values included. Not a security sandbox."
+}
