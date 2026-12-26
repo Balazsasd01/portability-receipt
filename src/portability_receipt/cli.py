@@ -252,7 +252,9 @@ def execute(
         raise InputError("Timeout must be between 0 and 600 seconds.")
     sha = revision(repo, ref)
     with tempfile.TemporaryDirectory(prefix="portability-") as dirname:
-        folder = Path(dirname)
+        # macOS can expose /var via /private/var in the child's getcwd().
+        # Pass the same physical path to the command and its working directory.
+        folder = Path(dirname).resolve()
         saved = folder / "snapshot.tar"
         archive_commit(repo, sha, saved)
         # Reuse the same absolute root, but reconstruct it before every run.

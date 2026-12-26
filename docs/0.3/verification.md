@@ -2,6 +2,8 @@
 
 Local Windows, Python 3.14.6, Git 2.56.1. Counts include the POSIX timezone skip.
 
+The [first hosted development run](https://github.com/Balazsasd01/portability-receipt/actions/runs/51997031852) passed Linux but failed two working-directory checks on macOS 3.12. The runner now resolves its temporary root before substituting paths. Matrix jobs complete independently.
+
 | Stage | unittest results |
 |---|---|
 | Imported baseline | 22 passed, 1 skipped |
