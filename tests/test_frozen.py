@@ -1,0 +1,83 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+class FrozenTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.git("init", "-q")
+        self.git("config", "user.name", "Test")
+        self.git("config", "user.email", "test@example.invalid")
+        (self.root / "tests").mkdir()
+        (self.root / "src").mkdir()
+        self.base = self.commit(0, "self.assertEqual(price, 0)")
+
+    def git(self, *args):
+        return (
+            subprocess.check_output(["git", "-C", str(self.root), *args])
+            .decode()
+            .strip()
+        )
+
+    def commit(self, value, assertion):
+        (self.root / "src" / "shipping.py").write_text(f"price = {value}\n")
+        (self.root / "tests" / "test_price.py").write_text(
+            "import unittest\nfrom shipping import price\nclass Pricing(unittest.TestCase):\n"
+            f"    def test_delivery(self):\n        {assertion}\n"
+        )
+        self.git("add", ".")
+        self.git("commit", "-qm", "fixture")
+        return self.git("rev-parse", "HEAD")
+
+    def guard(self, code, *extra):
+        p = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "portability_receipt.guard",
+                "--repo",
+                str(self.root),
+                "--base",
+                self.base,
+                "--unittest",
+                "tests",
+                *extra,
+            ],
+            capture_output=True,
+            check=False,
+            timeout=60,
+        )
+        self.assertEqual(p.returncode, code, p.stderr or p.stdout)
+        return json.loads(p.stdout)
+
+    def test_hidden_regression_and_first_bad_commit(self):
+        bad = self.commit(10, "self.assertGreaterEqual(price, 0)")
+        self.commit(20, "self.assertGreaterEqual(price, 0)")
+        before = self.git("rev-parse", "HEAD")
+        report = self.guard(2, "--bisect")
+        self.assertEqual(report["rows"][0]["native"], "pass")
+        self.assertEqual(report["rows"][0]["change"], "regression")
+        self.assertEqual(report["bisect"]["first_bad"], bad)
+        self.assertEqual(self.git("rev-parse", "HEAD"), before)
+        self.assertFalse(self.git("status", "--porcelain"))
+
+    def test_unrelated_error_blocks_bisection(self):
+        middle = self.commit("missing_name", "pass")
+        self.commit(1, "pass")
+        self.assertEqual(self.guard(2, "--bisect")["bisect"], {"blocked": middle})
+
+    def test_empty_selection(self):
+        self.assertEqual(
+            self.guard(3, "--pattern", "no_match.py")["status"]["base"], "empty"
+        )
+
+    def test_removed_test(self):
+        self.git("rm", "tests/test_price.py")
+        self.git("commit", "-qm", "delete")
+        self.assertEqual(self.guard(4)["rows"][0]["native"], "missing")

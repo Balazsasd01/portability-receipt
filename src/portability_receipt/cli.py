@@ -158,10 +158,16 @@ def digest(stream):
     return {"sha256": h.hexdigest(), "bytes": size}
 
 
-def run_case(archive, work, profile, command, timeout, patch=None, custom=None, measure=False):
+def run_case(archive, work, profile, command, timeout, patch=None, custom=None, measure=False, suite=None):
     work.mkdir()
     checkout, cwd, env = plan(work, profile)
     unpack(archive, checkout)
+    if suite:
+        source, relative = suite
+        destination = checkout / relative
+        if destination.is_dir():
+            shutil.rmtree(destination)
+        shutil.copytree(source, destination)
     if custom:
         env.update(custom.get(profile, {}))
     if patch:

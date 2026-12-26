@@ -121,6 +121,10 @@ def locate(repo, good, bad, check):
 def guard(args):
     repo = args.repo
     base, head = [revision(repo, ref) for ref in (args.base, args.head)]
+    if args.unittest:
+        from .frozen import compare
+
+        return compare(args, base, head, locate)
     if args.metrics:
         import psutil
 
@@ -213,6 +217,17 @@ def main():
     parser.add_argument("--base", required=True)
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--bisect", action="store_true")
+    parser.add_argument(
+        "--unittest",
+        metavar="TEST_DIR",
+        help="Run a fixed test directory against both revisions",
+    )
+    parser.add_argument(
+        "--suite-ref", help="Commit providing the fixed tests (default base)"
+    )
+    parser.add_argument(
+        "--pattern", default="test*.py", help="unittest discovery pattern"
+    )
     parser.add_argument("--metrics", action="store_true")
     parser.add_argument("--compare-output", action="store_true")
     parser.add_argument("--repeat", type=int, choices=range(1, 11), default=1)
@@ -221,6 +236,14 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.unittest and (args.command or args.compare_output or args.metrics):
+        parser.error(
+            "Use --unittest separately from command, output comparison and metrics"
+        )
+    if not args.unittest and (args.suite_ref or args.pattern != "test*.py"):
+        parser.error("--suite-ref and --pattern require --unittest")
+    if not 0 < args.timeout <= 600:
+        parser.error("Expected a timeout greater than zero and at most 600 seconds")
     try:
         result = guard(args)
         raw = json.dumps(result, indent=2)
