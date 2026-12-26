@@ -14,6 +14,7 @@ dependencies = []
 classifiers = ["Development Status :: 3 - Alpha", "Topic :: Software Development :: Testing", "Programming Language :: Python :: 3"]
 
 [project.scripts]
+receipt-guard = "portability_receipt.guard:main"
 receipt-tools = "portability_receipt.tools:main"
 portability-receipt = "portability_receipt.cli:main"
 
@@ -21,6 +22,7 @@ portability-receipt = "portability_receipt.cli:main"
 where = ["src"]
 
 [project.optional-dependencies]
+metrics = ["psutil>=5.9"]
 mcp = ["mcp>=1.12,<2"]
 
 [tool.setuptools.package-data]

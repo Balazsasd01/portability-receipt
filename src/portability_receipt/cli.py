@@ -158,7 +158,7 @@ def digest(stream):
     return {"sha256": h.hexdigest(), "bytes": size}
 
 
-def run_case(archive, work, profile, command, timeout, patch=None, custom=None):
+def run_case(archive, work, profile, command, timeout, patch=None, custom=None, measure=False):
     work.mkdir()
     checkout, cwd, env = plan(work, profile)
     unpack(archive, checkout)
@@ -185,7 +185,12 @@ def run_case(archive, work, profile, command, timeout, patch=None, custom=None):
         except OSError:
             return {"profile": profile, "status": "launch-error", "exit_code": None}
         try:
-            code = proc.wait(timeout=timeout)
+            metrics = {}
+            if measure:
+                from .guard import sample
+
+                metrics = sample(proc, started + timeout)
+            code = proc.wait(timeout=max(0, started + timeout - time.monotonic()))
             status = "passed" if code == 0 else "failed"
         except subprocess.TimeoutExpired:
             if os.name != "nt":
@@ -208,6 +213,7 @@ def run_case(archive, work, profile, command, timeout, patch=None, custom=None):
             "status": status,
             "exit_code": code,
             "duration_ms": round((time.monotonic() - started) * 1000),
+            **metrics,
             "stdout": digest(out),
             "stderr": digest(err),
             **({"diagnostic": diagnose(err, checkout)} if status == "failed" else {}),
@@ -237,6 +243,7 @@ def execute(
     compare_output=False,
     repair=False,
     custom=None,
+    measure=False,
 ):
     custom = custom or {}
     if not command:
@@ -255,7 +262,7 @@ def execute(
         def fresh(profile, patch=None):
             if work.exists():
                 shutil.rmtree(work)
-            return run_case(saved, work, profile, command, timeout, patch, custom)
+            return run_case(saved, work, profile, command, timeout, patch, custom, measure)
 
         def matrix(patch=None):
             def run(name):

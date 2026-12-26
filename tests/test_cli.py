@@ -139,7 +139,11 @@ class MatrixTests(unittest.TestCase):
     def test_cli_exit_codes_and_saved_report(self):
         fixtures = [
             ("pass\n", 0, "passed"),
-            ("from pathlib import Path\nassert Path.cwd() == Path(__file__).parent\n", 2, "sensitive"),
+            (
+                "from pathlib import Path\nassert Path.cwd() == Path(__file__).parent\n",
+                2,
+                "sensitive",
+            ),
             ("raise SystemExit(4)\n", 3, "inconclusive"),
         ]
         for script, expected_code, verdict in fixtures:
@@ -147,24 +151,54 @@ class MatrixTests(unittest.TestCase):
                 self.commit(script)
                 output = self.repo / "receipt"
                 result = subprocess.run(
-                    [sys.executable, "-m", "portability_receipt", "--repo", str(self.repo),
-                     "--profile", "external-cwd", "--output", str(output), "--json",
-                     "--", "{python}", "{repo}/smoke.py"],
-                    capture_output=True, text=True, timeout=30,
+                    [
+                        sys.executable,
+                        "-m",
+                        "portability_receipt",
+                        "--repo",
+                        str(self.repo),
+                        "--profile",
+                        "external-cwd",
+                        "--output",
+                        str(output),
+                        "--json",
+                        "--",
+                        "{python}",
+                        "{repo}/smoke.py",
+                    ],
+                    check=False,
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
                 )
                 self.assertEqual(result.returncode, expected_code, result.stderr)
                 report = json.loads(result.stdout)
                 self.assertEqual(report["verdict"], verdict)
-                self.assertEqual(json.loads((output / "report.json").read_text()), report)
+                self.assertEqual(
+                    json.loads((output / "report.json").read_text()), report
+                )
                 self.assertTrue((output / "index.html").is_file())
                 self.assertTrue((output / "brief.txt").is_file())
 
     def test_cli_setup_error(self):
         self.commit("pass\n")
         result = subprocess.run(
-            [sys.executable, "-m", "portability_receipt", "--repo", str(self.repo),
-             "--ref", "missing", "--", "{python}", "{repo}/smoke.py"],
-            capture_output=True, text=True, timeout=30,
+            [
+                sys.executable,
+                "-m",
+                "portability_receipt",
+                "--repo",
+                str(self.repo),
+                "--ref",
+                "missing",
+                "--",
+                "{python}",
+                "{repo}/smoke.py",
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=30,
         )
         self.assertEqual(result.returncode, 1)
         self.assertIn("Git operation failed", result.stderr)
