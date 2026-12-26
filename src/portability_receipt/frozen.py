@@ -10,7 +10,7 @@ from .cli import InputError, archive_commit, revision, run_case, unpack
 
 
 def compare(args, base, head, locate):
-    relative = Path(args.unittest)
+    relative = Path(args.unittest or args.pytest)
     if (
         relative.anchor
         or not relative.parts
@@ -32,7 +32,11 @@ def compare(args, base, head, locate):
         command = [
             "{python}",
             "-I",
-            str(Path(__file__).with_name("_suite.py").resolve()),
+            str(
+                Path(__file__)
+                .with_name("_pytest_runner.py" if args.pytest else "_suite.py")
+                .resolve()
+            ),
             relative.as_posix(),
             args.pattern,
             str(output),
@@ -123,6 +127,7 @@ def compare(args, base, head, locate):
             verdict = "review"
         result = {
             "schema": "receipt-suite/v1",
+            "runner": "pytest" if args.pytest else "unittest",
             "base": base,
             "head": head,
             "suite": ref,

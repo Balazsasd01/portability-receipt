@@ -121,7 +121,7 @@ def locate(repo, good, bad, check):
 def guard(args):
     repo = args.repo
     base, head = [revision(repo, ref) for ref in (args.base, args.head)]
-    if args.unittest:
+    if args.unittest or args.pytest:
         from .frozen import compare
 
         return compare(args, base, head, locate)
@@ -217,7 +217,11 @@ def main():
     parser.add_argument("--base", required=True)
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--bisect", action="store_true")
-    parser.add_argument(
+    engines = parser.add_mutually_exclusive_group()
+    engines.add_argument(
+        "--pytest", metavar="TEST_DIR", help="Compare fixed pytest tests"
+    )
+    engines.add_argument(
         "--unittest",
         metavar="TEST_DIR",
         help="Run a fixed test directory against both revisions",
@@ -238,11 +242,20 @@ def main():
     parser.add_argument("--summary", type=Path, help="Markdown unittest comparison")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    if args.unittest and (args.command or args.compare_output or args.metrics):
+    if args.pytest:
+        import importlib.util
+
+        if importlib.util.find_spec("pytest") is None:
+            parser.error(
+                "Install portability-receipt[pytest] in the runner environment"
+            )
+    if (args.unittest or args.pytest) and (
+        args.command or args.compare_output or args.metrics
+    ):
         parser.error(
-            "Use --unittest separately from command, output comparison and metrics"
+            "Use fixed suites separately from command, output comparison and metrics"
         )
-    if not args.unittest and (
+    if not (args.unittest or args.pytest) and (
         args.suite_ref or args.pattern != "test*.py" or args.html or args.summary
     ):
         parser.error("--suite-ref, --pattern, --html and --summary require --unittest")

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "portability-receipt"
-version = "0.3.0.dev0"
+version = "0.3.0"
 description = "Find environment-sensitive failures in committed Git projects with a differential smoke-test matrix."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,8 +24,13 @@ portability-receipt = "portability_receipt.cli:main"
 where = ["src"]
 
 [project.optional-dependencies]
+pytest = ["pytest>=8"]
 metrics = ["psutil>=5.9"]
 mcp = ["mcp>=1.12,<2"]
 
 [tool.setuptools.package-data]
-portability_receipt = ["*.html"]
+portability_receipt = ["*.html", "*.png"]
+
+[project.urls]
+Repository = "https://github.com/Balazsasd01/portability-receipt"
+Issues = "https://github.com/Balazsasd01/portability-receipt/issues"

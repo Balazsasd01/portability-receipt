@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import subprocess
 import sys
@@ -35,7 +36,7 @@ class FrozenTests(unittest.TestCase):
         self.git("commit", "-qm", "fixture")
         return self.git("rev-parse", "HEAD")
 
-    def guard(self, code, *extra):
+    def guard(self, code, *extra, runner="--unittest"):
         p = subprocess.run(
             [
                 sys.executable,
@@ -45,7 +46,7 @@ class FrozenTests(unittest.TestCase):
                 str(self.root),
                 "--base",
                 self.base,
-                "--unittest",
+                runner,
                 "tests",
                 *extra,
             ],
@@ -55,6 +56,21 @@ class FrozenTests(unittest.TestCase):
         )
         self.assertEqual(p.returncode, code, p.stderr or p.stdout)
         return json.loads(p.stdout)
+
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest extra")
+    def test_pytest_parameters(self):
+        test = self.root / "tests" / "test_price.py"
+        test.write_text(
+            "import pytest\nfrom shipping import price\n@pytest.mark.parametrize('limit',[0, 20])\ndef test_price(limit):\n    assert price <= limit\n"
+        )
+        self.git("commit", "-am", "parametrize")
+        self.base = self.git("rev-parse", "HEAD")
+        (self.root / "src" / "shipping.py").write_text("price = 10\n")
+        self.git("commit", "-am", "raise price")
+        result = self.guard(2, runner="--pytest")
+        self.assertEqual(
+            [r["change"] for r in result["rows"]], ["regression", "unchanged"]
+        )
 
     def test_hidden_regression_and_first_bad_commit(self):
         bad = self.commit(10, "self.assertGreaterEqual(price, 0)")
