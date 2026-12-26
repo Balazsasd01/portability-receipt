@@ -1,4 +1,8 @@
-# Windows verification for 0.3.0.dev0
+# Verification for 0.3.0
+
+Windows with Python 3.14.6 ran 35 local tests, 34 passed and the POSIX timezone check was skipped. The pytest comparison of pallets/itsdangerous b041087 and 672971d returned 297 passing node IDs with freezegun installed. The VS Code 1.151.1 extension host executed revisionLens.compare on that checkout and checked the same 297 results. Edge exercised the custom listbox, search, theme and export at widths of 390 and 1280 pixels.
+
+The [Linux Docker check](https://github.com/Balazsasd01/portability-receipt/actions/runs/52000054405) captured and replayed MarkupSafe compilation at 4e11127 with python:3.12-slim. The downloaded report recorded a stable control and an overall pass.
 
 ## Fixed suite comparisons
 

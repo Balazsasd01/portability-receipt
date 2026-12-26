@@ -36,6 +36,22 @@ Supply the same command yourself. The bundle records its digest, commit, built-i
 
 ## Python tools
 
+### Fixed pytest comparisons
+
+Install the pytest extra and the project's required plugins and fixtures. Use `receipt-guard --base HEAD~1 --pytest tests --html revision-lens.html --output revision-lens.json`. Pytest discovers tests using its project settings by default. To narrow discovery use --pattern with a filename glob. Parameter values can appear in node IDs. Check the report before sharing. Setup errors and collection failures can produce inconclusive comparisons. The fixed directory and first-parent rules in the [unittest guide](fixed-tests.md) apply.
+
+### Docker replay
+
+Use Docker with Linux containers. Select a trusted image containing a python executable and your test dependencies. From a repository with a committed src directory:
+
+```sh
+docker pull python:3.12-slim
+receipt-replay capture run.zip --docker python:3.12-slim -- "{python}" -m compileall -q "{repo}/src"
+receipt-replay run run.zip --docker python:3.12-slim --output .receipt -- "{python}" -m compileall -q "{repo}/src"
+```
+
+Both commands require the same image ID. Retain the image or distribute it separately. The bundle stores image metadata and probe settings. Each trial copies its read-only snapshot into a 512 MiB temporary filesystem and runs as UID 65534 with networking disabled, one CPU, 1 GiB RAM and 128 processes. Git extraction happens on the host. Docker engine errors can interrupt a trial. Use a trusted project.
+
 ```sh
 receipt-project context src/portability_receipt/guard.py --budget 15000
 python -m pip download --only-binary=:all: -d wheels packaging==24.2

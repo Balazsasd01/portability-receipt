@@ -1,6 +1,6 @@
 # Portability Receipt
 
-**0.3.0.dev0** · [Guard, replay and Python tools](docs/0.3/guide.md) · [Verification log](docs/0.3/verification.md) · [Roadmap](ROADMAP.md)
+**0.3.0** · [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) · [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) · [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.3.0)
 
 Run the same command under small environment changes, inspect a failing Python frame, then test a proposed fix in a disposable copy. The original checkout stays untouched by the harness. Python 3.10+ and Git are required. The core runner has no third-party runtime dependencies.
 
@@ -14,6 +14,16 @@ receipt-guard --base HEAD~1 --unittest tests --pattern test_cli.py --timeout 120
 ```
 
 Use a trusted checkout with both revisions available. [Reproduce a python-slugify fix](docs/0.3/fixed-tests.md) or inspect the [recorded outcomes](docs/0.3/slugify.json).
+
+## Revision Lens
+
+Open the offline report directly or install the VSIX from GitHub Releases. In a trusted Git workspace, run **Revision Lens: Compare Revisions**. The report opens in dark mode. Search by test ID or filter for regressions missed by the newer tests.
+
+For pytest projects, install the project's test dependencies in the same environment as the runner. From a source checkout, install with `python -m pip install ".[pytest]"`. Run this from the target repository:
+
+```sh
+receipt-guard --base HEAD~1 --pytest tests --html revision-lens.html --output revision-lens.json
+```
 
 ## Try the portability demo
 
