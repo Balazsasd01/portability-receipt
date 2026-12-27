@@ -18,6 +18,7 @@ HINTS = {
     "missing_module": "An import failed during collection. Check the project's test dependencies and generated files.",
     "missing_version_file": "A missing module matches the project's version-file setting. Check the upstream build step that generates version metadata.",
     "asyncio_config": "pytest rejected asyncio_mode. Check that the project environment includes a compatible pytest-asyncio plugin.",
+    "warning_filter_import": "pytest could not import a warning category. Check filterwarnings and install the package that defines that warning in the test environment.",
     "configuration": "pytest stopped on a configuration warning. Check the project's pytest options and plugin versions.",
     "interrupted": "pytest was interrupted before the suite completed. Check collection and runner logs.",
     "internal": "pytest stopped with an internal error. Check plugin compatibility in the project environment.",

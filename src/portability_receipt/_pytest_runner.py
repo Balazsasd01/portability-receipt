@@ -9,6 +9,15 @@ from pathlib import Path
 import pytest
 
 
+def configuration_problem(warning):
+    text = str(warning)
+    if "Failed to import filter module" in text:
+        return "warning_filter_import"
+    if "Unknown config option: asyncio_mode" in text:
+        return "asyncio_config"
+    return "configuration"
+
+
 class Outcomes:
     def __init__(self):
         self.records = {}
@@ -39,9 +48,7 @@ class Outcomes:
 
     def pytest_internalerror(self, excrepr, excinfo):
         if isinstance(excinfo.value, pytest.PytestConfigWarning):
-            self.problem = "configuration"
-            if "Unknown config option: asyncio_mode" in str(excinfo.value):
-                self.problem = "asyncio_config"
+            self.problem = configuration_problem(excinfo.value)
 
     @pytest.hookimpl(hookwrapper=True)
     def pytest_runtest_makereport(self, item, call):
@@ -69,7 +76,12 @@ if __name__ == "__main__":
         options.extend(["-o", "python_files=" + sys.argv[2]])
     if len(sys.argv) > 4:
         options.append("-k=" + sys.argv[4])
-    result = pytest.main([*options, "--", sys.argv[1]], plugins=[collector])
+    try:
+        result = pytest.main([*options, "--", sys.argv[1]], plugins=[collector])
+    except pytest.PytestConfigWarning as warning:
+        # Strict warning filters can abort setup before pytest calls any hooks.
+        Path(sys.argv[3]).write_text(configuration_problem(warning), encoding="ascii")
+        raise SystemExit(4) from None
     if result not in (0, 1, 5):
         reason = collector.problem or {2: "interrupted", 3: "internal", 4: "usage"}.get(
             int(result), "runner"

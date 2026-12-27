@@ -299,6 +299,24 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
         self.assertEqual(result["rows"][-1]["change"], "regression")
         self.assertFalse(po.with_suffix(".mo").exists())
 
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest extra")
+    def test_strict_filter_failure_is_private(self):
+        import pytest
+
+        if pytest.version_tuple[:2] < (9, 2):
+            self.skipTest(
+                "older pytest versions handle missing filters as usage errors"
+            )
+        (self.root / "pytest.ini").write_text(
+            "[pytest]\nfilterwarnings =\n  error\n  ignore:warning:absent_private_filter928.SampleWarning\n"
+        )
+        self.git("add", "pytest.ini")
+        self.git("commit", "-qm", "missing warning package")
+        self.base = self.git("rev-parse", "HEAD")
+        report = self.guard(3, runner="--pytest")
+        self.assertEqual(report["diagnostics"]["head"]["code"], "warning_filter_import")
+        self.assertNotIn("absent_private_filter928", json.dumps(report))
+
     def test_removed_test(self):
         self.git("rm", "tests/test_price.py")
         self.git("commit", "-qm", "delete")
