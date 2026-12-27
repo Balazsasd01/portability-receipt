@@ -34,7 +34,35 @@ def sample(proc, deadline):
     return {"cpu_ms": round(cpu * 1000), "rss_bytes": peak, "samples": samples}
 
 
-def signals(fn):
+def parameter_count(decorators):
+    """Count explicit pytest case combinations without evaluating test code."""
+    total = 1
+    for decorator in decorators:
+        if not isinstance(decorator, ast.Call):
+            continue
+        target = decorator.func
+        if not (
+            isinstance(target, ast.Attribute)
+            and target.attr == "parametrize"
+            and ast.unparse(target.value) in {"pytest.mark", "mark"}
+        ):
+            continue
+        values = (
+            decorator.args[1]
+            if len(decorator.args) >= 2
+            else next(
+                (kw.value for kw in decorator.keywords if kw.arg == "argvalues"), None
+            )
+        )
+        if not isinstance(values, (ast.List, ast.Tuple)) or any(
+            isinstance(case, ast.Starred) for case in values.elts
+        ):
+            return None
+        total *= len(values.elts)
+    return total
+
+
+def signals(fn, class_decorators=()):
     """Count checks and identify comparable assertion subjects without executing tests."""
     checks = skips = 0
     exact, loose, exceptions = set(), set(), set()
@@ -74,7 +102,14 @@ def signals(fn):
         elif isinstance(node, ast.Attribute) and node.attr in ("skip", "xfail"):
             # Bare decorators are not calls. Count them separately below.
             skips += int(node in fn.decorator_list)
-    return checks, skips, exact, loose, exceptions
+    return (
+        checks,
+        skips,
+        exact,
+        loose,
+        exceptions,
+        parameter_count([*class_decorators, *fn.decorator_list]),
+    )
 
 
 def inventory(repo, sha, directory=None, pattern="test*.py", exclude=None):
@@ -101,18 +136,20 @@ def inventory(repo, sha, directory=None, pattern="test*.py", exclude=None):
                     if isinstance(
                         fn, (ast.FunctionDef, ast.AsyncFunctionDef)
                     ) and fn.name.startswith("test"):
-                        tests[prefix + fn.name] = signals(fn)
+                        tests[prefix + fn.name] = signals(
+                            fn, getattr(scope, "decorator_list", ())
+                        )
     return tests
 
 
 def compare_tests(old, new):
     findings = {}
     broad = {"Exception", "BaseException"}
-    for key, (checks, skips, exact, loose, exceptions) in old.items():
+    for key, (checks, skips, exact, loose, exceptions, cases) in old.items():
         if key not in new:
             findings[key] = "removed or renamed"
             continue
-        count, ignored, strict, weak, caught = new[key]
+        count, ignored, strict, weak, caught, remaining = new[key]
         if ignored > skips:
             findings[key] = "new skip or xfail"
         elif count < checks:
@@ -121,6 +158,8 @@ def compare_tests(old, new):
             findings[key] = "equality replaced by truth or presence check"
         elif (exceptions - caught - broad) and (caught - exceptions) & broad:
             findings[key] = "broader exception accepted"
+        elif cases is not None and remaining is not None and remaining < cases:
+            findings[key] = f"fewer explicit pytest cases ({cases} to {remaining})"
     return findings
 
 

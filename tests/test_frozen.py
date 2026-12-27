@@ -321,3 +321,19 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
         self.git("rm", "tests/test_price.py")
         self.git("commit", "-qm", "delete")
         self.assertEqual(self.guard(4)["rows"][0]["native"], "missing")
+
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest extra")
+    def test_fewer_cases_on_class(self):
+        test = self.root / "tests" / "test_price.py"
+        for limits in ("[0, 10, 20]", "[0, 20]"):
+            test.write_text(
+                "import pytest\nfrom shipping import price\n"
+                f"@pytest.mark.parametrize('limit', {limits})\n"
+                "class TestPrice:\n"
+                "    def test_limit(self,limit): assert price <= limit\n"
+            )
+            self.git("commit", "-am", "change case list")
+        self.base = self.git("rev-parse", "HEAD~1")
+        result = self.guard(4, runner="--pytest")
+        self.assertIn("fewer explicit pytest cases (3 to 2)", result["tests"].values())
+        self.assertEqual(sum(r["native"] == "missing" for r in result["rows"]), 1)
