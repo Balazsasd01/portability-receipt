@@ -23,6 +23,18 @@ receipt-guard --repo ../blinker --base cfe116fa7912d8dcb0deee4907aa63d1efaadf5b 
 
 ## Humanize
 
-The [Humanize report](humanize.json) used the original Windows Python 3.14.6 benchmark environment. The missing import matches the version-file path under the upstream Hatch VCS hook. The comparison remains inconclusive. The runner does not execute build hooks automatically.
+The [Humanize report](humanize.json) used the original Windows Python 3.14.6 benchmark environment. The missing import matches the version-file path under the upstream Hatch VCS hook. Without a build the comparison is inconclusive (exit 3). The runner does not execute build hooks automatically.
+
+In the [follow-up](humanize-compat.json), 68 test IDs passed on both commits. Two assertions failed on the parent and passed on [the upstream fix](https://github.com/python-humanize/humanize/commit/2968d44280a68f775db73ddeb2f2fc6c05edac84). The inputs were the float 1.0 and the string "1". Both should format as "1 Byte". The fixed suite came from the newer commit and ran twice per revision. This covers one module, not the entire project.
+
+In a fresh Python 3.14.6 environment, from the Portability Receipt checkout, review both upstream revisions and their build dependencies before running:
+
+```sh
+python -m pip install . pytest==9.2.0 hatchling==1.33.0 hatch-vcs==0.5.0 setuptools-scm==10.3.4
+git clone --no-checkout https://github.com/python-humanize/humanize.git ../humanize-history
+receipt-guard --repo ../humanize-history --base 8059ebe1732c89177709476165f6e87cc76fe1b7 --head 2968d44280a68f775db73ddeb2f2fc6c05edac84 --suite-ref 2968d44280a68f775db73ddeb2f2fc6c05edac84 --pytest tests --pattern test_filesize.py --build-version-file src/humanize/_version.py --output humanize.json --html humanize.html
+```
+
+Omit `--build-version-file src/humanize/_version.py` to reproduce the collection error. Use a full clone with upstream tags. The two generated file hashes in the JSON report identify the exact bytes used locally. Build tool versions and line endings can affect them.
 
 The collector classifies the first collection error or a pytest configuration failure. Plugin output and custom project layouts can prevent recognition. Check the upstream project instructions before changing dependencies. The diagnostics field is optional. Historical reports still render without it.

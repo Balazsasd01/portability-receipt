@@ -1,0 +1,588 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "8059ebe1732c89177709476165f6e87cc76fe1b7",
+  "head": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+  "suite": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+  "directory": "tests",
+  "pattern": "test_filesize.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args0-300 Bytes]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args1-1.0 kB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args10-1.0 RB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args11-1.0 QB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args12-31.0 kB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args13-32.0 MB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args14-33.0 GB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args15-34.0 TB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args16-35.0 PB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args17-36.0 EB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args18-37.0 ZB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args19-38.0 YB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args2-1.0 kB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args20-39.0 RB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args21-40.0 QB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args22-300 Bytes]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args23-31.0 KiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args24-32.0 MiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args25-33.0 GiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args26-34.0 TiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args27-35.0 PiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args28-36.0 EiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args29-37.0 ZiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args3-1.0 MB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args30-38.0 YiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args31-39.0 RiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args32-40.0 QiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args33-30.3 KiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args34-30.5 MiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args35-30.7 GiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args36-30.9 TiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args37-31.1 PiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args38-31.2 EiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args39-31.3 ZiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args4-1.0 GB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args40-31.4 YiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args41-31.5 RiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args42-31.6 QiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args43-30.3K]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args44-30.5M]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args45-30.7G]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args46-30.9T]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args47-31.1P]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args48-31.2E]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args49-31.3Z]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args5-1.0 TB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args50-31.4Y]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args51-31.5R]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args52-31.6Q]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args53-300B]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args54-2.9K]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args55-2.9M]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args56-1.0K]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args57-1 Byte]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args58-1 Byte]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args59-1 Byte]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args6-1.0 PB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args60-3.14 MB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args61-2.930K]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args62-3G]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args63-2.423 RiB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args64-1 Bytes]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args65-1.1 kB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args66-1.1 MB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args67-1B]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args68-1.1K]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args69-1.1M]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args7-1.0 EB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args8-1.0 ZB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args9-1.0 YB]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_filesize.py::test_naturalsize[test_args0-300 Bytes]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args1-1.0 kB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args2-1.0 kB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args3-1.0 MB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args4-1.0 GB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args5-1.0 TB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args6-1.0 PB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args7-1.0 EB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args8-1.0 ZB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args9-1.0 YB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args10-1.0 RB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args11-1.0 QB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args12-31.0 kB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args13-32.0 MB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args14-33.0 GB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args15-34.0 TB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args16-35.0 PB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args17-36.0 EB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args18-37.0 ZB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args19-38.0 YB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args20-39.0 RB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args21-40.0 QB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args22-300 Bytes]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args23-31.0 KiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args24-32.0 MiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args25-33.0 GiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args26-34.0 TiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args27-35.0 PiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args28-36.0 EiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args29-37.0 ZiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args30-38.0 YiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args31-39.0 RiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args32-40.0 QiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args33-30.3 KiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args34-30.5 MiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args35-30.7 GiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args36-30.9 TiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args37-31.1 PiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args38-31.2 EiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args39-31.3 ZiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args40-31.4 YiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args41-31.5 RiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args42-31.6 QiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args43-30.3K]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args44-30.5M]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args45-30.7G]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args46-30.9T]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args47-31.1P]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args48-31.2E]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args49-31.3Z]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args50-31.4Y]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args51-31.5R]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args52-31.6Q]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args53-300B]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args54-2.9K]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args55-2.9M]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args56-1.0K]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args57-1 Byte]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args58-1 Byte]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args59-1 Byte]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args60-3.14 MB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args61-2.930K]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args62-3G]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args63-2.423 RiB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args64-1 Bytes]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args65-1.1 kB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args66-1.1 MB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args67-1B]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args68-1.1K]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args69-1.1M]": "pass"
+  },
+  "build": {
+    "version_file": "src/humanize/_version.py",
+    "sha256": {
+      "8059ebe1732c89177709476165f6e87cc76fe1b7": "35fc6bf684e68dd82ae44b83c4742aa01252a9ca9582e623cce6a07e2a5a3695",
+      "2968d44280a68f775db73ddeb2f2fc6c05edac84": "6a04113fa382ec79d35a4312212e0503c65a561daad3678e7aeb8f19a0521aa2"
+    }
+  },
+  "tests": {}
+}
