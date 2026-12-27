@@ -42,6 +42,16 @@ jobs:
           python -m pip install ".[pytest]" MarkupSafe
           git init -q upstream
           git -C upstream fetch --depth=8 https://github.com/pallets/jinja.git 2eb4542cbab101910d220229a8f09c94f76c19d1
+      - name: Verify the static path from tests to the changed Jinja filter
+        run: |
+          receipt-project impact --repo upstream --base 20be10e566a505cc47bdec5fa6ad56d5fbdfb4ae --ref 2eb4542cbab101910d220229a8f09c94f76c19d1 --output impact.json > /dev/null
+          python - <<'PY'
+          import json
+          with open('impact.json') as f:
+              impact=json.load(f)
+          for side in ('before','after'):
+              assert impact[side]['paths']['tests/test_filters.py'][-1]=='src/jinja2/filters.py'
+          PY
       - uses: ./
         id: locate
         with:

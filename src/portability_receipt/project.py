@@ -9,17 +9,23 @@ import platform
 import subprocess
 import tempfile
 import venv
+from collections import defaultdict, deque
 from pathlib import Path
 
-from .cli import InputError, archive_commit, plan, revision, unpack
+from .cli import InputError, archive_commit, git, plan, revision, unpack
 
 
 def imports(path, module, cache):
     data = path.read_bytes()
     key = hashlib.sha256(module.encode() + b"\0" + data).hexdigest()
     saved = cache / key
-    if saved.exists():
-        return json.loads(saved.read_text())
+    if saved.is_file():
+        try:
+            refs = json.loads(saved.read_bytes())
+            if isinstance(refs, list) and all(isinstance(item, str) for item in refs):
+                return refs
+        except ValueError:
+            pass
     refs = set()
     for node in ast.walk(ast.parse(data)):
         if isinstance(node, ast.Import):
@@ -35,33 +41,47 @@ def imports(path, module, cache):
                     continue
             refs.add(name)
             refs.update(name + "." + a.name for a in node.names)
-    saved.write_text(json.dumps(sorted(refs)))
+    with tempfile.NamedTemporaryFile(dir=cache, delete=False) as pending:
+        pending.write(json.dumps(sorted(refs)).encode())
+    Path(pending.name).replace(saved)
     return sorted(refs)
+
+
+def module_index(root):
+    modules = defaultdict(list)
+    nodes = {}
+    for path in sorted(root.rglob("*.py")):
+        rel = path.relative_to(root).as_posix()
+        key = rel.removeprefix("src/")[:-3].replace("/", ".")
+        nodes[rel] = key
+        modules[key].append(rel)
+        if key.endswith(".__init__"):
+            modules[key[:-9]].append(rel)
+    return nodes, modules
+
+
+def dependencies(root, name, nodes, modules, cache):
+    refs = imports(root / name, nodes[name], cache)
+    return sorted({file for ref in refs for file in modules.get(ref, ())} - {name})
 
 
 def context(root, entry, cache, budget):
     cache.mkdir(parents=True, exist_ok=True)
-    modules = {}
-    for path in root.rglob("*.py"):
-        rel = path.relative_to(root).as_posix()
-        key = rel.removeprefix("src/")[:-3].replace("/", ".")
-        modules[key] = (rel, key)
-        if key.endswith(".__init__"):
-            modules[key[:-9]] = (rel, key)
-    nodes = {rel: key for rel, key in modules.values()}
+    nodes, modules = module_index(root)
+    if budget < 1:
+        raise InputError("Expected a positive byte budget")
     if entry not in nodes:
         raise InputError("Expected a committed Python file")
-    queue = [entry]
+    queue = deque([entry])
     graph = {}
     selected = []
     used = 0
     while queue:
-        name = queue.pop(0)
+        name = queue.popleft()
         if name in graph:
             continue
         path = root / name
-        refs = imports(path, nodes[name], cache)
-        graph[name] = sorted({modules[r][0] for r in refs if r in modules} - {name})
+        graph[name] = dependencies(root, name, nodes, modules, cache)
         queue.extend(graph[name])
         size = path.stat().st_size
         if used + size <= budget:
@@ -70,9 +90,82 @@ def context(root, entry, cache, budget):
     return {
         "graph": graph,
         "selected": selected,
+        "entry_in_budget": entry in selected,
+        "omitted": sorted(set(graph) - set(selected)),
         "bytes": used,
         "reachable_bytes": sum((root / n).stat().st_size for n in graph),
     }
+
+
+def is_test(name):
+    filename = Path(name).name
+    return (
+        filename.startswith("test_")
+        or filename.endswith("_test.py")
+        or filename == "test.py"
+    )
+
+
+def impact_paths(root, changed, cache):
+    """Shortest static import chain from each test to a changed module."""
+    cache.mkdir(parents=True, exist_ok=True)
+    nodes, modules = module_index(root)
+    reverse = defaultdict(list)
+    unparsed = []
+    for name in nodes:
+        try:
+            refs = dependencies(root, name, nodes, modules, cache)
+        except (SyntaxError, UnicodeError, ValueError, RecursionError):
+            unparsed.append(name)
+            continue
+        for ref in refs:
+            reverse[ref].append(name)
+    seeds = sorted(name for name in changed if name in nodes and not is_test(name))
+    queue = deque(seeds)
+    parent = dict.fromkeys(seeds)
+    tests = {}
+    while queue:
+        name = queue.popleft()
+        if is_test(name):
+            chain = [name]
+            while parent[chain[-1]] is not None:
+                chain.append(parent[chain[-1]])
+            tests[name] = chain
+        for caller in reverse[name]:
+            if caller not in parent:
+                parent[caller] = name
+                queue.append(caller)
+    return {
+        "paths": tests,
+        "unparsed": unparsed,
+        "changed_tests": sorted(
+            name for name in changed if name in nodes and is_test(name)
+        ),
+    }
+
+
+def impact(repo, base, head, archive, cache):
+    names = git(
+        repo,
+        "diff",
+        "--name-only",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--no-renames",
+        "-z",
+        base,
+        head,
+        "--",
+        stdout=subprocess.PIPE,
+    ).stdout
+    changed = sorted(filter(None, names.decode("utf8", errors="replace").split("\0")))
+    result = {"base": base, "changed": changed}
+    for side, sha in (("before", base), ("after", head)):
+        archive_commit(repo, sha, archive)
+        root = archive.parent / side
+        unpack(archive, root)
+        result[side] = impact_paths(root, changed, cache)
+    return result
 
 
 def pytest_trial(python, root, script, output, environment):
@@ -237,10 +330,11 @@ def render_matrix(result, output):
     )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["context", "matrix"])
-    parser.add_argument("script")
+def run(parser):
+    parser.add_argument("action", choices=["context", "matrix", "impact"])
+    parser.add_argument("script", nargs="?")
+    parser.add_argument("--base", help="Earlier revision for static impact analysis")
+    parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--wheel", type=Path, action="append")
     parser.add_argument(
         "--with-wheel",
@@ -259,27 +353,43 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--html", type=Path, help="Offline pytest matrix report")
     args = parser.parse_args()
+    if args.action == "impact":
+        if not args.base or args.script:
+            parser.error("Use impact --base REV [--ref REV]")
+    elif not args.script or args.base:
+        parser.error("Supply an entry file. Only impact accepts --base.")
     if args.html and (args.action != "matrix" or not args.pytest):
         parser.error("--html requires matrix with --pytest")
     if args.html and args.output and args.html.resolve() == args.output.resolve():
         parser.error("Choose different paths for HTML and JSON")
-    if args.action != "matrix" and (args.pytest or args.with_wheel):
-        parser.error("--pytest and --with-wheel require matrix")
+    if args.action != "matrix" and (args.pytest or args.with_wheel or args.wheel):
+        parser.error("--pytest, --wheel and --with-wheel require matrix")
     if args.action == "matrix" and args.pytest and not args.script.endswith(".py"):
         parser.error("Choose a committed Python test file")
-    repo = Path.cwd()
+    repo = args.repo.resolve()
     with tempfile.TemporaryDirectory() as tmp:
         archive = Path(tmp) / "repo.tar"
         sha = revision(repo, args.ref)
-        archive_commit(repo, sha, archive)
         result = {"commit": sha}
+        if args.action == "impact":
+            result.update(
+                impact(
+                    repo,
+                    revision(repo, args.base),
+                    sha,
+                    archive,
+                    Path(tmp) / "index",
+                )
+            )
+        else:
+            archive_commit(repo, sha, archive)
         if args.action == "context":
             root = Path(tmp) / "tree"
             unpack(archive, root)
             result.update(
                 context(root, args.script, repo / ".receipt" / "index", args.budget)
             )
-        else:
+        elif args.action == "matrix":
             if not args.wheel:
                 parser.error("Provide --wheel for each trusted distribution")
             try:
@@ -315,6 +425,14 @@ def main():
             if any(row["status"] != "passed" for row in result.get("matrix", []))
             else 0
         )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    try:
+        return run(parser)
+    except (InputError, OSError, SyntaxError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
