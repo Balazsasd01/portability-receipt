@@ -265,6 +265,12 @@ def main():
     parser.add_argument("--base", required=True)
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--bisect", action="store_true")
+    parser.add_argument(
+        "--build-version-file",
+        type=Path,
+        metavar="PATH",
+        help="Run trusted pip wheel builds and copy a generated Python version file into each fixed-suite snapshot",
+    )
     engines = parser.add_mutually_exclusive_group()
     engines.add_argument(
         "--pytest", metavar="TEST_DIR", help="Compare fixed pytest tests"
@@ -304,9 +310,13 @@ def main():
             "Use fixed suites separately from command, output comparison and metrics"
         )
     if not (args.unittest or args.pytest) and (
-        args.suite_ref or args.pattern != "test*.py" or args.html or args.summary
+        args.build_version_file
+        or args.suite_ref
+        or args.pattern != "test*.py"
+        or args.html
+        or args.summary
     ):
-        parser.error("--suite-ref, --pattern, --html and --summary require --unittest")
+        parser.error("Fixed suite options require --pytest or --unittest")
     outputs = [p.resolve() for p in (args.output, args.html, args.summary) if p]
     if len(set(outputs)) != len(outputs):
         parser.error("Use a different output path for each report format")

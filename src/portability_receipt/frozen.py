@@ -1,12 +1,15 @@
 """Compare the same unittest suite across independent Git snapshots."""
 
+import hashlib
 import json
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
-from .cli import InputError, archive_commit, revision, run_case, unpack
+from .cli import InputError, archive_commit, git, revision, run_case, unpack
 
 HINTS = {
     "collection": "pytest could not collect tests. Reproduce collection with pytest --collect-only in the affected checkout.",
@@ -22,6 +25,70 @@ HINTS = {
     "empty": "No tests were discovered. Check the test directory and --pattern.",
     "unstable": "Repeated trials disagreed. Check for shared state and order-dependent tests.",
 }
+
+
+def build_version(repo, sha, path, timeout):
+    """Run a trusted project build away from the test suite and original checkout."""
+    with tempfile.TemporaryDirectory(prefix="receipt-build-") as tmp:
+        root = Path(tmp).resolve()
+        source = root / "source"
+        git(
+            root,
+            "clone",
+            "-q",
+            "--local",
+            "--no-hardlinks",
+            "--no-checkout",
+            "--",
+            str(repo.resolve()),
+            str(source),
+        )
+        git(source, "checkout", "-q", "--detach", sha)
+        target = source / path
+        if target.exists() or not target.parent.is_dir() or target.resolve() != target:
+            raise InputError(
+                "Expected a missing version file inside an existing source directory"
+            )
+        try:
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "-m",
+                    "pip",
+                    "--isolated",
+                    "--disable-pip-version-check",
+                    "wheel",
+                    "--no-index",
+                    "--no-deps",
+                    "--no-build-isolation",
+                    "--no-cache-dir",
+                    "--wheel-dir",
+                    str(root / "dist"),
+                    ".",
+                ],
+                cwd=source,
+                timeout=timeout,
+                check=True,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise InputError(f"Build timed out at {sha[:12]}") from exc
+        except subprocess.CalledProcessError as exc:
+            raise InputError(
+                f"Build failed at {sha[:12]}. Check pip and install the project's build requirements."
+            ) from exc
+        if (
+            target.resolve() != target
+            or not target.is_file()
+            or not 0 < target.stat().st_size <= 1048576
+        ):
+            raise InputError(
+                f"Expected a generated version module of at most 1 MiB at {sha[:12]}"
+            )
+        return target.read_bytes()
 
 
 def compare(args, base, head, locate):
@@ -57,8 +124,38 @@ def compare(args, base, head, locate):
             str(output),
         ]
 
+        path = args.build_version_file
+        if path and (
+            path.anchor
+            or path.suffix != ".py"
+            or ":" in str(path)
+            or ".." in path.parts
+            or ".git" in path.parts
+            or path.is_relative_to(relative)
+        ):
+            raise InputError(
+                "Choose a relative .py version file outside the test suite"
+            )
+        if (
+            path
+            and git(
+                args.repo,
+                "rev-parse",
+                "--is-shallow-repository",
+                stdout=subprocess.PIPE,
+            ).stdout.strip()
+            == b"true"
+        ):
+            raise InputError("Use a full clone with tags for version builds")
+        generated = {}
+
         def run(sha, native=False):
             archive_commit(args.repo, sha, archive)
+            patch = None
+            if path:
+                if sha not in generated:
+                    generated[sha] = build_version(args.repo, sha, path, args.timeout)
+                patch = (path, generated[sha])
             trials = []
             for _ in range(max(2, args.repeat)):
                 if work.exists():
@@ -69,6 +166,7 @@ def compare(args, base, head, locate):
                     "baseline",
                     command,
                     args.timeout,
+                    patch=patch,
                     suite=None if native else (source, relative),
                 )
                 if case["status"] != "passed":
@@ -183,6 +281,14 @@ def compare(args, base, head, locate):
                 return "unknown"
 
             result["bisect"] = locate(args.repo, base, head, check)
+        if path:
+            result["build"] = {
+                "version_file": path.as_posix(),
+                "sha256": {
+                    sha: hashlib.sha256(data).hexdigest()
+                    for sha, data in generated.items()
+                },
+            }
         return result
 
 
@@ -243,6 +349,10 @@ def publish(result, html, summary):
         lines.append(
             f"Test IDs compared: {len(result['rows'])}. Differences: {len(changes)}."
         )
+        if "build" in result:
+            lines.append(
+                f"Generated version module: {safe_cell(result['build']['version_file'])}"
+            )
         for role, diagnostic in result.get("diagnostics", {}).items():
             lines.append(f"- **{role}** {diagnostic['hint']}")
         if changes:

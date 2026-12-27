@@ -72,6 +72,73 @@ class FrozenTests(unittest.TestCase):
             [r["change"] for r in result["rows"]], ["regression", "unchanged"]
         )
 
+    def test_version_builds_use_each_commit(self):
+        (self.root / "pyproject.toml").write_text(
+            '[build-system]\nrequires = []\nbuild-backend = "backend"\nbackend-path = ["."]\n'
+        )
+        (self.root / "backend.py").write_text(
+            r"""import subprocess
+from pathlib import Path
+from zipfile import ZipFile
+
+def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
+    ref = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    Path("src/version.py").write_text(f"commit = {ref!r}")
+    name = "fixture-1.0-py3-none-any.whl"
+    with ZipFile(Path(wheel_directory) / name, "w") as wheel:
+        wheel.writestr("fixture-1.0.dist-info/METADATA", "Metadata-Version: 2.1\nName: fixture\nVersion: 1.0\n")
+        wheel.writestr("fixture-1.0.dist-info/WHEEL", "Wheel-Version: 1.0\nTag: py3-none-any\n")
+        wheel.writestr("fixture-1.0.dist-info/RECORD", "")
+    return name
+"""
+        )
+        self.git("add", ".")
+        self.base = self.commit(
+            1, "from version import commit; self.assertEqual(price, 1 if commit else 0)"
+        )
+        head = self.commit(2, "self.assertEqual(price, 2)")
+        report = self.guard(2, "--build-version-file", "src/version.py")
+        import hashlib
+
+        self.assertEqual(
+            report["build"]["sha256"],
+            {
+                sha: hashlib.sha256(f"commit = {sha!r}".encode()).hexdigest()
+                for sha in (self.base, head)
+            },
+        )
+        self.assertFalse((self.root / "src/version.py").exists())
+        self.assertEqual(self.git("rev-parse", "HEAD"), head)
+
+    def test_invalid_build_paths(self):
+        for path in (
+            "../escape.py",
+            "tests/added.py",
+            "src/shipping.py",
+            "src/version.txt",
+        ):
+            with self.subTest(path=path):
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        "-m",
+                        "portability_receipt.guard",
+                        "--repo",
+                        str(self.root),
+                        "--base",
+                        self.base,
+                        "--unittest",
+                        "tests",
+                        "--build-version-file",
+                        path,
+                    ],
+                    capture_output=True,
+                    check=False,
+                    timeout=30,
+                )
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(b"version file", result.stderr)
+
     def test_hidden_regression_and_first_bad_commit(self):
         bad = self.commit(10, "self.assertGreaterEqual(price, 0)")
         self.commit(20, "self.assertGreaterEqual(price, 0)")
