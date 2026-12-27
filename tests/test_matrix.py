@@ -1,0 +1,59 @@
+import importlib.util
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from portability_receipt.cli import InputError, plan
+from portability_receipt.project import (
+    compare_matrix,
+    matrix,
+    pytest_trial,
+    trial_status,
+)
+
+
+class MatrixTests(unittest.TestCase):
+    def test_missing_is_distinct_from_skip(self):
+        rows = [{"tests": {"a": "pass", "b": "skip"}}, {"tests": {"a": "pass"}}]
+        self.assertEqual(
+            compare_matrix(rows), [{"test": "b", "outcomes": ["skip", "missing"]}]
+        )
+        self.assertEqual(compare_matrix([rows[0], rows[0]]), [])
+        self.assertIsNone(compare_matrix([rows[0], {"status": "install-failed"}]))
+
+    def test_no_false_success(self):
+        self.assertEqual(trial_status({}), "empty")
+        self.assertEqual(trial_status({"x": "skip", "y": "xfail"}), "no-passes")
+        self.assertEqual(
+            trial_status({"x": "pass", "y": "error:RuntimeError"}), "test-failed"
+        )
+        self.assertEqual(trial_status({"x": "pass", "y": "skip"}), "passed")
+
+    def test_rejects_missing_candidate_before_starting(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            self.assertRaisesRegex(InputError, "local wheel"),
+        ):
+            matrix(None, [Path(tmp) / "absent.whl"], "tests.py", pytest=True)
+
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest")
+    def test_actual_pytest_failure_and_privacy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _, env = plan(Path(tmp), "baseline")
+            root.mkdir()
+            (root / "test_demo.py").write_text(
+                "def test_success(): pass\n"
+                "def test_failure(): raise ValueError('private marker')\n"
+            )
+            status, records = pytest_trial(
+                sys.executable, root, "test_demo.py", Path(tmp) / "report.json", env
+            )
+            self.assertEqual(status, "test-failed")
+            self.assertEqual(
+                records,
+                {
+                    "test_demo.py::test_success": "pass",
+                    "test_demo.py::test_failure": "fail:ValueError",
+                },
+            )
