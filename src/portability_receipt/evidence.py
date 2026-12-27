@@ -49,6 +49,24 @@ def hidden(row):
     return row["change"] == "regression" and row["native"] == "pass"
 
 
+def diagnostics(data):
+    # Only use messages shipped with this installation, never free-form report text.
+    from .frozen import HINTS
+
+    findings = data.get("diagnostics")
+    grouped = {}
+    if isinstance(findings, dict):
+        for role in ("base", "head", "native"):
+            item = findings.get(role)
+            code = item.get("code") if isinstance(item, dict) else None
+            if isinstance(code, str) and code in HINTS:
+                grouped.setdefault(code, []).append(role)
+    return [
+        {"code": code, "roles": roles, "hint": HINTS[code]}
+        for code, roles in grouped.items()
+    ]
+
+
 def summary(data):
     rows = data["rows"]
     search = data.get("bisect", {})
@@ -58,6 +76,7 @@ def summary(data):
         "suite": data["suite"],
         "verdict": data["verdict"],
         "test_ids": len(rows),
+        "diagnostics": diagnostics(data),
         "native_passed": sum(row["native"] == "pass" for row in rows),
         "hidden_regressions": sum(hidden(row) for row in rows),
         "review_signals": len(data["tests"])
@@ -78,6 +97,8 @@ def comparison_brief(data):
         f"Comparison {info['base'][:12]} to {info['head'][:12]} | {info['verdict']}",
         f"Tests from {info['suite'][:12]} | {info['test_ids']} test IDs",
     ]
+    for problem in info["diagnostics"]:
+        lines.append(f"{', '.join(problem['roles'])}: {problem['hint']}")
     lines.append(f"Passing native tests: {info['native_passed']}")
     if info["hidden_regressions"]:
         lines.append(

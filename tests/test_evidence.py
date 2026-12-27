@@ -59,3 +59,14 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(hidden["total"], 1)
         self.assertTrue(hidden["rows"][0]["test"].endswith("::test_etag"))
         self.assertNotIn("test_etag", brief(data))
+
+    def test_collection_diagnostics_use_local_hints(self):
+        data = read(Path("benchmarks/diagnostics/blinker-control.json"))
+        for problem in data["diagnostics"].values():
+            problem["hint"] = "private content"
+        data["diagnostics"]["native"]["code"] = "private content"
+        info = evidence.summary(data)
+        self.assertEqual(len(info["diagnostics"]), 1)
+        self.assertEqual(info["diagnostics"][0]["roles"], ["base", "head"])
+        self.assertIn("pytest-asyncio", brief(data))
+        self.assertNotIn("private content", str(info))
