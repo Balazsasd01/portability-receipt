@@ -85,6 +85,13 @@ if(problems.size){
  byId('info').textContent='Selected suite: '+data.directory+' from '+data.suite.slice(0,10)+'.';
  byId('trials').textContent=(data.runner||'unittest')+', up to '+data.trials+' trials per run';
 }
+const skipped=row=>[row.base,row.head,row.native].includes('skip');
+const omitted=data.rows.filter(skipped).length;
+if(omitted){
+ byId('info').textContent+=' '+omitted+' test ID'+(omitted===1?' was':'s were')+' skipped in at least one run.';
+ if(data.fail_on_skip && data.verdict==='review')byId('title').textContent='Review skipped tests';
+}
+if(data.gettext)byId('details').textContent+='\nGettext catalogs per commit\n'+JSON.stringify(data.gettext.catalogs,null,2);
 const stats=byId('stats');
 for(const label of ['regression','fixed','uncertain','new','unchanged']){
  const n=data.rows.filter(row=>row.change===label).length;
@@ -105,6 +112,7 @@ for(const label of ['regression','fixed','uncertain','new','unchanged']){
  bar.style.flex=n;
  byId('strip').append(bar);
 }
+if(omitted) byId('filter').add(new Option('Skipped in any run ('+omitted+')','skipped'));
 if(!stats.children.length)stats.textContent='No comparable test results.';
 if(!data.rows.length){
  document.querySelector('main nav').style.display='none';
@@ -122,7 +130,8 @@ function render(){
    if(!row.test.toLowerCase().includes(term)&&!name.toLowerCase().includes(term))continue;
    if(mode==='hidden' && !missed(row))continue;
    if(mode==='different' && row.change==='unchanged' && row.native===row.head)continue;
-   if(mode && !['different','hidden'].includes(mode) && row.change!==mode)continue;
+   if(mode==='skipped' && !skipped(row))continue;
+   if(mode && !['different','hidden','skipped'].includes(mode) && row.change!==mode)continue;
    const tr=rows.insertRow();
    ['test','base','head','native','change'].forEach((key,i)=>{
      const cell=tr.insertCell();

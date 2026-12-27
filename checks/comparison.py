@@ -42,6 +42,19 @@ with sync_playwright() as pw:
             for problem in data["diagnostics"].values():
                 assert problem["hint"] in page.inner_text("#diagnostics")
         if data["rows"]:
+            skipped = [
+                row
+                for row in data["rows"]
+                if "skip" in (row["base"], row["head"], row["native"])
+            ]
+            if skipped:
+                page.click("#filter-button")
+                page.keyboard.press("End")
+                page.keyboard.press("Enter")
+                assert page.locator("tbody tr").count() == len(skipped)
+                page.click("#filter-button")
+                page.keyboard.press("Home")
+                page.keyboard.press("Enter")
             page.click("#filter-button")
             page.keyboard.press("ArrowDown")
             page.keyboard.press("Enter")

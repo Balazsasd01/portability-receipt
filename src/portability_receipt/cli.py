@@ -169,6 +169,7 @@ def run_case(
     measure=False,
     suite=None,
     image=None,
+    catalogs=None,
 ):
     work.mkdir()
     checkout, cwd, env = plan(work, profile)
@@ -179,6 +180,9 @@ def run_case(
         if destination.is_dir():
             shutil.rmtree(destination)
         shutil.copytree(source, destination)
+    for name, content in (catalogs or {}).items():
+        with (checkout / name).open("xb") as stream:
+            stream.write(content)
     if custom:
         env.update(custom.get(profile, {}))
     if patch:

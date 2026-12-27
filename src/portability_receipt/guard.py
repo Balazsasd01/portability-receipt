@@ -271,6 +271,17 @@ def main():
         metavar="PATH",
         help="Run trusted pip wheel builds and copy a generated Python version file into each fixed-suite snapshot",
     )
+    parser.add_argument(
+        "--compile-messages",
+        type=Path,
+        metavar="LOCALE_DIR",
+        help="Compile gettext PO files in each revision (requires the gettext extra)",
+    )
+    parser.add_argument(
+        "--fail-on-skip",
+        action="store_true",
+        help="Require review if any fixed or native test is skipped",
+    )
     engines = parser.add_mutually_exclusive_group()
     engines.add_argument(
         "--pytest", metavar="TEST_DIR", help="Compare fixed pytest tests"
@@ -311,6 +322,8 @@ def main():
         )
     if not (args.unittest or args.pytest) and (
         args.build_version_file
+        or args.compile_messages
+        or args.fail_on_skip
         or args.suite_ref
         or args.pattern != "test*.py"
         or args.html

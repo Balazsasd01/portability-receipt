@@ -1,6 +1,8 @@
 """Compare the same unittest suite across independent Git snapshots."""
 
+import gettext
 import hashlib
+import io
 import json
 import re
 import shutil
@@ -91,6 +93,44 @@ def build_version(repo, sha, path, timeout):
         return target.read_bytes()
 
 
+def compile_messages(archive, directory, suite):
+    if (
+        directory.anchor
+        or not directory.parts
+        or ".." in directory.parts
+        or ":" in str(directory)
+        or directory.is_relative_to(suite)
+        or suite.is_relative_to(directory)
+    ):
+        raise InputError(
+            "Choose a locale directory inside the repository separate from the suite"
+        )
+    try:
+        import polib
+    except ImportError as exc:
+        raise InputError(
+            "Install portability-receipt[gettext] to compile translations"
+        ) from exc
+
+    catalogs = {}
+    with tempfile.TemporaryDirectory(prefix="receipt-catalogs-") as tmp:
+        root = Path(tmp) / "snapshot"
+        unpack(archive, root)
+        for po in sorted((root / directory).glob("*/LC_MESSAGES/*.po")):
+            target = po.with_suffix(".mo")
+            if target.exists():
+                raise InputError("Refusing to overwrite a committed MO catalog")
+            try:
+                content = polib.pofile(str(po), check_for_duplicates=True).to_binary()
+                gettext.GNUTranslations(io.BytesIO(content))
+            except (OSError, ValueError, LookupError, TypeError, SyntaxError) as exc:
+                raise InputError(f"Cannot compile {po.relative_to(root)}") from exc
+            catalogs[target.relative_to(root)] = content
+    if not catalogs:
+        raise InputError("Expected locale/<language>/LC_MESSAGES/*.po catalogs")
+    return catalogs
+
+
 def compare(args, base, head, locate):
     relative = Path(args.unittest or args.pytest)
     if (
@@ -148,9 +188,14 @@ def compare(args, base, head, locate):
         ):
             raise InputError("Use a full clone with tags for version builds")
         generated = {}
+        translations = {}
 
         def run(sha, native=False):
             archive_commit(args.repo, sha, archive)
+            if args.compile_messages and sha not in translations:
+                translations[sha] = compile_messages(
+                    archive, args.compile_messages, relative
+                )
             patch = None
             if path:
                 if sha not in generated:
@@ -167,6 +212,7 @@ def compare(args, base, head, locate):
                     command,
                     args.timeout,
                     patch=patch,
+                    catalogs=translations.get(sha),
                     suite=None if native else (source, relative),
                 )
                 if case["status"] != "passed":
@@ -263,6 +309,15 @@ def compare(args, base, head, locate):
             "rows": rows,
             "native_tests": native["tests"],
         }
+        skips = {
+            name: list(run_data["tests"].values()).count("skip")
+            for name, run_data in (("base", old), ("head", new), ("native", native))
+        }
+        if args.fail_on_skip:
+            result["fail_on_skip"] = True
+            if any(skips.values()) and result["verdict"] == "passed":
+                result["verdict"] = "review"
+        result["skipped"] = skips
         diagnostics = {}
         for role, run_data in (("base", old), ("head", new), ("native", native)):
             reason = run_data.get("reason", run_data["status"])
@@ -281,6 +336,11 @@ def compare(args, base, head, locate):
                 return "unknown"
 
             result["bisect"] = locate(args.repo, base, head, check)
+        if translations:
+            result["gettext"] = {
+                "directory": args.compile_messages.as_posix(),
+                "catalogs": {sha: len(files) for sha, files in translations.items()},
+            }
         if path:
             result["build"] = {
                 "version_file": path.as_posix(),
@@ -349,6 +409,13 @@ def publish(result, html, summary):
         lines.append(
             f"Test IDs compared: {len(result['rows'])}. Differences: {len(changes)}."
         )
+        if "skipped" in result:
+            lines.append(
+                "Skipped: "
+                + ", ".join(
+                    f"{key} {count}" for key, count in result["skipped"].items()
+                )
+            )
         if "build" in result:
             lines.append(
                 f"Generated version module: {safe_cell(result['build']['version_file'])}"

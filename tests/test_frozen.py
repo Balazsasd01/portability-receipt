@@ -199,6 +199,46 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
             "private_fixture_72894", json.dumps(report) + summary.read_text()
         )
 
+    def test_skip_policy_preserves_default_and_regressions(self):
+        (self.root / "tests/test_skip.py").write_text(
+            "import unittest\nclass Optional(unittest.TestCase):\n"
+            "    def test_optional(self): self.skipTest('not configured')\n"
+        )
+        self.git("add", ".")
+        self.git("commit", "-qm", "optional test")
+        self.base = self.git("rev-parse", "HEAD")
+        self.assertEqual(self.guard(0)["verdict"], "passed")
+        report = self.guard(4, "--fail-on-skip")
+        self.assertEqual(report["skipped"], {"base": 1, "head": 1, "native": 1})
+        self.assertEqual(report["verdict"], "review")
+        self.commit(2, "self.assertEqual(price, 0)")
+        self.assertEqual(self.guard(2, "--fail-on-skip")["verdict"], "regression")
+
+    @unittest.skipUnless(importlib.util.find_spec("polib"), "requires gettext extra")
+    def test_gettext_catalogs_are_revision_specific(self):
+        po = self.root / "locale/fr/LC_MESSAGES/demo.po"
+        po.parent.mkdir(parents=True)
+        po.write_text('msgid "Hello"\nmsgstr "Bonjour"\n')
+        (self.root / "tests/test_translation.py").write_text(
+            "import unittest, gettext\nfrom pathlib import Path\n"
+            "class Messages(unittest.TestCase):\n"
+            "    def test_translation(self):\n"
+            "        root = Path(__file__).resolve().parents[1]\n"
+            "        t = gettext.translation('demo', root / 'locale', ['fr'])\n"
+            "        self.assertEqual(t.gettext('Hello'), 'Bonjour')\n"
+        )
+        self.git("add", ".")
+        self.git("commit", "-qm", "translate")
+        self.base = self.git("rev-parse", "HEAD")
+        po.write_text('msgid "Hello"\nmsgstr "Bonsoir"\n')
+        self.git("commit", "-qam", "break translation")
+        result = self.guard(2, "--compile-messages", "locale", "--fail-on-skip")
+        self.assertEqual(
+            result["gettext"]["catalogs"], {self.base: 1, result["head"]: 1}
+        )
+        self.assertEqual(result["rows"][-1]["change"], "regression")
+        self.assertFalse(po.with_suffix(".mo").exists())
+
     def test_removed_test(self):
         self.git("rm", "tests/test_price.py")
         self.git("commit", "-qm", "delete")

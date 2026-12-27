@@ -25,6 +25,7 @@ where = ["src"]
 
 [project.optional-dependencies]
 pytest = ["pytest>=8"]
+gettext = ["polib>=1.2,<2"]
 metrics = ["psutil>=5.9"]
 mcp = ["mcp>=1.12,<2"]
 
