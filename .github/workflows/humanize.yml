@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.14'
-      - run: python -m pip install ".[gettext]" polib==1.2.0 pytest==9.2.0 hatchling==1.33.0 hatch-vcs==0.5.0 setuptools-scm==10.3.4 freezegun==1.5.5
+      - run: python -m pip install ".[gettext]" polib==1.2.0 pytest==9.2.0 hatchling==1.33.0 hatch-vcs==0.5.0 setuptools-scm==10.3.4 freezegun==1.5.5 coverage==7.18.1
       - name: Compare the same tests with and without translations
         run: |
           git clone --no-checkout https://github.com/python-humanize/humanize.git ../humanize-history
@@ -25,6 +25,23 @@ jobs:
           test "$status" = 4
           receipt-guard "${args[@]}" --compile-messages src/humanize/locale --output complete.json --html complete.html --summary "$GITHUB_STEP_SUMMARY" > /dev/null
           python checks/verify_humanize.py skipped.json complete.json
+      - name: Locate both transitions with the same two tests
+        run: |
+          args=(--repo ../humanize-history --suite-ref 2968d44280a68f775db73ddeb2f2fc6c05edac84 --pytest tests --pattern test_filesize.py --pytest-k "test_args58 or test_args59" --build-version-file src/humanize/_version.py --timeout 90)
+          status=0
+          receipt-guard "${args[@]}" --base 073a00b4cae648cb79e494eefb0389f5b038ffce --head c11c08add7cfe22de4f27cd275c89a789c970dae --bisect --output regression.json --html regression.html > /dev/null || status=$?
+          test "$status" = 2
+          receipt-guard "${args[@]}" --base c11c08add7cfe22de4f27cd275c89a789c970dae --head 2968d44280a68f775db73ddeb2f2fc6c05edac84 --bisect-fix --require-fix --output fix.json --html fix.html > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          regression = json.loads(Path("regression.json").read_bytes())
+          fix = json.loads(Path("fix.json").read_bytes())
+          assert regression["bisect"]["first_bad"] == "fb61d5aae902e4526cd733a90d7a96ecded11b0e"
+          assert fix["bisect"]["first_fixed"] == "2968d44280a68f775db73ddeb2f2fc6c05edac84"
+          broken = {r["test"] for r in regression["rows"] if r["change"] == "regression"}
+          assert len(broken) == 2 and broken == {r["test"] for r in fix["rows"] if r["change"] == "fixed"}
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
@@ -34,3 +51,7 @@ jobs:
             skipped.html
             complete.json
             complete.html
+            regression.json
+            regression.html
+            fix.json
+            fix.html

@@ -1,0 +1,72 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "c11c08add7cfe22de4f27cd275c89a789c970dae",
+  "head": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+  "suite": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+  "directory": "tests",
+  "pattern": "test_filesize.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args58-1 Byte]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args59-1 Byte]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    }
+  ],
+  "native_tests": {
+    "tests/test_filesize.py::test_naturalsize[test_args58-1 Byte]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args59-1 Byte]": "pass"
+  },
+  "require_fix": true,
+  "pytest_k": "test_args58 or test_args59",
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "bisect": {
+    "first_fixed": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+    "last_failing": "8059ebe1732c89177709476165f6e87cc76fe1b7",
+    "probes": [
+      {
+        "commit": "15230fbfdcae5ca46fa831f656378b2275b88f53",
+        "state": "fail"
+      },
+      {
+        "commit": "f772e59bf67b14e8f5565d9f489966db1df45381",
+        "state": "fail"
+      },
+      {
+        "commit": "8059ebe1732c89177709476165f6e87cc76fe1b7",
+        "state": "fail"
+      }
+    ]
+  },
+  "build": {
+    "version_file": "src/humanize/_version.py",
+    "sha256": {
+      "c11c08add7cfe22de4f27cd275c89a789c970dae": "0a871dc044a3118cb8d46f1c41a232a9a103e4814417a6d11fd4cce6c3c3533b",
+      "2968d44280a68f775db73ddeb2f2fc6c05edac84": "6a04113fa382ec79d35a4312212e0503c65a561daad3678e7aeb8f19a0521aa2",
+      "15230fbfdcae5ca46fa831f656378b2275b88f53": "30d2be470bcdd5f2c7370ca18e9a92ac5e1805bfa661d6421d109de1fcd56a89",
+      "f772e59bf67b14e8f5565d9f489966db1df45381": "629f64f204328555e5c4270196d32d783c2a23a8ecc2a41bc29f2e59ff98008f",
+      "8059ebe1732c89177709476165f6e87cc76fe1b7": "35fc6bf684e68dd82ae44b83c4742aa01252a9ca9582e623cce6a07e2a5a3695"
+    }
+  },
+  "tests": {}
+}

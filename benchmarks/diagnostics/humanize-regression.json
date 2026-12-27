@@ -1,0 +1,95 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "073a00b4cae648cb79e494eefb0389f5b038ffce",
+  "head": "c11c08add7cfe22de4f27cd275c89a789c970dae",
+  "suite": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+  "directory": "tests",
+  "pattern": "test_filesize.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "regression",
+  "rows": [
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args58-1 Byte]",
+      "base": "pass",
+      "head": "fail:AssertionError",
+      "native": "missing",
+      "change": "regression"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args59-1 Byte]",
+      "base": "pass",
+      "head": "fail:AssertionError",
+      "native": "missing",
+      "change": "regression"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args58-3.14 MB]",
+      "base": "missing",
+      "head": "missing",
+      "native": "pass",
+      "change": "new"
+    },
+    {
+      "test": "tests/test_filesize.py::test_naturalsize[test_args59-2.930K]",
+      "base": "missing",
+      "head": "missing",
+      "native": "pass",
+      "change": "new"
+    }
+  ],
+  "native_tests": {
+    "tests/test_filesize.py::test_naturalsize[test_args58-3.14 MB]": "pass",
+    "tests/test_filesize.py::test_naturalsize[test_args59-2.930K]": "pass"
+  },
+  "pytest_k": "test_args58 or test_args59",
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "bisect": {
+    "first_bad": "fb61d5aae902e4526cd733a90d7a96ecded11b0e",
+    "last_good": "fd230cf1c51ae28a2c74ac3c62be2183d26b4c6a",
+    "probes": [
+      {
+        "commit": "fd230cf1c51ae28a2c74ac3c62be2183d26b4c6a",
+        "state": "pass"
+      },
+      {
+        "commit": "c6455cfee2eef8c4ee2ed2f3b91613251046df7a",
+        "state": "fail"
+      },
+      {
+        "commit": "724263d379f048c036c0f78be02f40d32873e0d5",
+        "state": "fail"
+      },
+      {
+        "commit": "89b0f0f2f9187133d03e0f23b4d48d1a0f74f046",
+        "state": "fail"
+      },
+      {
+        "commit": "fb61d5aae902e4526cd733a90d7a96ecded11b0e",
+        "state": "fail"
+      }
+    ]
+  },
+  "build": {
+    "version_file": "src/humanize/_version.py",
+    "sha256": {
+      "073a00b4cae648cb79e494eefb0389f5b038ffce": "b5a90f843d8c884cd2203caae5fe8457ab2e1b66d640a8cc6cf7875f49c6437a",
+      "c11c08add7cfe22de4f27cd275c89a789c970dae": "0a871dc044a3118cb8d46f1c41a232a9a103e4814417a6d11fd4cce6c3c3533b",
+      "fd230cf1c51ae28a2c74ac3c62be2183d26b4c6a": "0e75a8f4f98e5b8ce6ebc3a9caf1ce823ab55751c6ef84e865b21bb050e8e59a",
+      "c6455cfee2eef8c4ee2ed2f3b91613251046df7a": "23a4352238bf849988a7b5b790f6a5ddbe394ad471f9bc67a944e551eece408b",
+      "724263d379f048c036c0f78be02f40d32873e0d5": "cf74c297fd3d0038b01be7407e1929ede2eae730a9e4e52f9137da3c8da4cfbd",
+      "89b0f0f2f9187133d03e0f23b4d48d1a0f74f046": "3c42356702eb0656c7b2536fe712de1d5a89ea8b4708c85ce192226817ba066a",
+      "fb61d5aae902e4526cd733a90d7a96ecded11b0e": "0d2b76df5d59b9cbd135701703fe5385338a4b9bbf79224ef13f8a8ff89804c5"
+    }
+  },
+  "tests": {}
+}

@@ -14,6 +14,10 @@ Run the same command under small environment changes, inspect a failing Python f
 
 Add `--require-fix` when you expect a test to fail on the older code and pass on the newer code. If all selected tests already passed before the change, the guard requests review (exit 4). [Run six real examples](benchmarks/fixes/README.md) or inspect the [Flask IPv6 report](https://balazsasd01.github.io/portability-receipt/flask.html).
 
+## When did the behavior change?
+
+From the development checkout, compare a known passing revision to a failing one with `--bisect`. Reverse the test outcomes and use `--bisect-fix` to locate a fix. [Reproduce both Humanize searches](benchmarks/diagnostics/README.md#locating-a-regression-and-its-fix). The fix search is newer than PyPI 0.6.0.
+
 ## Did the tests run?
 
 Add `--fail-on-skip` to a fixed-suite comparison to flag skipped tests in CI. In [a Humanize control run](https://balazsasd01.github.io/portability-receipt/humanize-skipped.html), 24 tests skipped because translation files were missing. With `--compile-messages src/humanize/locale`, [all 631 ran](https://balazsasd01.github.io/portability-receipt/humanize-complete.html). [Repeat both runs](benchmarks/diagnostics/README.md#checking-all-631-tests) from source.

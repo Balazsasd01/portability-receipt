@@ -28,6 +28,8 @@ publish(json.loads(source.read_bytes()), out / "comparison.html", None)
 body{max-width:760px;margin:12vh auto;padding:24px}a{color:#ff9965}h1{font-size:48px;letter-spacing:-2px}
 li{margin:18px 0}p{color:#b4b8c2}small{color:#999}</style>
 <h1>Revision Lens</h1><p>Inspect Python test results across Git revisions.</p>
+<h2>When did Humanize change?</h2>
+<p>Follow two tests through three releases. See <a href="humanize-regression.html">where they broke</a> and <a href="humanize-fix.html">where they recovered</a>. Expand the intermediate revisions to inspect each probe.</p>
 <h2>Six bug fixes</h2>
 <p>Select Fixed in each report to see which tests failed on the parent commit.</p>
 <ul>

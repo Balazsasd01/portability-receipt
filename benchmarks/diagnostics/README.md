@@ -60,3 +60,22 @@ The [control](humanize-skipped.json) and [compiled run](humanize-complete.json) 
 The optional gettext extra uses polib to compile each language's LC_MESSAGES/*.po files. The runner checks each binary with Python's GNUTranslations reader and copies it into fresh snapshots. It refuses to replace committed MO files. This is a compilation step, not a substitute for GNU msgfmt's format checks.
 
 For either fixed-suite runner, --fail-on-skip raises an otherwise passing comparison to review if a base, head or native result is skipped. Expected failures are separate. A regression still exits 2 and inconclusive results still exit 3. To inspect skips in the offline report, select **Skipped in any run**.
+
+## Locating a regression and its fix
+
+Start from the full clone and environment above. Older Humanize configurations import a coverage warning class even when coverage measurement is off. Install coverage and use the development checkout.
+
+```sh
+python -m pip install . coverage==7.18.1
+receipt-guard --repo ../humanize-history --suite-ref 2968d44280a68f775db73ddeb2f2fc6c05edac84 --pytest tests --pattern test_filesize.py --pytest-k "test_args58 or test_args59" --build-version-file src/humanize/_version.py --timeout 90 --base 073a00b4cae648cb79e494eefb0389f5b038ffce --head c11c08add7cfe22de4f27cd275c89a789c970dae --bisect --output regression.json --html regression.html
+```
+
+The expected exit is 2. Run the second comparison separately:
+
+```sh
+receipt-guard --repo ../humanize-history --suite-ref 2968d44280a68f775db73ddeb2f2fc6c05edac84 --pytest tests --pattern test_filesize.py --pytest-k "test_args58 or test_args59" --build-version-file src/humanize/_version.py --timeout 90 --base c11c08add7cfe22de4f27cd275c89a789c970dae --head 2968d44280a68f775db73ddeb2f2fc6c05edac84 --bisect-fix --require-fix --output fix.json --html fix.html
+```
+
+Two tests from 4.12.3 check that a float and a string both produce "1 Byte". The [regression report](humanize-regression.json) brackets the failure between fd230cf and [fb61d5a](https://github.com/python-humanize/humanize/commit/fb61d5aae902e4526cd733a90d7a96ecded11b0e), where integer formatting changed. The 4.12.1 native suite used the same parameter indices for different inputs. Their different node IDs appear separately. The [fix report](humanize-fix.json) brackets recovery between 8059ebe and [2968d44](https://github.com/python-humanize/humanize/commit/2968d44280a68f775db73ddeb2f2fc6c05edac84).
+
+Both searches assume one transition along the first-parent chain. Each probe checks the same set of changed tests. Mixed results, missing tests and different exception types are unknown. The search tries nearby revisions, stopping after eight unknown probes or when no testable midpoint remains. A blocked search reports bounds instead of naming a culprit. Setup errors such as a failed wheel build still stop the command. The fix search implies --require-fix and requests review when the transition cannot be isolated. Only run this on trusted history. Each probe can execute builds and tests.
