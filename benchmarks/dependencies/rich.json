@@ -115,6 +115,14 @@
     "pytest-9.2.0-py3-none-any.whl",
     "markdown_it_py-4.4.0-py3-none-any.whl"
   ],
+  "package_changes": {
+    "pygments": [
+      "2.19.2",
+      "2.20.0",
+      "2.21.0",
+      "2.21.1"
+    ]
+  },
   "differences": [
     {
       "test": "tests/test_markdown.py::test_inline_code_in_table_cells",

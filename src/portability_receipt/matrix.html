@@ -12,7 +12,7 @@ header,nav,footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 header{border-bottom:1px solid;padding-block:12px!important}header strong{margin-right:auto}
 button,summary{cursor:pointer}main{padding-top:36px}
 code,.mono{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-#info,footer{color:var(--quiet);overflow-wrap:anywhere}
+#info,footer,#inventory{color:var(--quiet);overflow-wrap:anywhere}
 nav{margin:28px 0 14px}input{min-width:0;flex:1}
 button[aria-pressed=true]{border-color:#ff8748;color:var(--text);background:var(--hover)}
 .scroll{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:10px}
@@ -43,6 +43,7 @@ tbody tr+tr{border-top:1px solid var(--line)}
 <main>
 <div id="range"></div><h1>Dependency comparison</h1>
 <p id="info"></p>
+<section id="inventory" aria-label="Package changes"></section>
 <nav aria-label="Filter results">
 <input type="search" id="query" aria-label="Search tests" placeholder="Search tests" spellcheck="false">
 <button id="changed" aria-pressed="false">Differences only</button>
@@ -72,6 +73,15 @@ el('context').textContent=data.system+' / Python '+data.python+' / '+data.trials
 el('changed').disabled=data.differences===null;
 el('info').textContent=data.differences===null?'A comparison requires at least two wheels with stable test results.':
  changes.size+' of '+names.length+' tests changed across '+data.matrix.length+' wheels.';
+const packages=Object.entries(inventory||{});
+const note=inventory===null?'Package comparison unavailable. At least two complete inventories are required.':
+ packages.length===0?'All recorded package versions match.':
+ packages.length===1?'One installed package changed across the environments.':
+ packages.length+' packages changed. Test differences cannot be attributed to one package from these runs alone.';
+append(el('inventory'),'p',note);
+for(const [name,versions] of packages){
+ append(el('inventory'),'code',name+'  '+versions.map(v=>v??'absent').join(' / '));
+}
 for(const row of data.matrix){
  const th=append(el('columns'),'th',wheelName(row));
  th.scope='col';

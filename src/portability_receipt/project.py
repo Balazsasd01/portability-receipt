@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import platform
+import re
 import subprocess
 import tempfile
 import venv
@@ -206,6 +207,22 @@ def trial_status(tests):
     return "passed"
 
 
+def package_changes(rows):
+    """Compare complete pip inventories in candidate order, including removals."""
+    if len(rows) < 2 or any(not row.get("installed") for row in rows):
+        return None
+    environments = [
+        {re.sub(r"[-_.]+", "-", k).lower(): v for k, v in row["installed"].items()}
+        for row in rows
+    ]
+    changes = {}
+    for package in sorted(set().union(*environments)):
+        versions = [env.get(package) for env in environments]
+        if len(set(versions)) > 1:
+            changes[package] = versions
+    return changes
+
+
 def compare_matrix(rows):
     if len(rows) < 2 or any(not r.get("tests") for r in rows):
         return None
@@ -324,9 +341,16 @@ def matrix(archive, wheels, script, *, pytest=False, shared=()):
 def render_matrix(result, output):
     from .reports import offline_template
 
-    payload = json.dumps(result, ensure_ascii=True).replace("<", r"\u003c")
+    payload = (
+        json.dumps(result)
+        + ", inventory="
+        + json.dumps(package_changes(result.get("matrix", [])))
+    )
     output.write_text(
-        offline_template("matrix.html").replace("/*DATA*/", payload), encoding="utf8"
+        offline_template("matrix.html").replace(
+            "/*DATA*/", payload.replace("<", r"\u003c")
+        ),
+        encoding="utf8",
     )
 
 
@@ -411,6 +435,7 @@ def run(parser):
                         "file": args.script,
                         "trials": 2,
                         "shared": [w.name for w in args.with_wheel],
+                        "package_changes": package_changes(result["matrix"]),
                         "differences": compare_matrix(result["matrix"]),
                     }
                 )

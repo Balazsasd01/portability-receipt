@@ -13,6 +13,9 @@ with sync_playwright() as pw:
     for width in (360, 1280):
         page = browser.new_page(viewport={"width": width, "height": 850}, offline=True)
         page.goto(report.as_uri())
+        assert "One installed package changed" in page.inner_text("#inventory")
+        assert "pygments" in page.inner_text("#inventory")
+        assert "2.19.2 / 2.20.0 / 2.21.0 / 2.21.1" in page.inner_text("#inventory")
         assert page.locator("#rows tr").count() == 8
         assert page.locator("#rows .fail").count() == 2
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

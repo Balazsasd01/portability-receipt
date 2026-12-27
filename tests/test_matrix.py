@@ -8,6 +8,7 @@ from portability_receipt.cli import InputError, plan
 from portability_receipt.project import (
     compare_matrix,
     matrix,
+    package_changes,
     pytest_trial,
     trial_status,
 )
@@ -19,10 +20,29 @@ class MatrixTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "unsafe.html"
-            render_matrix({"file": "</script><script>alert(1)</script>"}, output)
+            render_matrix(
+                {
+                    "matrix": [
+                        {"installed": {"pkg": "</script><script>alert(1)</script>"}},
+                        {"installed": {"pkg": "2"}},
+                    ]
+                },
+                output,
+            )
             html = output.read_text(encoding="utf8")
             self.assertNotIn("<script>alert(1)", html)
             self.assertIn(r"\u003c/script>", html)
+
+    def test_inventory_changes(self):
+        old = {"installed": {"My_Lib": "1", "helper": "3", "Gone": "1"}}
+        new = {"installed": {"my.lib": "2", "helper": "3", "Extra": "1"}}
+        self.assertEqual(
+            package_changes([old, new]),
+            {"my-lib": ["1", "2"], "gone": ["1", None], "extra": [None, "1"]},
+        )
+        self.assertEqual(package_changes([old, old]), {})
+        self.assertIsNone(package_changes([old]))
+        self.assertIsNone(package_changes([old, {"status": "install-failed"}]))
 
     def test_missing_is_distinct_from_skip(self):
         rows = [{"tests": {"a": "pass", "b": "skip"}}, {"tests": {"a": "pass"}}]
