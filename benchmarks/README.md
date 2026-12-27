@@ -31,3 +31,5 @@ The script exits nonzero if any comparison is inconclusive, regresses or require
 | python-attrs/attrs | 33 | passed | 5.349 |
 | pallets/itsdangerous | 297 | passed | 5.458 |
 | un33k/python-slugify | 2 | passed | 1.307 |
+
+See the [follow-up investigation](diagnostics/README.md) for a controlled Blinker rerun and the Humanize import diagnosis.

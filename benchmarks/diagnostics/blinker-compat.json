@@ -1,0 +1,173 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "cfe116fa7912d8dcb0deee4907aa63d1efaadf5b",
+  "head": "669f3a027828d19786e708b511277fabcd6b9532",
+  "suite": "669f3a027828d19786e708b511277fabcd6b9532",
+  "directory": "tests",
+  "pattern": "test_signals.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_signals.py::test_async_receiver",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_decorated_receiver",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_empty_bucket_growth",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_filtered_receiver",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_filtered_receiver_weakref",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_has_receivers",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_instance_doc",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_instancemethod_receiver",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_int_sender",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_mute_signal",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_named_blinker",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_namespace",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_no_double_send",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_signal_signals_any_sender",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_signal_signals_strong_sender",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_signal_signals_weak_sender",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_signal_weak_receiver_vanishes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_strong_receiver",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_signals.py::test_weak_receiver",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_signals.py::test_signal_signals_any_sender": "pass",
+    "tests/test_signals.py::test_signal_signals_strong_sender": "pass",
+    "tests/test_signals.py::test_signal_weak_receiver_vanishes": "pass",
+    "tests/test_signals.py::test_signal_signals_weak_sender": "pass",
+    "tests/test_signals.py::test_empty_bucket_growth": "pass",
+    "tests/test_signals.py::test_namespace": "pass",
+    "tests/test_signals.py::test_weak_receiver": "pass",
+    "tests/test_signals.py::test_strong_receiver": "pass",
+    "tests/test_signals.py::test_async_receiver": "pass",
+    "tests/test_signals.py::test_instancemethod_receiver": "pass",
+    "tests/test_signals.py::test_filtered_receiver": "pass",
+    "tests/test_signals.py::test_filtered_receiver_weakref": "pass",
+    "tests/test_signals.py::test_decorated_receiver": "pass",
+    "tests/test_signals.py::test_no_double_send": "pass",
+    "tests/test_signals.py::test_has_receivers": "pass",
+    "tests/test_signals.py::test_instance_doc": "pass",
+    "tests/test_signals.py::test_named_blinker": "pass",
+    "tests/test_signals.py::test_mute_signal": "pass",
+    "tests/test_signals.py::test_int_sender": "pass"
+  },
+  "tests": {}
+}

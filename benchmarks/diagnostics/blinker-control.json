@@ -1,0 +1,33 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "cfe116fa7912d8dcb0deee4907aa63d1efaadf5b",
+  "head": "669f3a027828d19786e708b511277fabcd6b9532",
+  "suite": "669f3a027828d19786e708b511277fabcd6b9532",
+  "directory": "tests",
+  "pattern": "test_signals.py",
+  "trials": 2,
+  "status": {
+    "base": "failed",
+    "head": "failed",
+    "native": "failed"
+  },
+  "verdict": "inconclusive",
+  "rows": [],
+  "native_tests": {},
+  "diagnostics": {
+    "base": {
+      "code": "asyncio_config",
+      "hint": "pytest rejected asyncio_mode. Check that the project environment includes a compatible pytest-asyncio plugin."
+    },
+    "head": {
+      "code": "asyncio_config",
+      "hint": "pytest rejected asyncio_mode. Check that the project environment includes a compatible pytest-asyncio plugin."
+    },
+    "native": {
+      "code": "asyncio_config",
+      "hint": "pytest rejected asyncio_mode. Check that the project environment includes a compatible pytest-asyncio plugin."
+    }
+  },
+  "tests": {}
+}

@@ -1,4 +1,5 @@
 """Build the public demo from recorded results with the installed renderer."""
+
 import json
 from pathlib import Path
 
@@ -9,16 +10,27 @@ out = Path("site")
 out.mkdir(exist_ok=True)
 for path in sorted(Path("sample/history").glob("*.json")):
     save(json.loads(path.read_bytes()), out / "environment")
+for source in Path("benchmarks/diagnostics").glob("*.json"):
+    publish(
+        json.loads(source.read_bytes()), out / source.with_suffix(".html").name, None
+    )
+    (out / source.name).write_bytes(source.read_bytes())
 source = Path("docs/0.3/slugify.json")
 publish(json.loads(source.read_bytes()), out / "comparison.html", None)
 (out / "comparison.json").write_bytes(source.read_bytes())
-(out / "index.html").write_text("""<!doctype html><html lang="en"><meta charset="utf-8">
+(out / "index.html").write_text(
+    """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Revision Lens</title>
 <style>html{color-scheme:dark;background:#101113;color:#eee;font:16px/1.7 system-ui}
 body{max-width:760px;margin:12vh auto;padding:24px}a{color:#ff9965}h1{font-size:48px;letter-spacing:-2px}
 li{margin:18px 0}p{color:#b4b8c2}small{color:#999}</style>
 <h1>Revision Lens</h1><p>Inspect Python test results across Git revisions.</p>
 <ul><li><a href="comparison.html">Compare a python-slugify fix</a><p>A recorded upstream test fails on the parent commit and passes after the fix.</p></li>
+<li>Why did Blinker stop before running any tests?
+<p>With the same Python, pytest and commits, compare the <a href="blinker-control.html">missing plugin</a> with the <a href="blinker-compat.html">19 passing tests after installation</a>.</p></li>
+<li><a href="humanize.html">Inspect a missing build artifact</a><p>Humanize imports a version module that its build normally creates.</p></li>
 <li><a href="environment/">Inspect environment checks</a><p>A local example records working-directory and console-encoding failures, followed by a tested patch.</p></li></ul>
 <p>These reports contain saved execution results. Filtering and exports work in your browser. This site does not execute uploaded code.</p>
-<a href="https://github.com/Balazsasd01/portability-receipt">Source and reproduction instructions</a></html>""",encoding="utf8")
+<a href="https://github.com/Balazsasd01/portability-receipt">Source and reproduction instructions</a></html>""",
+    encoding="utf8",
+)

@@ -112,6 +112,26 @@ class FrozenTests(unittest.TestCase):
             "equality replaced by truth or presence check", report["tests"].values()
         )
 
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest extra")
+    def test_private_collection_error(self):
+        (self.root / "tests/test_import.py").write_text(
+            "import private_fixture_72894\n"
+        )
+        (self.root / "pyproject.toml").write_text(
+            '[tool.hatch.build.hooks.vcs]\nversion-file = "src/private_fixture_72894.py"\n'
+        )
+        self.git("add", ".")
+        self.git("commit", "-qm", "missing generated module")
+        self.base = self.git("rev-parse", "HEAD")
+        summary = self.root / "summary.md"
+        report = self.guard(3, "--summary", str(summary), runner="--pytest")
+        self.assertEqual(report["rows"], [])
+        self.assertEqual(report["diagnostics"]["head"]["code"], "missing_version_file")
+        self.assertIn("version-file", summary.read_text())
+        self.assertNotIn(
+            "private_fixture_72894", json.dumps(report) + summary.read_text()
+        )
+
     def test_removed_test(self):
         self.git("rm", "tests/test_price.py")
         self.git("commit", "-qm", "delete")

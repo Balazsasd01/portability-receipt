@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -11,6 +12,36 @@ import pytest
 class Outcomes:
     def __init__(self):
         self.records = {}
+        self.problem = None
+
+    def pytest_collectreport(self, report):
+        if not report.failed or self.problem:
+            return
+        self.problem = "collection"
+        # Only classify known failure signatures. Never copy tracebacks to disk.
+        text = str(report.longrepr)
+        missing = re.search(
+            r"ModuleNotFoundError: No module named ['\"]([a-zA-Z0-9_.]+)['\"]", text
+        )
+        if missing:
+            self.problem = "missing_module"
+            module = missing.group(1).replace(".", "/") + ".py"
+            config = Path("pyproject.toml")
+            if config.is_file() and config.stat().st_size <= 1_000_000:
+                contents = config.read_text(encoding="utf8", errors="replace")
+                pattern = (
+                    r"""(?m)^\s*version-file\s*=\s*["'](?:src/)?"""
+                    + re.escape(module)
+                    + r"""["']"""
+                )
+                if re.search(pattern, contents):
+                    self.problem = "missing_version_file"
+
+    def pytest_internalerror(self, excrepr, excinfo):
+        if isinstance(excinfo.value, pytest.PytestConfigWarning):
+            self.problem = "configuration"
+            if "Unknown config option: asyncio_mode" in str(excinfo.value):
+                self.problem = "asyncio_config"
 
     @pytest.hookimpl(hookwrapper=True)
     def pytest_runtest_makereport(self, item, call):
@@ -38,6 +69,10 @@ if __name__ == "__main__":
         options.extend(["-o", "python_files=" + sys.argv[2]])
     result = pytest.main([*options, "--", sys.argv[1]], plugins=[collector])
     if result not in (0, 1, 5):
+        reason = collector.problem or {2: "interrupted", 3: "internal", 4: "usage"}.get(
+            int(result), "runner"
+        )
+        Path(sys.argv[3]).write_text(reason, encoding="ascii")
         raise SystemExit(result)
     if result == 1 and not any(
         v.startswith(("error:", "fail:")) for v in collector.records.values()

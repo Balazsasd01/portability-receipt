@@ -32,6 +32,7 @@ td:not(:first-child):before{content:attr(data-label);color:var(--sub)}input{flex
 <main id="main"><section>
 <small id="range"></small><h1 id="title"></h1>
 <p id="info"></p><div id="strip" aria-hidden="true"></div><div id="stats"></div>
+<div id="diagnostics" hidden></div>
 <p id="searchResult"></p>
 <details id="signals" hidden open><summary>Test changes to review</summary><ul></ul></details>
 <details><summary>Revisions and run status</summary><pre style="white-space:pre-wrap"><code id="details"></code></pre></details>
@@ -63,6 +64,27 @@ for(const [name,reason] of Object.entries(data.tests||{})){
  item.append(code,' ',reason);
  panel.querySelector('ul').append(item);
 }
+const problems=new Map();
+for(const [role,problem] of Object.entries(data.diagnostics||{})){
+ if(!problems.has(problem.hint))problems.set(problem.hint,[]);
+ problems.get(problem.hint).push(role);
+}
+if(problems.size){
+ const box=byId('diagnostics');
+ box.hidden=false;
+ const heading=document.createElement('h2');
+ heading.textContent='Why results are incomplete';
+ box.append(heading);
+ for(const [hint,roles] of problems){
+   const line=document.createElement('p');
+   const label=document.createElement('strong');
+   label.textContent=roles.join(', ');
+   line.append(label,'  ',hint);
+   box.append(line);
+ }
+ byId('info').textContent='Selected suite: '+data.directory+' from '+data.suite.slice(0,10)+'.';
+ byId('trials').textContent=(data.runner||'unittest')+', up to '+data.trials+' trials per run';
+}
 const stats=byId('stats');
 for(const label of ['regression','fixed','uncertain','new','unchanged']){
  const n=data.rows.filter(row=>row.change===label).length;
@@ -83,7 +105,11 @@ for(const label of ['regression','fixed','uncertain','new','unchanged']){
  bar.style.flex=n;
  byId('strip').append(bar);
 }
-if(!stats.children.length)stats.textContent='No comparable results. Check run status.';
+if(!stats.children.length)stats.textContent='No comparable test results.';
+if(!data.rows.length){
+ document.querySelector('main nav').style.display='none';
+ document.querySelector('main table').style.display='none';
+}
 const labels=[...document.querySelectorAll('th')].map(el=>el.textContent);
 function render(){
  const mode=byId('filter').value;
@@ -116,7 +142,7 @@ function render(){
    });
  }
  byId('count').textContent=rows.children.length+' of '+data.rows.length;
- byId('empty').hidden=rows.children.length>0;
+ byId('empty').hidden=rows.children.length>0||!data.rows.length;
 }
 byId('filter').onchange=byId('query').oninput=render;
 byId('theme').onclick=()=>{byId('theme').textContent=document.documentElement.classList.toggle('dark')?'Light mode':'Dark mode'};

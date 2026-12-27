@@ -8,6 +8,21 @@ from pathlib import Path
 
 from .cli import InputError, archive_commit, revision, run_case, unpack
 
+HINTS = {
+    "collection": "pytest could not collect tests. Reproduce collection with pytest --collect-only in the affected checkout.",
+    "missing_module": "An import failed during collection. Check the project's test dependencies and generated files.",
+    "missing_version_file": "A missing module matches the project's version-file setting. Check the upstream build step that generates version metadata.",
+    "asyncio_config": "pytest rejected asyncio_mode. Check that the project environment includes a compatible pytest-asyncio plugin.",
+    "configuration": "pytest stopped on a configuration warning. Check the project's pytest options and plugin versions.",
+    "interrupted": "pytest was interrupted before the suite completed. Check collection and runner logs.",
+    "internal": "pytest stopped with an internal error. Check plugin compatibility in the project environment.",
+    "usage": "pytest rejected its arguments or configuration. Check the test directory and pytest options.",
+    "runner": "The runner stopped before it could record test results.",
+    "timeout": "The trial exceeded its time limit. Check for blocked tests before increasing --timeout.",
+    "empty": "No tests were discovered. Check the test directory and --pattern.",
+    "unstable": "Repeated trials disagreed. Check for shared state and order-dependent tests.",
+}
+
 
 def compare(args, base, head, locate):
     relative = Path(args.unittest or args.pytest)
@@ -57,7 +72,14 @@ def compare(args, base, head, locate):
                     suite=None if native else (source, relative),
                 )
                 if case["status"] != "passed":
-                    return {"status": case["status"], "tests": {}}
+                    reason = case["status"]
+                    if args.pytest and reason == "failed":
+                        reason = "runner"
+                        if output.is_file() and output.stat().st_size <= 64:
+                            code = output.read_text(encoding="ascii", errors="replace")
+                            if code in HINTS:
+                                reason = code
+                    return {"status": case["status"], "tests": {}, "reason": reason}
                 if not output.is_file() or output.stat().st_size > 8_000_000:
                     return {"status": "missing or oversized result", "tests": {}}
                 records = json.loads(output.read_text(encoding="utf8"))
@@ -143,6 +165,13 @@ def compare(args, base, head, locate):
             "rows": rows,
             "native_tests": native["tests"],
         }
+        diagnostics = {}
+        for role, run_data in (("base", old), ("head", new), ("native", native)):
+            reason = run_data.get("reason", run_data["status"])
+            if reason in HINTS:
+                diagnostics[role] = {"code": reason, "hint": HINTS[reason]}
+        if diagnostics:
+            result["diagnostics"] = diagnostics
         if args.bisect and failures:
 
             def check(sha):
@@ -214,6 +243,8 @@ def publish(result, html, summary):
         lines.append(
             f"Test IDs compared: {len(result['rows'])}. Differences: {len(changes)}."
         )
+        for role, diagnostic in result.get("diagnostics", {}).items():
+            lines.append(f"- **{role}** {diagnostic['hint']}")
         if changes:
             lines.extend(
                 [
