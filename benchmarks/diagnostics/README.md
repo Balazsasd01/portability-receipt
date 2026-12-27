@@ -38,3 +38,25 @@ receipt-guard --repo ../humanize-history --base 8059ebe1732c89177709476165f6e87c
 Omit `--build-version-file src/humanize/_version.py` to reproduce the collection error. Use a full clone with upstream tags. The two generated file hashes in the JSON report identify the exact bytes used locally. Build tool versions and line endings can affect them.
 
 The collector classifies the first collection error or a pytest configuration failure. Plugin output and custom project layouts can prevent recognition. Check the upstream project instructions before changing dependencies. The diagnostics field is optional. Historical reports still render without it.
+
+## Checking all 631 tests
+
+Use the main branch and a fresh Python 3.14 environment. From this checkout, with the full Humanize clone described above, run these commands against trusted revisions. The build hooks and tests execute on your machine.
+
+```sh
+python -m pip install ".[gettext]" polib==1.2.0 pytest==9.2.0 hatchling==1.33.0 hatch-vcs==0.5.0 setuptools-scm==10.3.4 freezegun==1.5.5
+receipt-guard --repo ../humanize-history --base 8059ebe1732c89177709476165f6e87cc76fe1b7 --head 2968d44280a68f775db73ddeb2f2fc6c05edac84 --suite-ref 2968d44280a68f775db73ddeb2f2fc6c05edac84 --pytest tests --build-version-file src/humanize/_version.py --fail-on-skip --timeout 90 --output skipped.json --html skipped.html
+```
+
+The control should exit 4 (review). Then run:
+
+```sh
+receipt-guard --repo ../humanize-history --base 8059ebe1732c89177709476165f6e87cc76fe1b7 --head 2968d44280a68f775db73ddeb2f2fc6c05edac84 --suite-ref 2968d44280a68f775db73ddeb2f2fc6c05edac84 --pytest tests --build-version-file src/humanize/_version.py --compile-messages src/humanize/locale --fail-on-skip --timeout 90 --output complete.json --html complete.html
+python checks/verify_humanize.py skipped.json complete.json
+```
+
+The [control](humanize-skipped.json) and [compiled run](humanize-complete.json) used Windows, Python 3.14.6 and the same 631 IDs, with two trials per revision. All 24 previously skipped translation tests passed on both commits. The remaining 607 outcomes stayed the same. The older revision passed 629 tests and failed two. The newer revision passed all 631. The [manual GitHub workflow](../../.github/workflows/humanize.yml) repeats this comparison on Linux.
+
+The optional gettext extra uses polib to compile each language's LC_MESSAGES/*.po files. The runner checks each binary with Python's GNUTranslations reader and copies it into fresh snapshots. It refuses to replace committed MO files. This is a compilation step, not a substitute for GNU msgfmt's format checks.
+
+For either fixed-suite runner, --fail-on-skip raises an otherwise passing comparison to review if a base, head or native result is skipped. Expected failures are separate. A regression still exits 2 and inconclusive results still exit 3. To inspect skips in the offline report, select **Skipped in any run**.

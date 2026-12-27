@@ -1,0 +1,36 @@
+name: Reproduce Humanize
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install ".[gettext]" polib==1.2.0 pytest==9.2.0 hatchling==1.33.0 hatch-vcs==0.5.0 setuptools-scm==10.3.4 freezegun==1.5.5
+      - name: Compare the same tests with and without translations
+        run: |
+          git clone --no-checkout https://github.com/python-humanize/humanize.git ../humanize-history
+          head=2968d44280a68f775db73ddeb2f2fc6c05edac84
+          args=(--repo ../humanize-history --base 8059ebe1732c89177709476165f6e87cc76fe1b7 --head "$head" --suite-ref "$head" --pytest tests --build-version-file src/humanize/_version.py --fail-on-skip --timeout 90)
+          status=0
+          receipt-guard "${args[@]}" --output skipped.json --html skipped.html > /dev/null || status=$?
+          test "$status" = 4
+          receipt-guard "${args[@]}" --compile-messages src/humanize/locale --output complete.json --html complete.html --summary "$GITHUB_STEP_SUMMARY" > /dev/null
+          python checks/verify_humanize.py skipped.json complete.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: humanize-comparison
+          path: |
+            skipped.json
+            skipped.html
+            complete.json
+            complete.html

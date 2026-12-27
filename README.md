@@ -10,6 +10,10 @@ Run the same command under small environment changes, inspect a failing Python f
 
 [0.4.0 release notes](docs/release-0.4.md) include [upstream validation on twelve projects](benchmarks/README.md).
 
+## Did the tests run?
+
+On the main branch, add `--fail-on-skip` to a fixed-suite comparison to flag skipped tests in CI. In [a Humanize control run](https://balazsasd01.github.io/portability-receipt/humanize-skipped.html), 24 tests skipped because translation files were missing. With `--compile-messages src/humanize/locale`, [all 631 ran](https://balazsasd01.github.io/portability-receipt/humanize-complete.html). [Repeat both runs](benchmarks/diagnostics/README.md#checking-all-631-tests) from source. These flags are newer than PyPI 0.5.0.
+
 ## Did a change weaken the test that should catch it?
 
 Run the same committed Python tests against two revisions, then compare the results with the newer revision's own tests. Open `comparison.html` and choose **Regression missed by head tests** to find cases where the old assertion fails but the new test passes.

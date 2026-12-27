@@ -30,6 +30,8 @@ li{margin:18px 0}p{color:#b4b8c2}small{color:#999}</style>
 <p>With the same Python, pytest and commits, compare the <a href="blinker-control.html">missing plugin</a> with the <a href="blinker-compat.html">19 passing tests after installation</a>.</p></li>
 <li>What changed in Humanize?
 <p>Compare the <a href="humanize.html">missing version file</a> with the <a href="humanize-compat.html">70 tests after building each revision</a>. Filter by Fixed to see the two inputs that now produce "1 Byte".</p></li>
+<li>Did the translation tests actually run?
+<p>Filter for <a href="humanize-skipped.html">24 skipped tests</a> in the control. With 33 catalogs compiled per commit, <a href="humanize-complete.html">all 631 tests ran</a>. The two earlier failures are still visible.</p></li>
 <li><a href="environment/">Inspect environment checks</a><p>A local example records working-directory and console-encoding failures, followed by a tested patch.</p></li></ul>
 <p>These reports contain saved execution results. Filtering and exports work in your browser. This site does not execute uploaded code.</p>
 <a href="https://github.com/Balazsasd01/portability-receipt">Source and reproduction instructions</a></html>""",
