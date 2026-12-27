@@ -1,6 +1,6 @@
 # Check a replay environment before running code
 
-These examples use the development checkout. Install the CLI and the project's dependencies in the same environment. The check command reads the ZIP metadata, selected Git revision and host package metadata without running the recorded test. It does not need the original command.
+These examples use Portability Receipt 0.7.0. Install the CLI and the project's dependencies in the same environment. The check command reads the ZIP metadata, selected Git revision and host package metadata without running the recorded test. It does not need the original command.
 
 ## Host packages
 

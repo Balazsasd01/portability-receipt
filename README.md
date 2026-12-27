@@ -1,14 +1,18 @@
 # Portability Receipt
 
-[PyPI 0.6.0](https://pypi.org/project/portability-receipt/0.6.0/) | [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) | [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) | [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.6.0)
+[PyPI 0.7.0](https://pypi.org/project/portability-receipt/0.7.0/) | [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) | [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) | [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.7.0)
 
 Run the same command under small environment changes, inspect a failing Python frame, then test a proposed fix in a disposable copy. The original checkout stays untouched by the harness. Python 3.10+ and Git are required. The core runner has no third-party runtime dependencies.
 
 [Open the live demo](https://balazsasd01.github.io/portability-receipt/) or [add the GitHub Action](docs/action.md).
 
-[What's new in 0.6.0](docs/release-0.6.md) | [Reproduce the two Humanize fixes](benchmarks/diagnostics/README.md#humanize)
+[What's new in 0.7.0](docs/release-0.7.md) | [Reproduce the two Humanize fixes](benchmarks/diagnostics/README.md#humanize)
 
 [0.4.0 release notes](docs/release-0.4.md) include [upstream validation on twelve projects](benchmarks/README.md).
+
+## Which tests import the changed code?
+
+Run `receipt-project impact --base HEAD~1 --ref HEAD` to see import chains in both revisions, including tests affected by a deleted file. [How to interpret the results](docs/impact.md).
 
 ## Did the change fix the bug?
 
@@ -16,15 +20,15 @@ Add `--require-fix` when you expect a test to fail on the older code and pass on
 
 ## Can this environment replay a run?
 
-From a development checkout, use `receipt-replay check run.zip` to compare the current checkout and environment before executing a command. [Track selected installed packages](docs/replay-check.md) when capturing a host run to detect a dependency change even if the lock file is unchanged.
+Use `receipt-replay check run.zip` to compare the current checkout and environment before executing a command. [Track selected installed packages](docs/replay-check.md) when capturing a host run to detect a dependency change even if the lock file is unchanged.
 
 ## Did a dependency update change the result?
 
-The development CLI can run a committed pytest file against several local wheels. [Repeat the Rich compatibility check](benchmarks/dependencies/README.md) to compare the same eight tests across four Pygments versions. The report records the installed versions and identifies the test whose output changed.
+The CLI can run a committed pytest file against several local wheels. [Repeat the Rich compatibility check](benchmarks/dependencies/README.md) to compare the same eight tests across four Pygments versions. [Open the offline report](https://balazsasd01.github.io/portability-receipt/rich-matrix.html) and select **Differences only**.
 
 ## When did the behavior change?
 
-From the development checkout, compare a known passing revision to a failing one with `--bisect`. Reverse the test outcomes and use `--bisect-fix` to locate a fix. [Reproduce both Humanize searches](benchmarks/diagnostics/README.md#locating-a-regression-and-its-fix). The fix search is newer than PyPI 0.6.0.
+Compare a known passing revision to a failing one with `--bisect`. Reverse the test outcomes and use `--bisect-fix` to locate a fix. [Reproduce both Humanize searches](benchmarks/diagnostics/README.md#locating-a-regression-and-its-fix).
 
 ## Did the tests run?
 

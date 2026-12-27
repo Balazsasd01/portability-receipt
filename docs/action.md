@@ -12,9 +12,9 @@ steps:
   - uses: actions/setup-python@v7
     with:
       python-version: '3.12'
-  - run: python -m pip install "portability-receipt[pytest]==0.6.0"
+  - run: python -m pip install "portability-receipt[pytest]==0.7.0"
   # Install your project's test dependencies here.
-  - uses: Balazsasd01/portability-receipt@v0.6.0
+  - uses: Balazsasd01/portability-receipt@v0.7.0
     with:
       base: HEAD~1
       tests: tests
@@ -35,7 +35,7 @@ The AST check flags removed or renamed tests, fewer assertions, added skips, equ
 
 ## Find a change in CI
 
-The development action supports a local repository path (`repo`), a fixed suite revision (`suite-ref`), a filename pattern (`pattern`), pytest selection (`pytest-k`), `fail-on-skip` and `search`. Use the same reviewed development revision of both the action and CLI. For a checkout of this repository, install `python -m pip install ".[pytest]"` and run the local action with `uses: ./`. See [the full Jinja workflow](../.github/workflows/action.yml).
+The action supports a local repository path (`repo`), a fixed suite revision (`suite-ref`), a filename pattern (`pattern`), pytest selection (`pytest-k`), `fail-on-skip` and `search`. Use the same reviewed version of both the action and CLI. For a checkout of this repository, install `python -m pip install ".[pytest]"` and run the local action with `uses: ./`. See [the full Jinja workflow](../.github/workflows/action.yml).
 
 Set `search` to `regression` to find where a passing test began failing, or `fix` to find where a failing test started passing. The default is `none`. For a fix, explicitly select the revision containing the new test with `suite-ref`. Fetch the full first-parent range and trust all intermediate code.
 

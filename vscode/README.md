@@ -6,7 +6,7 @@ Open a trusted Git folder and run **Revision Lens: Compare Revisions** from the 
 
 ## Find the commit behind a change
 
-Version 0.5.0 adds two commands. For fix searches install the development CLI from the repository root with `python -m pip install ".[pytest]"`. Portability Receipt 0.6.0 on PyPI only supports the regression direction.
+Version 0.5.0 adds two commands. For fix searches install `python -m pip install "portability-receipt[pytest]==0.7.0"` in your project environment.
 
 1. Open a trusted Git repository containing the entire range. Install the project's test dependencies in the same environment as receipt-guard.
 2. Run **Revision Lens: Find Regression or Fix**. Choose the direction, the last revision, the test file pattern, the runner, the base revision, the test folder and the revision that supplies the tests.

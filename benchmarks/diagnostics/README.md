@@ -63,7 +63,7 @@ For either fixed-suite runner, --fail-on-skip raises an otherwise passing compar
 
 ## Locating a regression and its fix
 
-Start from the full clone and environment above. Older Humanize configurations import a coverage warning class even when coverage measurement is off. Install coverage and use the development checkout.
+Start from the full clone and environment above. Older Humanize configurations import a coverage warning class even when coverage measurement is off. Install coverage and use the 0.7.0 checkout.
 
 ```sh
 python -m pip install . coverage==7.18.1
