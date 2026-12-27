@@ -45,6 +45,10 @@ def validate(data):
     return data
 
 
+def hidden(row):
+    return row["change"] == "regression" and row["native"] == "pass"
+
+
 def summary(data):
     rows = data["rows"]
     search = data.get("bisect", {})
@@ -54,6 +58,11 @@ def summary(data):
         "suite": data["suite"],
         "verdict": data["verdict"],
         "test_ids": len(rows),
+        "native_passed": sum(row["native"] == "pass" for row in rows),
+        "hidden_regressions": sum(hidden(row) for row in rows),
+        "review_signals": len(data["tests"])
+        if isinstance(data.get("tests"), dict)
+        else 0,
         "changes": dict(Counter(row["change"] for row in rows)),
         "skipped": {
             role: sum(row[role] == "skip" for row in rows)
@@ -69,6 +78,13 @@ def comparison_brief(data):
         f"Comparison {info['base'][:12]} to {info['head'][:12]} | {info['verdict']}",
         f"Tests from {info['suite'][:12]} | {info['test_ids']} test IDs",
     ]
+    lines.append(f"Passing native tests: {info['native_passed']}")
+    if info["hidden_regressions"]:
+        lines.append(
+            f"Regressions with passing native tests: {info['hidden_regressions']}"
+        )
+    if info["review_signals"]:
+        lines.append(f"Test changes to review: {info['review_signals']}")
     lines.extend(f"{k}: {v}" for k, v in sorted(info["changes"].items()))
     lines.extend(f"{k}: {v}" for k, v in info["boundary"].items())
     lines.extend(f"Skipped on {k}: {v}" for k, v in info["skipped"].items() if v)
@@ -89,7 +105,7 @@ def page(data, change="differences", offset=0, limit=20):
         if change == "skipped":
             return "skip" in (row["base"], row["head"], row["native"])
         if change == "hidden":
-            return row["change"] == "regression" and row["native"] == "pass"
+            return hidden(row)
         return row["change"] == change
 
     total = 0

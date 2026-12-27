@@ -109,6 +109,15 @@ with sync_playwright() as pw:
                 if r["change"] != "unchanged" or r["head"] != r["native"]
             ]
             assert page.locator("tbody tr").count() == min(100, len(changes))
+            page.click("#filter-button")
+            page.keyboard.press("ArrowDown")
+            page.keyboard.press("Enter")
+            hidden = [
+                r["test"]
+                for r in data["rows"]
+                if r["change"] == "regression" and r["native"] == "pass"
+            ]
+            assert page.locator("#rows code").all_text_contents() == hidden[:100]
             page.fill("#query", "no-matching-test-xyz")
             assert page.is_visible("#empty")
             page.fill("#query", "")

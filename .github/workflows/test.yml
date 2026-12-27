@@ -94,6 +94,7 @@ jobs:
       - run: python checks/comparison.py benchmarks/results/packaging.html
       - run: python checks/site.py
       - run: python checks/comparison.py site/humanize-skipped.html
+      - run: python checks/comparison.py site/werkzeug-send-file.html
       - run: python checks/matrix_view.py
   review:
     if: github.event_name == 'pull_request'

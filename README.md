@@ -45,6 +45,19 @@ receipt-guard --base HEAD~1 --unittest tests --pattern test_cli.py --timeout 120
 
 Use a trusted checkout with both revisions available. [Reproduce a python-slugify fix](docs/0.3/fixed-tests.md) or inspect the [recorded outcomes](docs/0.3/slugify.json).
 
+### Reviewing a change to an existing contract (main after 0.7.0)
+
+[Werkzeug changed how send_file works](https://github.com/pallets/werkzeug/commit/d441b0c73b4baad5a07e9d1c564beaf54e2a2753). All 31 tests in its updated module passed. Three of the 32 earlier tests failed on the new implementation. [Open the comparison](https://balazsasd01.github.io/portability-receipt/werkzeug-send-file.html) and choose **Regression missed by head tests**. The ETag test kept its name and changed its expectation. The other two failing IDs no longer appear in the new run.
+
+The guard flags a reduction from two explicit cases to one in `test_object`. The diff shows a separate `test_file` function now covers file handles. Treat this signal as a prompt to inspect the diff. It does not establish a loss of coverage or an upstream defect. The static check counts literal lists and tuples on function and class decorators, including stacked parametrization. It does not evaluate dynamic case lists.
+
+To repeat the check, use a trusted Werkzeug checkout with both commits and its test dependencies installed. The expected exit code is 2. Run the second command even if the first exits nonzero.
+
+```sh
+receipt-guard --base 34e4c1c3 --head d441b0c7 --pytest tests --pattern test_send_file.py --output send-file.json
+receipt-tools tests send-file.json --change hidden
+```
+
 ## Revision Lens
 
 Open the offline report directly or install the VSIX from GitHub Releases. In a trusted Git workspace, run **Revision Lens: Compare Revisions**. The report opens in dark mode. Search by test ID or filter for regressions missed by the newer tests.

@@ -47,3 +47,15 @@ class EvidenceTests(unittest.TestCase):
         self.assertIsNone(last["next_offset"])
         self.assertEqual(len(last["rows"]), 1)
         self.assertEqual(last["rows"][0]["test"], report["rows"][-1]["test"][:512])
+
+    def test_native_suite_can_pass_after_behavior_changed(self):
+        data = read(Path("benchmarks/diagnostics/werkzeug-send-file.json"))
+        info = evidence.summary(data)
+        self.assertEqual(info["native_passed"], 31)
+        self.assertEqual(info["hidden_regressions"], 1)
+        self.assertEqual(info["review_signals"], 2)
+        self.assertEqual(info["changes"]["regression"], 3)
+        hidden = evidence.page(data, "hidden")
+        self.assertEqual(hidden["total"], 1)
+        self.assertTrue(hidden["rows"][0]["test"].endswith("::test_etag"))
+        self.assertNotIn("test_etag", brief(data))

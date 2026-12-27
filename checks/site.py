@@ -46,6 +46,8 @@ li{margin:18px 0}p{color:#b4b8c2}small{color:#999}</style>
 <li><a href="rich.html">Rich</a> highlights inline code inside Markdown tables.</li>
 <li><a href="markdown-it-py.html">markdown-it-py</a> restores parser rules after exceptions.</li>
 </ul>
+<h2>What can a green test run miss?</h2>
+<p>All 31 native tests passed after a Werkzeug change. <a href="werkzeug-send-file.html">Compare the old expectations</a> to see why three failed. The change was intentional. Select <strong>Regression missed by head tests</strong> to isolate the ETag assertion that kept the same test ID.</p>
 <h2>Other comparisons</h2>
 <ul><li><a href="comparison.html">Compare a python-slugify fix</a><p>A recorded upstream test fails on the parent commit and passes after the fix.</p></li>
 <li>Why did Blinker stop before running any tests?
