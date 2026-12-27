@@ -77,12 +77,12 @@ def signals(fn):
     return checks, skips, exact, loose, exceptions
 
 
-def inventory(repo, sha, directory=None, pattern="test*.py"):
+def inventory(repo, sha, directory=None, pattern="test*.py", exclude=None):
     tests = {}
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp) / "tree"
         archive = Path(tmp) / "tree.tar"
-        archive_commit(repo, sha, archive)
+        archive_commit(repo, sha, archive, exclude)
         unpack(archive, root)
         for path in (root / directory if directory else root).rglob("*.py"):
             if not (
@@ -167,8 +167,8 @@ def guard(args):
         result = compare(args, base, head, locate)
         directory = Path(args.unittest or args.pytest)
         result["tests"] = compare_tests(
-            inventory(repo, base, directory, args.pattern),
-            inventory(repo, head, directory, args.pattern),
+            inventory(repo, base, directory, args.pattern, args.exclude_dir),
+            inventory(repo, head, directory, args.pattern, args.exclude_dir),
         )
         if result["tests"] and result["verdict"] == "passed":
             result["verdict"] = "review"
@@ -282,6 +282,21 @@ def main():
         action="store_true",
         help="Require review if any fixed or native test is skipped",
     )
+    parser.add_argument(
+        "--pytest-k",
+        metavar="EXPR",
+        help="Apply the same pytest -k expression to all runs",
+    )
+    parser.add_argument(
+        "--exclude-dir",
+        metavar="NAME",
+        help="Omit one top-level directory from fixed-suite snapshots",
+    )
+    parser.add_argument(
+        "--require-fix",
+        action="store_true",
+        help="Require a failing fixed-suite test to pass on head",
+    )
     engines = parser.add_mutually_exclusive_group()
     engines.add_argument(
         "--pytest", metavar="TEST_DIR", help="Compare fixed pytest tests"
@@ -307,6 +322,15 @@ def main():
     parser.add_argument("--summary", type=Path, help="Markdown unittest comparison")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.pytest_k is not None and (not args.pytest or not args.pytest_k.strip()):
+        parser.error("--pytest-k requires --pytest and a nonempty expression")
+    if args.exclude_dir is not None:
+        import re
+
+        if not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*", args.exclude_dir):
+            parser.error("--exclude-dir requires a plain top-level directory name")
+        if args.build_version_file:
+            parser.error("Version builds require a full checkout without exclusions")
     if args.pytest:
         import importlib.util
 
@@ -321,8 +345,10 @@ def main():
             "Use fixed suites separately from command, output comparison and metrics"
         )
     if not (args.unittest or args.pytest) and (
-        args.build_version_file
+        args.exclude_dir
+        or args.build_version_file
         or args.compile_messages
+        or args.require_fix
         or args.fail_on_skip
         or args.suite_ref
         or args.pattern != "test*.py"

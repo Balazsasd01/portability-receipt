@@ -66,9 +66,15 @@ def revision(repo, ref):
     return sha
 
 
-def archive_commit(repo, sha, archive):
+def archive_commit(repo, sha, archive, exclude=None):
+    paths = []
+    if exclude:
+        kind = git(repo, "cat-file", "-t", f"{sha}:{exclude}", stdout=subprocess.PIPE)
+        if kind.stdout.strip() != b"tree":
+            raise InputError("Expected a directory to exclude")
+        paths = ["--", ":/", f":(top,exclude,literal){exclude}"]
     with archive.open("wb") as stream:
-        git(repo, "archive", "--format=tar", sha, stdout=stream)
+        git(repo, "archive", "--format=tar", sha, *paths, stdout=stream)
     if archive.stat().st_size > MAX_ARCHIVE_BYTES:
         raise InputError("Snapshot archive exceeds the 250 MiB prototype limit.")
 

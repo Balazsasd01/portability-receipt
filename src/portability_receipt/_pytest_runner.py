@@ -67,6 +67,8 @@ if __name__ == "__main__":
     options = ["-q", "-p", "no:cacheprovider", "--rootdir", str(root)]
     if sys.argv[2] != "test*.py":
         options.extend(["-o", "python_files=" + sys.argv[2]])
+    if len(sys.argv) > 4:
+        options.append("-k=" + sys.argv[4])
     result = pytest.main([*options, "--", sys.argv[1]], plugins=[collector])
     if result not in (0, 1, 5):
         reason = collector.problem or {2: "interrupted", 3: "internal", 4: "usage"}.get(

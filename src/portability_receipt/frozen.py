@@ -140,11 +140,13 @@ def compare(args, base, head, locate):
         or ":" in str(relative)
     ):
         raise InputError("Choose a test subdirectory inside the repository")
+    if args.exclude_dir and relative.parts[0].casefold() == args.exclude_dir.casefold():
+        raise InputError("Cannot exclude the test suite")
     ref = revision(args.repo, args.suite_ref) if args.suite_ref else base
     with tempfile.TemporaryDirectory(prefix="receipt-suite-") as temp:
         root = Path(temp).resolve()
         archive = root / "revision.tar"
-        archive_commit(args.repo, ref, archive)
+        archive_commit(args.repo, ref, archive, args.exclude_dir)
         unpack(archive, root / "reference")
         source = root / "reference" / relative
         if not source.is_dir():
@@ -164,6 +166,8 @@ def compare(args, base, head, locate):
             str(output),
         ]
 
+        if args.pytest_k:
+            command.append(args.pytest_k)
         path = args.build_version_file
         if path and (
             path.anchor
@@ -191,7 +195,7 @@ def compare(args, base, head, locate):
         translations = {}
 
         def run(sha, native=False):
-            archive_commit(args.repo, sha, archive)
+            archive_commit(args.repo, sha, archive, args.exclude_dir)
             if args.compile_messages and sha not in translations:
                 translations[sha] = compile_messages(
                     archive, args.compile_messages, relative
@@ -309,6 +313,16 @@ def compare(args, base, head, locate):
             "rows": rows,
             "native_tests": native["tests"],
         }
+        if args.require_fix:
+            result["require_fix"] = True
+            if result["verdict"] == "passed" and not any(
+                r["change"] == "fixed" for r in rows
+            ):
+                result["verdict"] = "review"
+        if args.pytest_k:
+            result["pytest_k"] = args.pytest_k
+        if args.exclude_dir:
+            result["exclude_dir"] = args.exclude_dir
         skips = {
             name: list(run_data["tests"].values()).count("skip")
             for name, run_data in (("base", old), ("head", new), ("native", native))
@@ -409,6 +423,13 @@ def publish(result, html, summary):
         lines.append(
             f"Test IDs compared: {len(result['rows'])}. Differences: {len(changes)}."
         )
+        if result.get("require_fix"):
+            lines.append(
+                f"Required fix check: {sum(row['change'] == 'fixed' for row in result['rows'])} failing tests now pass."
+            )
+        for key in ("pytest_k", "exclude_dir"):
+            if key in result:
+                lines.append(f"{key}: {safe_cell(result[key])}")
         if "skipped" in result:
             lines.append(
                 "Skipped: "

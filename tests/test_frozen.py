@@ -72,6 +72,39 @@ class FrozenTests(unittest.TestCase):
             [r["change"] for r in result["rows"]], ["regression", "unchanged"]
         )
 
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest extra")
+    def test_scoped_reproduction(self):
+        (self.root / "docs").mkdir()
+        (self.root / "docs/example.txt").write_text("ignored")
+        (self.root / "tests/test_scope.py").write_text(
+            "from pathlib import Path\nfrom shipping import price\n"
+            "def test_target():\n"
+            "    assert not (Path(__file__).resolve().parents[1] / 'docs').exists()\n"
+            "    assert price == 1\n"
+            "def test_other(): assert False\n"
+        )
+        self.git("add", ".")
+        self.git("commit", "-qm", "add failing test")
+        self.base = self.git("rev-parse", "HEAD")
+        self.commit(1, "self.assertEqual(price, 0)")
+        args = (
+            "--exclude-dir",
+            "docs",
+            "--pytest-k",
+            "target and not other",
+            "--require-fix",
+        )
+        report = self.guard(0, *args, runner="--pytest")
+        self.assertEqual([r["change"] for r in report["rows"]], ["fixed"])
+        self.assertEqual(report["exclude_dir"], "docs")
+        self.assertEqual(report["pytest_k"], "target and not other")
+        self.base = report["head"]
+        self.assertEqual(self.guard(4, *args, runner="--pytest")["verdict"], "review")
+        self.assertEqual(
+            self.guard(3, "--pytest-k", "absent", runner="--pytest")["verdict"],
+            "inconclusive",
+        )
+
     def test_version_builds_use_each_commit(self):
         (self.root / "pyproject.toml").write_text(
             '[build-system]\nrequires = []\nbuild-backend = "backend"\nbackend-path = ["."]\n'

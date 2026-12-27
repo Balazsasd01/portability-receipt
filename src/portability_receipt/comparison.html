@@ -85,6 +85,12 @@ if(problems.size){
  byId('info').textContent='Selected suite: '+data.directory+' from '+data.suite.slice(0,10)+'.';
  byId('trials').textContent=(data.runner||'unittest')+', up to '+data.trials+' trials per run';
 }
+if(data.require_fix && data.verdict==='review' && !data.rows.some(row=>row.change==='fixed')){
+ byId('title').textContent='No fix demonstrated';
+ byId('info').textContent+=' This run requires at least one test to fail on base and pass on head.';
+}
+if(data.pytest_k)byId('info').textContent+=' Pytest selection: '+data.pytest_k+'.';
+if(data.exclude_dir)byId('info').textContent+=' Excluded directory: '+data.exclude_dir+'.';
 const skipped=row=>[row.base,row.head,row.native].includes('skip');
 const omitted=data.rows.filter(skipped).length;
 if(omitted){
