@@ -1,4 +1,5 @@
 """Run in the snapshot interpreter. Send only test identities and outcomes."""
+
 import json
 import os
 import sys
@@ -27,7 +28,9 @@ class Outcomes(unittest.TestResult):
         self.records[test.id()] = "error:" + err[0].__name__
 
     def addSkip(self, test, reason):
-        self.records[getattr(test, "test_case", test).id()] = "skip"
+        key = getattr(test, "test_case", test).id()
+        if not self.records.get(key, "").startswith(("fail:", "error:")):
+            self.records[key] = "skip"
 
     def addExpectedFailure(self, test, err):
         self.records[test.id()] = "xfail"

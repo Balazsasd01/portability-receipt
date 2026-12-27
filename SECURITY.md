@@ -16,7 +16,9 @@ The wheel matrix uses the host environment and executes installed packages with 
 Use a dedicated, trusted output directory. The tool replaces its named artifacts.
 The repair option embeds a source diff in the report, history and offline dashboard.
 Treat names, hashes, diagnostics and generated patches as private. Review all changes.
-The runner does not support symlinks, submodules or special files. It limits archive
+Snapshots reject symlinks by default. For fixed suites only, `--copy-file-links` can materialize relative links to regular files in the same archive. The extractor reads the target from Git and never creates a link. Copies count toward the size limit. Link chains, directory links, absolute and escaping paths are rejected. Submodule contents are not fetched. Tests still execute arbitrary code with your account permissions.
+
+The runner limits archive
 size after Git writes it. Process output can consume disk. Timeouts cannot reliably
 terminate detached children or Windows descendants. It does not isolate networking.
 

@@ -12,9 +12,9 @@ steps:
   - uses: actions/setup-python@v7
     with:
       python-version: '3.12'
-  - run: python -m pip install "portability-receipt[pytest]==0.7.0"
+  - run: python -m pip install "portability-receipt[pytest]==0.8.0"
   # Install your project's test dependencies here.
-  - uses: Balazsasd01/portability-receipt@v0.7.0
+  - uses: Balazsasd01/portability-receipt@v0.8.0
     with:
       base: HEAD~1
       tests: tests
@@ -40,3 +40,9 @@ The action supports a local repository path (`repo`), a fixed suite revision (`s
 Set `search` to `regression` to find where a passing test began failing, or `fix` to find where a failing test started passing. The default is `none`. For a fix, explicitly select the revision containing the new test with `suite-ref`. Fetch the full first-parent range and trust all intermediate code.
 
 A step with `id: locate` exposes `steps.locate.outputs.verdict` and `steps.locate.outputs.boundary`. The latter contains the full commit ID only for a resolved search. Use `if: always()` when consuming outputs after nonzero exits. Output artifacts remain under `revision-lens/`. A failed invocation without fresh report files cannot supply a previous run's verdict.
+
+## Source-only test projects
+
+Set `copy-file-links: "true"` when a test imports a symlink to a regular file in the same archive. The copy has its own identity and will not reflect edits to the target. Leave the default in place if a test depends on symlink semantics.
+
+Set `pure-python-flag: WCWIDTH_PYTHON` to run wcwidth's Python implementation without building its C extension. The selected project switch is set to 1 only in the test processes. It must end in `_PYTHON`. The guard does not forward arbitrary values from the host.

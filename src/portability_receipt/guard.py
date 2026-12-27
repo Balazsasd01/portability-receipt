@@ -3,6 +3,7 @@
 import argparse
 import ast
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -112,13 +113,15 @@ def signals(fn, class_decorators=()):
     )
 
 
-def inventory(repo, sha, directory=None, pattern="test*.py", exclude=None):
+def inventory(
+    repo, sha, directory=None, pattern="test*.py", exclude=None, copy_file_links=False
+):
     tests = {}
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp) / "tree"
         archive = Path(tmp) / "tree.tar"
         archive_commit(repo, sha, archive, exclude)
-        unpack(archive, root)
+        unpack(archive, root, copy_file_links=copy_file_links)
         for path in (root / directory if directory else root).rglob("*.py"):
             if not (
                 fnmatchcase(path.name, pattern)
@@ -234,8 +237,22 @@ def guard(args):
         result = compare(args, base, head, locate)
         directory = Path(args.unittest or args.pytest)
         result["tests"] = compare_tests(
-            inventory(repo, base, directory, args.pattern, args.exclude_dir),
-            inventory(repo, head, directory, args.pattern, args.exclude_dir),
+            inventory(
+                repo,
+                base,
+                directory,
+                args.pattern,
+                args.exclude_dir,
+                args.copy_file_links,
+            ),
+            inventory(
+                repo,
+                head,
+                directory,
+                args.pattern,
+                args.exclude_dir,
+                args.copy_file_links,
+            ),
         )
         if result["tests"] and result["verdict"] == "passed":
             result["verdict"] = "review"
@@ -363,6 +380,16 @@ def main():
         help="Apply the same pytest -k expression to all runs",
     )
     parser.add_argument(
+        "--pure-python-flag",
+        metavar="PROJECT_PYTHON",
+        help="Set a project-specific *_PYTHON switch to 1 in every test snapshot",
+    )
+    parser.add_argument(
+        "--copy-file-links",
+        action="store_true",
+        help="Copy relative symlinks to regular files within each fixed-suite snapshot",
+    )
+    parser.add_argument(
         "--exclude-dir",
         metavar="NAME",
         help="Omit one top-level directory from fixed-suite snapshots",
@@ -401,9 +428,11 @@ def main():
         args.require_fix = True
     if args.pytest_k is not None and (not args.pytest or not args.pytest_k.strip()):
         parser.error("--pytest-k requires --pytest and a nonempty expression")
+    if args.pure_python_flag is not None and not re.fullmatch(
+        r"[A-Z][A-Z0-9_]{0,55}_PYTHON", args.pure_python_flag
+    ):
+        parser.error("Expected an uppercase project flag ending in _PYTHON")
     if args.exclude_dir is not None:
-        import re
-
         if not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*", args.exclude_dir):
             parser.error("--exclude-dir requires a plain top-level directory name")
         if args.build_version_file:
@@ -423,6 +452,8 @@ def main():
         )
     if not (args.unittest or args.pytest) and (
         args.exclude_dir
+        or args.copy_file_links
+        or args.pure_python_flag
         or args.build_version_file
         or args.compile_messages
         or args.bisect_fix

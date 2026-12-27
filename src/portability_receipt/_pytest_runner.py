@@ -54,13 +54,22 @@ class Outcomes:
     def pytest_runtest_makereport(self, item, call):
         report = (yield).get_result()
         key = item.nodeid
+        # A parent call may pass after a failing subtest. Teardown skips
+        # must not erase the failure either. Retain the first failed phase.
+        previous = self.records.get(key)
+        if previous and previous.startswith(("fail:", "error:")):
+            return
         if report.failed:
             kind = call.excinfo.typename if call.excinfo else "Failure"
             prefix = "fail" if report.when == "call" else "error"
             self.records[key] = f"{prefix}:{kind}"
         elif report.skipped:
             self.records[key] = "xfail" if hasattr(report, "wasxfail") else "skip"
-        elif report.when == "call":
+        elif report.when == "call" and previous not in (
+            "skip",
+            "xfail",
+            "unexpected-success",
+        ):
             self.records[key] = (
                 "unexpected-success" if hasattr(report, "wasxfail") else "pass"
             )

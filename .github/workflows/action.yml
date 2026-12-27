@@ -18,11 +18,16 @@ jobs:
         with:
           base: HEAD
           runner: unittest
+          copy-file-links: "true"
+          pure-python-flag: RECEIPT_TEST_PYTHON
           tests: tests
       - run: |
           python - <<'PY'
           import json
-          r=json.load(open("revision-lens/report.json"))
+          from pathlib import Path
+          r = json.loads(Path("revision-lens/report.json").read_bytes())
+          assert r["copy_file_links"] is True
+          assert r["pure_python_flag"] == "RECEIPT_TEST_PYTHON"
           assert r["verdict"]=="passed"
           assert len(r["rows"])>=39
           assert all(row["base"]==row["head"] for row in r["rows"])

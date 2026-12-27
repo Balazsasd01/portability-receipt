@@ -94,7 +94,7 @@ def build_version(repo, sha, path, timeout):
         return target.read_bytes()
 
 
-def compile_messages(archive, directory, suite):
+def compile_messages(archive, directory, suite, copy_file_links=False):
     if (
         directory.anchor
         or not directory.parts
@@ -116,7 +116,7 @@ def compile_messages(archive, directory, suite):
     catalogs = {}
     with tempfile.TemporaryDirectory(prefix="receipt-catalogs-") as tmp:
         root = Path(tmp) / "snapshot"
-        unpack(archive, root)
+        unpack(archive, root, copy_file_links=copy_file_links)
         for po in sorted((root / directory).glob("*/LC_MESSAGES/*.po")):
             target = po.with_suffix(".mo")
             if target.exists():
@@ -148,7 +148,7 @@ def compare(args, base, head, locate):
         root = Path(temp).resolve()
         archive = root / "revision.tar"
         archive_commit(args.repo, ref, archive, args.exclude_dir)
-        unpack(archive, root / "reference")
+        unpack(archive, root / "reference", copy_file_links=args.copy_file_links)
         source = root / "reference" / relative
         if not source.is_dir():
             raise InputError("Missing test directory at suite revision")
@@ -199,7 +199,7 @@ def compare(args, base, head, locate):
             archive_commit(args.repo, sha, archive, args.exclude_dir)
             if args.compile_messages and sha not in translations:
                 translations[sha] = compile_messages(
-                    archive, args.compile_messages, relative
+                    archive, args.compile_messages, relative, args.copy_file_links
                 )
             patch = None
             if path:
@@ -217,7 +217,11 @@ def compare(args, base, head, locate):
                     command,
                     args.timeout,
                     patch=patch,
+                    custom={"baseline": {args.pure_python_flag: "1"}}
+                    if args.pure_python_flag
+                    else None,
                     catalogs=translations.get(sha),
+                    copy_file_links=args.copy_file_links,
                     suite=None if native else (source, relative),
                 )
                 if case["status"] != "passed":
@@ -314,6 +318,10 @@ def compare(args, base, head, locate):
             "rows": rows,
             "native_tests": native["tests"],
         }
+        if args.pure_python_flag:
+            result["pure_python_flag"] = args.pure_python_flag
+        if args.copy_file_links:
+            result["copy_file_links"] = True
         if args.require_fix:
             result["require_fix"] = True
             if result["verdict"] == "passed" and not any(
@@ -449,7 +457,9 @@ def publish(result, html, summary):
             lines.append(
                 f"Required fix check: {sum(row['change'] == 'fixed' for row in result['rows'])} failing tests now pass."
             )
-        for key in ("pytest_k", "exclude_dir"):
+        if result.get("copy_file_links"):
+            lines.append("Internal file links were read as independent copies.")
+        for key in ("pytest_k", "exclude_dir", "pure_python_flag"):
             if key in result:
                 lines.append(f"{key}: {safe_cell(result[key])}")
         if "skipped" in result:

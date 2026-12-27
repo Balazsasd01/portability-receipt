@@ -34,6 +34,12 @@ inputs:
   fail-on-skip:
     description: Request review if any test is skipped
     default: "false"
+  copy-file-links:
+    description: Copy direct relative file links from the same Git archive
+    default: "false"
+  pure-python-flag:
+    description: Optional uppercase project switch ending in _PYTHON to set to 1
+    default: ""
   executable:
     description: receipt-guard executable from your configured Python environment
     default: receipt-guard
@@ -63,12 +69,20 @@ runs:
         RECEIPT_PATTERN: ${{ inputs.pattern }}
         RECEIPT_FILTER: ${{ inputs.pytest-k }}
         RECEIPT_SEARCH: ${{ inputs.search }}
+        RECEIPT_LINKS: ${{ inputs.copy-file-links }}
+        RECEIPT_PURE: ${{ inputs.pure-python-flag }}
         RECEIPT_STRICT: ${{ inputs.fail-on-skip }}
       run: |
         case "$RECEIPT_RUNNER" in pytest|unittest) ;; *) echo "Invalid runner"; exit 1;; esac
         args=("--repo=$RECEIPT_REPO" "--base=$RECEIPT_BASE" "--head=$RECEIPT_HEAD" "--$RECEIPT_RUNNER=$RECEIPT_TESTS" "--pattern=$RECEIPT_PATTERN")
         if [[ -n "$RECEIPT_SUITE" ]]; then args+=("--suite-ref=$RECEIPT_SUITE"); fi
         if [[ -n "$RECEIPT_FILTER" ]]; then args+=("--pytest-k=$RECEIPT_FILTER"); fi
+        if [[ -n "$RECEIPT_PURE" ]]; then args+=("--pure-python-flag=$RECEIPT_PURE"); fi
+        case "$RECEIPT_LINKS" in
+          true) args+=(--copy-file-links) ;;
+          false) ;;
+          *) echo "Invalid copy-file-links value"; exit 1 ;;
+        esac
         case "$RECEIPT_SEARCH" in
           none) ;;
           regression) args+=(--bisect) ;;

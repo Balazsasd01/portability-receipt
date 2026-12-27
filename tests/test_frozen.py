@@ -337,3 +337,35 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
         result = self.guard(4, runner="--pytest")
         self.assertIn("fewer explicit pytest cases (3 to 2)", result["tests"].values())
         self.assertEqual(sum(r["native"] == "missing" for r in result["rows"]), 1)
+
+    def test_project_flag_in_fixed_and_native_runs(self):
+        self.base = self.commit(
+            0, "self.assertEqual(__import__('os').getenv('DEMO_PYTHON'),'1')"
+        )
+        self.commit(1, "self.assertEqual(__import__('os').getenv('DEMO_PYTHON'),'1')")
+        report = self.guard(0, "--pure-python-flag", "DEMO_PYTHON")
+        self.assertEqual(report["pure_python_flag"], "DEMO_PYTHON")
+        self.assertEqual(report["rows"][0]["native"], "pass")
+
+    def test_subtest_failure_survives_later_skip(self):
+        self.base = self.commit(
+            0,
+            "with self.subTest(): self.assertEqual(price,0)\n        with self.subTest(): self.skipTest('later skip')",
+        )
+        self.commit(1, "self.assertEqual(price,1)")
+        # Both outcomes differ, but a skipped baseline cannot establish a regression.
+        report = self.guard(3)
+        self.assertEqual(report["rows"][0]["head"], "fail:AssertionError")
+
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest")
+    def test_pytest_failure_survives_teardown_skip(self):
+        test = self.root / "tests/test_price.py"
+        test.write_text(
+            "import pytest\nfrom shipping import price\n@pytest.fixture\ndef resource():\n    yield\n    if price: pytest.skip('teardown')\ndef test_price(resource): assert price == 0\n"
+        )
+        self.git("commit", "-am", "fixture")
+        self.base = self.git("rev-parse", "HEAD")
+        (self.root / "src/shipping.py").write_text("price = 1\n")
+        self.git("commit", "-am", "change")
+        report = self.guard(2, runner="--pytest")
+        self.assertEqual(report["rows"][0]["head"], "fail:AssertionError")

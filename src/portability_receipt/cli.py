@@ -79,17 +79,41 @@ def archive_commit(repo, sha, archive, exclude=None):
         raise InputError("Snapshot archive exceeds the 250 MiB prototype limit.")
 
 
-def unpack(archive, target):
-    """Extract regular files only; reject links and traversal."""
+def unpack(archive, target, *, copy_file_links=False):
+    """Never create links. Opt in to copying direct, internal file targets."""
     target.mkdir(parents=True, exist_ok=False)
     try:
         with tarfile.open(archive, "r:") as tar:
-            _unpack_members(tar, target)
+            _unpack_members(tar, target, copy_file_links)
     except tarfile.ReadError as exc:
         raise InputError("The Git snapshot is empty or unreadable") from exc
 
 
-def _unpack_members(tar, target):
+def _file_target(rel, linkname):
+    link = PurePosixPath(linkname)
+    if (
+        not link.parts
+        or link.is_absolute()
+        or ":" in linkname
+        or "\\" in linkname
+        or linkname.endswith(("/", "/."))
+    ):
+        raise InputError("Expected a relative file link.")
+    parts = list(rel.parent.parts)
+    for part in link.parts:
+        if part == "..":
+            if not parts:
+                raise InputError("Link leaves the snapshot.")
+            parts.pop()
+        else:
+            parts.append(part)
+    return PurePosixPath(*parts)
+
+
+def _unpack_members(tar, target, copy_file_links=False):
+    files = {}
+    pending = []
+
     seen = set()
     total = 0
     for i, member in enumerate(tar):
@@ -103,7 +127,9 @@ def _unpack_members(tar, target):
             or any("\\" in part or ":" in part for part in rel.parts)
         ):
             raise InputError("Unsupported archive path.")
-        if not (member.isdir() or member.isfile()):
+        if not (
+            member.isdir() or member.isfile() or (copy_file_links and member.issym())
+        ):
             raise InputError(
                 "Snapshot contains symlinks or special files; unsupported."
             )
@@ -115,17 +141,32 @@ def _unpack_members(tar, target):
         seen.add(path)
         if member.isdir():
             path.mkdir(parents=True, exist_ok=True)
+        elif member.issym():
+            pending.append((path, _file_target(rel, member.linkname)))
         else:
-            total += member.size
-            if total > MAX_ARCHIVE_BYTES:
-                raise InputError("Snapshot too large.")
-            path.parent.mkdir(parents=True, exist_ok=True)
-            with tar.extractfile(member) as source, path.open("xb") as dest:
-                shutil.copyfileobj(source, dest)
-            path.chmod(0o755 if member.mode & 0o111 else 0o644)
+            if copy_file_links:
+                files[rel] = member
+            total = _copy_member(tar, member, path, total)
+
+    # Resolve only against regular archive entries, never the host filesystem.
+    for path, dest in pending:
+        if dest not in files:
+            raise InputError("Link target must be a regular file in the same snapshot.")
+        total = _copy_member(tar, files[dest], path, total)
 
     if not seen:
         raise InputError("The Git snapshot is empty")
+
+
+def _copy_member(tar, member, path, total):
+    total += member.size
+    if total > MAX_ARCHIVE_BYTES:
+        raise InputError("Snapshot too large.")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tar.extractfile(member) as source, path.open("xb") as dest:
+        shutil.copyfileobj(source, dest)
+    path.chmod(0o755 if member.mode & 0o111 else 0o644)
+    return total
 
 
 def plan(work, profile):
@@ -186,10 +227,11 @@ def run_case(
     suite=None,
     image=None,
     catalogs=None,
+    copy_file_links=False,
 ):
     work.mkdir()
     checkout, cwd, env = plan(work, profile)
-    unpack(archive, checkout)
+    unpack(archive, checkout, copy_file_links=copy_file_links)
     if suite:
         source, relative = suite
         destination = checkout / relative

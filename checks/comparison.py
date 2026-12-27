@@ -43,6 +43,10 @@ with sync_playwright() as pw:
             page.click("#last")
             page.click("#first")
             assert page.is_disabled("#previous")
+        if data.get("copy_file_links"):
+            assert "independent copies" in page.inner_text("#info")
+        if flag := data.get("pure_python_flag"):
+            assert f"{flag}=1" in page.inner_text("#info")
         if search := data.get("bisect"):
             boundary = search.get("first_fixed") or search.get("first_bad")
             if boundary:
