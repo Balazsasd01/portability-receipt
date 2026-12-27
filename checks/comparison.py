@@ -14,7 +14,35 @@ with sync_playwright() as pw:
     for width in (390, 1280):
         page = browser.new_page(viewport={"width": width, "height": 920})
         page.goto(report.as_uri())
-        assert page.locator("tbody tr").count() == len(data["rows"])
+        assert page.locator("tbody tr").count() == min(100, len(data["rows"]))
+        n = len(data["rows"])
+        assert page.is_visible("#pager") == (n > 100)
+        if n > 100:
+            assert page.is_disabled("#previous")
+            page.click("#next")
+            assert (
+                page.locator("#rows code").first.text_content()
+                == data["rows"][100]["test"]
+            )
+            page.click("#previous")
+            assert page.is_disabled("#first")
+            page.click("#last")
+            assert page.is_disabled("#next")
+            assert (
+                page.locator("#rows code").last.text_content()
+                == data["rows"][-1]["test"]
+            )
+            assert page.locator("#rows tr").count() == (n - 1) % 100 + 1
+            assert page.inner_text("#count").endswith(f"of {n}")
+            page.fill("#query", data["rows"][0]["test"])
+            assert (
+                page.locator("#rows code").first.text_content()
+                == data["rows"][0]["test"]
+            )
+            page.fill("#query", "")
+            page.click("#last")
+            page.click("#first")
+            assert page.is_disabled("#previous")
         if search := data.get("bisect"):
             boundary = search.get("first_fixed") or search.get("first_bad")
             if boundary:
@@ -32,11 +60,11 @@ with sync_playwright() as pw:
             outcome = button.get_attribute("data-outcome")
             button.click()
             assert button.get_attribute("aria-pressed") == "true"
-            assert page.locator("tbody tr").count() == sum(
-                row["change"] == outcome for row in data["rows"]
+            assert page.locator("tbody tr").count() == min(
+                100, sum(row["change"] == outcome for row in data["rows"])
             )
             button.click()
-            assert page.locator("tbody tr").count() == len(data["rows"])
+            assert page.locator("tbody tr").count() == min(100, len(data["rows"]))
         if data["rows"]:
             details = page.locator("#rows details").first
             details.locator("summary").click()
@@ -45,8 +73,8 @@ with sync_playwright() as pw:
                 assert "Assertion failed" in page.inner_text("#rows")
             query = data["rows"][0]["test"]
             page.fill("#query", query)
-            assert page.locator("#rows tr").count() == sum(
-                query.lower() in row["test"].lower() for row in data["rows"]
+            assert page.locator("#rows tr").count() == min(
+                100, sum(query.lower() in row["test"].lower() for row in data["rows"])
             )
             page.fill("#query", "")
             if "replacement_delimiters" in query:
@@ -68,7 +96,7 @@ with sync_playwright() as pw:
                 page.click("#filter-button")
                 page.keyboard.press("End")
                 page.keyboard.press("Enter")
-                assert page.locator("tbody tr").count() == len(skipped)
+                assert page.locator("tbody tr").count() == min(100, len(skipped))
                 page.click("#filter-button")
                 page.keyboard.press("Home")
                 page.keyboard.press("Enter")
@@ -80,7 +108,7 @@ with sync_playwright() as pw:
                 for r in data["rows"]
                 if r["change"] != "unchanged" or r["head"] != r["native"]
             ]
-            assert page.locator("tbody tr").count() == len(changes)
+            assert page.locator("tbody tr").count() == min(100, len(changes))
             page.fill("#query", "no-matching-test-xyz")
             assert page.is_visible("#empty")
             page.fill("#query", "")

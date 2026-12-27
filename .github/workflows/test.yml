@@ -86,12 +86,14 @@ jobs:
           from portability_receipt.reports import save
           for record in sorted(Path("sample/history").glob("*.json")):
               save(json.loads(record.read_bytes()), Path("demo-report"))
-          source = Path("docs/0.3/slugify.json")
-          publish(json.loads(source.read_bytes()), source.with_suffix(".html"), None)
+          for source in (Path("docs/0.3/slugify.json"), Path("benchmarks/results/packaging.json")):
+              publish(json.loads(source.read_bytes()), source.with_suffix(".html"), None)
           PY
       - run: python checks/dashboard.py demo-report/index.html
       - run: python checks/comparison.py docs/0.3/slugify.html
+      - run: python checks/comparison.py benchmarks/results/packaging.html
       - run: python checks/site.py
+      - run: python checks/comparison.py site/humanize-skipped.html
       - run: python checks/matrix_view.py
   review:
     if: github.event_name == 'pull_request'

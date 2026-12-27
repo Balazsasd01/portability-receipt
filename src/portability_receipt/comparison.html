@@ -20,7 +20,10 @@ td,th{padding:16px 12px;border-block:1px solid var(--line);overflow-wrap:anywher
 th{font-size:13px;font-weight:550}th:first-child{width:38%}
 .good{color:var(--accent)}.bad{color:var(--bad)}.warn{color:var(--warn)}
 footer{justify-content:space-between;margin-top:18px}summary{cursor:pointer}
-#count{min-width:80px}#strip{display:flex;height:7px;gap:2px;margin:20px 0 10px}
+#pager:not([hidden]){display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#pager button{padding:7px 10px;font-size:14px}
+#pager button:disabled{opacity:.5;cursor:default;outline:none}
+#count{min-width:80px;font-variant-numeric:tabular-nums}#strip{display:flex;height:7px;gap:2px;margin:20px 0 10px}
 #strip span{background:currentColor}#strip .same{color:var(--line)}
 @media(max-width:750px){
 thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
@@ -39,7 +42,11 @@ td:not(:first-child):before{content:attr(data-label);color:var(--sub)}input{flex
 </section>
 <nav aria-label="Test filters"><input type="search" autocomplete="off" spellcheck="false" name="test" id="query" aria-label="Search tests" placeholder="Search test names">
 <select id="filter" aria-label="Show outcomes"><option value="">All outcomes</option><option value="different">Differences only</option><option value="hidden">Regression missed by head tests</option></select>
-<span id="count" aria-live="polite"></span></nav>
+<span id="count" aria-live="polite"></span>
+<div id="pager" role="group" aria-label="Test pages" hidden>
+<button id="first">First</button><button id="previous">Previous</button>
+<button id="next">Next</button><button id="last">Last</button>
+</div></nav>
 <table><thead><tr><th>Test</th><th>Base</th><th>Head</th><th>Native tests</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="empty" hidden>No matching tests.</p>
 <footer>Portability Receipt <span id="trials"></span></footer></main>
@@ -149,12 +156,14 @@ if(!data.rows.length){
  document.querySelector('main table').style.display='none';
 }
 const labels=[...document.querySelectorAll('th')].map(el=>el.textContent);
+const pageSize=100;
+let matches=[];
 function render(){
+ matches=[];
  const mode=byId('filter').value;
  for(const button of stats.children)button.setAttribute('aria-pressed',String(mode===button.dataset.outcome));
  const term=byId('query').value.toLowerCase();
- const rows=byId('rows');
- rows.replaceChildren();
+
  for(const [index,row] of data.rows.entries()){
    const name=display.names[index];
    if(!row.test.toLowerCase().includes(term)&&!name.toLowerCase().includes(term))continue;
@@ -162,6 +171,26 @@ function render(){
    if(mode==='different' && row.change==='unchanged' && row.native===row.head)continue;
    if(mode==='skipped' && !skipped(row))continue;
    if(mode && !['different','hidden','skipped'].includes(mode) && row.change!==mode)continue;
+   matches.push(index);
+ }
+ showPage(0);
+}
+function showPage(start){
+ const total=matches.length;
+ const end=Math.min(start+pageSize,total);
+ const last=Math.max(0,Math.ceil(total/pageSize)-1)*pageSize;
+ byId('pager').hidden=total<=pageSize;
+ byId('first').disabled=byId('previous').disabled=start===0;
+ byId('next').disabled=byId('last').disabled=end===total;
+ byId('first').onclick=()=>showPage(0);
+ byId('previous').onclick=()=>showPage(start-pageSize);
+ byId('next').onclick=()=>showPage(end);
+ byId('last').onclick=()=>showPage(last);
+ const rows=byId('rows');
+ rows.replaceChildren();
+ for(const index of matches.slice(start,end)){
+   const row=data.rows[index];
+   const name=display.names[index];
    const tr=rows.insertRow();
    ['test','base','head','native','change'].forEach((key,i)=>{
      const cell=tr.insertCell();
@@ -180,7 +209,9 @@ function render(){
      }
    });
  }
- byId('count').textContent=rows.children.length+' of '+data.rows.length;
+ byId('count').textContent=total>pageSize
+   ? (start+1)+' to '+end+' of '+total
+   : total+' of '+data.rows.length;
  byId('empty').hidden=rows.children.length>0||!data.rows.length;
 }
 byId('filter').onchange=byId('query').oninput=render;
