@@ -28,6 +28,7 @@ jobs:
       - name: Capture and replay MarkupSafe compilation in offline containers
         run: |
           receipt-replay capture run.zip --docker python:3.12-slim --repo upstream -- "{python}" -m compileall -q "{repo}/src"
+          receipt-replay check run.zip --docker python:3.12-slim --repo upstream
           receipt-replay run run.zip --docker python:3.12-slim --repo upstream --output verification -- "{python}" -m compileall -q "{repo}/src"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

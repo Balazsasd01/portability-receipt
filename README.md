@@ -14,6 +14,10 @@ Run the same command under small environment changes, inspect a failing Python f
 
 Add `--require-fix` when you expect a test to fail on the older code and pass on the newer code. If all selected tests already passed before the change, the guard requests review (exit 4). [Run six real examples](benchmarks/fixes/README.md) or inspect the [Flask IPv6 report](https://balazsasd01.github.io/portability-receipt/flask.html).
 
+## Can this environment replay a run?
+
+From a development checkout, use `receipt-replay check run.zip` to compare the current checkout and environment before executing a command. [Track selected installed packages](docs/replay-check.md) when capturing a host run to detect a dependency change even if the lock file is unchanged.
+
 ## Did a dependency update change the result?
 
 The development CLI can run a committed pytest file against several local wheels. [Repeat the Rich compatibility check](benchmarks/dependencies/README.md) to compare the same eight tests across four Pygments versions. The report records the installed versions and identifies the test whose output changed.

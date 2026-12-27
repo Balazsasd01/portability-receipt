@@ -19,3 +19,5 @@ Treat names, hashes, diagnostics and generated patches as private. Review all ch
 The runner does not support symlinks, submodules or special files. It limits archive
 size after Git writes it. Process output can consume disk. Timeouts cannot reliably
 terminate detached children or Windows descendants. It does not isolate networking.
+
+Replay records host package names and versions only when explicitly selected with `--track-package`. Internal package names can identify a private project. Local version identifiers are hashed, and predictable hashes are guessable. Inspect the receipt before sharing. A compatible preflight checks selected metadata only. It does not authenticate a ZIP, guarantee identical behavior or authorize executing a command.

@@ -2,8 +2,10 @@
 
 import argparse
 import hashlib
+import importlib.metadata
 import json
 import platform
+import re
 import subprocess
 import sys
 import zipfile
@@ -46,14 +48,128 @@ def metadata(repo, sha):
     }
 
 
+def package_name(name):
+    if not isinstance(name, str) or not re.fullmatch(
+        r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}", name
+    ):
+        raise InputError("Expected a distribution name without a path or version")
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def package_version(name):
+    try:
+        version = importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError:
+        return None
+    # Keep custom local build identifiers out of shareable receipts.
+    if (
+        re.fullmatch(
+            r"[0-9]+(?:[.][0-9]+)*(?:(?:a|b|rc|[.]post|[.]dev)[0-9]+)?", version
+        )
+        and len(version) <= 64
+    ):
+        return version
+    return "sha256:" + hashlib.sha256(version.encode()).hexdigest()
+
+
+def read_bundle(path):
+    with zipfile.ZipFile(path) as z:
+        if z.namelist().count("receipt.json") != 1:
+            raise InputError("Expected exactly one receipt.json")
+        with z.open("receipt.json") as entry:
+            raw = entry.read(16385)
+    if len(raw) > 16384:
+        raise InputError("Oversized receipt")
+    try:
+        spec = json.loads(raw)
+    except (ValueError, RecursionError) as exc:
+        raise InputError("Invalid receipt JSON") from exc
+    if (
+        not isinstance(spec, dict)
+        or type(spec.get("schema")) is not int
+        or spec.get("schema") not in (1, 2)
+        or not isinstance(spec.get("environment"), dict)
+    ):
+        raise InputError("Invalid bundle")
+    profiles = spec.get("profiles")
+    verdicts = spec.get("verdicts")
+    if (
+        not isinstance(profiles, list)
+        or not 1 <= len(profiles) <= len(PROFILES)
+        or any(not isinstance(p, str) or p not in PROFILES for p in profiles)
+        or len(set(profiles)) != len(profiles)
+        or not isinstance(spec.get("compare"), bool)
+        or not isinstance(verdicts, list)
+        or len(verdicts) != len(profiles)
+        or any(
+            v not in ("passed", "sensitive", "inconclusive", "output-drift")
+            for v in verdicts
+        )
+        or not isinstance(spec.get("command_hash"), str)
+        or not re.fullmatch("[a-f0-9]{64}", spec["command_hash"])
+    ):
+        raise InputError("Invalid profile selection or metadata")
+    if not isinstance(spec.get("commit"), str) or not re.fullmatch(
+        r"[a-f0-9]{40}(?:[a-f0-9]{24})?", spec["commit"]
+    ):
+        raise InputError("Invalid recorded commit")
+    packages = spec.get("packages", {})
+    if (
+        not isinstance(packages, dict)
+        or len(packages) > 24
+        or (spec["schema"] == 2) != bool(packages)
+        or (packages and spec.get("docker"))
+    ):
+        raise InputError("Invalid package selection")
+    for name, value in packages.items():
+        if (
+            package_name(name) != name
+            or not isinstance(value, str)
+            or not re.fullmatch(r"(?:sha256:[0-9a-f]{64}|[0-9][0-9a-z.]{0,63})", value)
+        ):
+            raise InputError("Invalid package version")
+    return spec
+
+
+def differences(spec, repo, sha, image):
+    current = metadata(repo, sha)
+    recorded = spec["environment"]
+    changes = []
+    versions = {}
+    if sha != spec.get("commit"):
+        changes.append("commit")
+    if image != spec.get("docker"):
+        changes.append("docker")
+    for field in ("inputs", "tool") if image else current:
+        if current[field] != recorded.get(field):
+            changes.append(field)
+            if field in ("python", "tool"):
+                expected = recorded.get(field)
+                if isinstance(expected, str) and re.fullmatch(
+                    r"[0-9]+(?:[.][0-9]+){1,3}", expected
+                ):
+                    versions[field] = {"recorded": expected, "current": current[field]}
+    packages = {}
+    for name, expected in spec.get("packages", {}).items():
+        actual = package_version(name)
+        if expected != actual:
+            packages[name] = {"recorded": expected, "current": actual}
+    return {
+        "changes": changes,
+        "versions": versions,
+        "packages": packages,
+        "compatible": not changes and not packages,
+    }
+
+
 def replay(args):
     cmd = args.command[1:] if args.command[:1] == ["--"] else args.command
-    if not cmd:
+    if not cmd and args.action != "check":
         raise InputError("Supply the trusted command after --")
     digest = hashlib.sha256(json.dumps(cmd).encode()).hexdigest()
     image = inspect_image(args.docker) if args.docker else None
+    sha = revision(args.repo, args.ref)
     if args.action == "capture":
-        sha = revision(args.repo, args.ref)
         spec = {
             "schema": 1,
             "commit": sha,
@@ -77,34 +193,33 @@ def replay(args):
             "timeout": args.timeout,
             "compare": args.compare_output,
         }
+        if args.track_package:
+            if image or len(args.track_package) > 24:
+                raise InputError("Track at most 24 host packages without --docker")
+            packages = {}
+            for raw in args.track_package:
+                name = package_name(raw)
+                value = package_version(name)
+                if value is None:
+                    raise InputError(f"Distribution not installed: {name}")
+                packages[name] = value
+            spec["schema"] = 2
+            spec["packages"] = packages
     else:
-        with zipfile.ZipFile(args.bundle) as z, z.open("receipt.json") as entry:
-            spec = json.loads(entry.read(16385))
-        if (
-            not isinstance(spec, dict)
-            or spec.get("schema") != 1
-            or spec.get("command_hash") != digest
-        ):
+        spec = read_bundle(args.bundle)
+        if args.action == "run" and spec["command_hash"] != digest:
             raise InputError("Invalid bundle or different command")
-        profiles = spec.get("profiles")
-        if (
-            not isinstance(profiles, list)
-            or not 1 <= len(profiles) <= len(PROFILES)
-            or any(not isinstance(p, str) or p not in PROFILES for p in profiles)
-            or len(set(profiles)) != len(profiles)
-            or not isinstance(spec.get("compare"), bool)
-        ):
-            raise InputError("Invalid profile selection")
-        sha = revision(args.repo, args.ref)
-        if sha != spec.get("commit"):
+        diff = differences(spec, args.repo, sha, image)
+        if args.action == "check":
+            print(json.dumps(diff, indent=2))
+            return 0 if diff["compatible"] else 4
+        if "commit" in diff["changes"]:
             raise InputError("Explicitly select the recorded commit with --ref")
-        if image != spec.get("docker"):
+        if "docker" in diff["changes"]:
             raise InputError("Use the recorded Docker image with --docker")
-        current = metadata(args.repo, sha)
-        fields = ("inputs", "tool") if image else current.keys()
-        if any(current[k] != spec.get("environment", {}).get(k) for k in fields):
+        if not diff["compatible"]:
             raise InputError(
-                "Platform, Python, tool version or dependency inputs changed"
+                "Environment changed. Run receipt-replay check to inspect differences."
             )
     report = execute(
         args.repo,
@@ -149,8 +264,13 @@ def replay(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["capture", "run"])
+    parser.add_argument("action", choices=["capture", "run", "check"])
     parser.add_argument("bundle", type=Path)
+    parser.add_argument(
+        "--track-package",
+        action="append",
+        help="Capture a named host distribution version (repeatable)",
+    )
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument(
         "--docker", metavar="IMAGE", help="Run in a pre-pulled Linux Python image"
@@ -161,11 +281,26 @@ def main():
     parser.add_argument("--timeout", type=float, default=30)
     parser.add_argument("--output", type=Path)
     try:
-        split = sys.argv.index("--")
+        split = sys.argv.index("--") if "--" in sys.argv else len(sys.argv)
         args = parser.parse_args(sys.argv[1:split])
         args.command = sys.argv[split + 1 :]
+        if args.track_package and args.action != "capture":
+            parser.error("--track-package is for capture only")
+        if args.action == "check" and (
+            args.command or args.output or args.profile or args.compare_output
+        ):
+            parser.error("check only compares metadata and does not run commands")
+        if not 0 < args.timeout <= 600:
+            parser.error("Expected a timeout greater than zero and at most 600 seconds")
         return replay(args)
-    except (InputError, ValueError, OSError, KeyError, zipfile.BadZipFile) as exc:
+    except (
+        InputError,
+        ValueError,
+        OSError,
+        KeyError,
+        RuntimeError,
+        zipfile.BadZipFile,
+    ) as exc:
         parser.error(str(exc))
 
 

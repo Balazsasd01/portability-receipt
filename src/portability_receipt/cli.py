@@ -82,40 +82,50 @@ def archive_commit(repo, sha, archive, exclude=None):
 def unpack(archive, target):
     """Extract regular files only; reject links and traversal."""
     target.mkdir(parents=True, exist_ok=False)
+    try:
+        with tarfile.open(archive, "r:") as tar:
+            _unpack_members(tar, target)
+    except tarfile.ReadError as exc:
+        raise InputError("The Git snapshot is empty or unreadable") from exc
+
+
+def _unpack_members(tar, target):
     seen = set()
     total = 0
-    with tarfile.open(archive, "r:") as tar:
-        for i, member in enumerate(tar):
-            if i >= MAX_MEMBERS:
-                raise InputError("Too many archived entries.")
-            rel = PurePosixPath(member.name)
-            if (
-                rel.is_absolute()
-                or not rel.parts
-                or ".." in rel.parts
-                or any("\\" in part or ":" in part for part in rel.parts)
-            ):
-                raise InputError("Unsupported archive path.")
-            if not (member.isdir() or member.isfile()):
-                raise InputError(
-                    "Snapshot contains symlinks or special files; unsupported."
-                )
-            path = target.joinpath(*rel.parts)
-            if not path.resolve().is_relative_to(target.resolve()):
-                raise InputError("Archive path escapes snapshot.")
-            if path in seen:
-                raise InputError("Duplicate archive entry.")
-            seen.add(path)
-            if member.isdir():
-                path.mkdir(parents=True, exist_ok=True)
-            else:
-                total += member.size
-                if total > MAX_ARCHIVE_BYTES:
-                    raise InputError("Snapshot too large.")
-                path.parent.mkdir(parents=True, exist_ok=True)
-                with tar.extractfile(member) as source, path.open("xb") as dest:
-                    shutil.copyfileobj(source, dest)
-                path.chmod(0o755 if member.mode & 0o111 else 0o644)
+    for i, member in enumerate(tar):
+        if i >= MAX_MEMBERS:
+            raise InputError("Too many archived entries.")
+        rel = PurePosixPath(member.name)
+        if (
+            rel.is_absolute()
+            or not rel.parts
+            or ".." in rel.parts
+            or any("\\" in part or ":" in part for part in rel.parts)
+        ):
+            raise InputError("Unsupported archive path.")
+        if not (member.isdir() or member.isfile()):
+            raise InputError(
+                "Snapshot contains symlinks or special files; unsupported."
+            )
+        path = target.joinpath(*rel.parts)
+        if not path.resolve().is_relative_to(target.resolve()):
+            raise InputError("Archive path escapes snapshot.")
+        if path in seen:
+            raise InputError("Duplicate archive entry.")
+        seen.add(path)
+        if member.isdir():
+            path.mkdir(parents=True, exist_ok=True)
+        else:
+            total += member.size
+            if total > MAX_ARCHIVE_BYTES:
+                raise InputError("Snapshot too large.")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with tar.extractfile(member) as source, path.open("xb") as dest:
+                shutil.copyfileobj(source, dest)
+            path.chmod(0o755 if member.mode & 0o111 else 0o644)
+
+    if not seen:
+        raise InputError("The Git snapshot is empty")
 
 
 def plan(work, profile):
