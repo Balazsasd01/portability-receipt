@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from portability_receipt.frozen import publish
+from portability_receipt.project import render_matrix
 from portability_receipt.reports import save
 
 out = Path("site")
@@ -18,6 +19,9 @@ for source in [
         json.loads(source.read_bytes()), out / source.with_suffix(".html").name, None
     )
     (out / source.name).write_bytes(source.read_bytes())
+source = Path("benchmarks/dependencies/rich.json")
+render_matrix(json.loads(source.read_bytes()), out / "rich-matrix.html")
+(out / "rich-matrix.json").write_bytes(source.read_bytes())
 source = Path("docs/0.3/slugify.json")
 publish(json.loads(source.read_bytes()), out / "comparison.html", None)
 (out / "comparison.json").write_bytes(source.read_bytes())
@@ -30,6 +34,8 @@ li{margin:18px 0}p{color:#b4b8c2}small{color:#999}</style>
 <h1>Revision Lens</h1><p>Inspect Python test results across Git revisions.</p>
 <h2>When did Humanize change?</h2>
 <p>Follow two tests through three releases. See <a href="humanize-regression.html">where they broke</a> and <a href="humanize-fix.html">where they recovered</a>. Expand the intermediate revisions to inspect each probe.</p>
+<h2>Which dependency changed the output?</h2>
+<p><a href="rich-matrix.html">Compare four Pygments versions</a> on the same Rich commit. Filter by differences to isolate the inline code test.</p>
 <h2>Six bug fixes</h2>
 <p>Select Fixed in each report to see which tests failed on the parent commit.</p>
 <ul>

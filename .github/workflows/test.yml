@@ -78,6 +78,8 @@ jobs:
           PY
       - run: python checks/dashboard.py demo-report/index.html
       - run: python checks/comparison.py docs/0.3/slugify.html
+      - run: python checks/site.py
+      - run: python checks/matrix_view.py
   review:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

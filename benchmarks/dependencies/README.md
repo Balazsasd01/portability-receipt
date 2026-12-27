@@ -32,7 +32,7 @@ receipt-project matrix tests/test_markdown.py --pytest --ref 7ef2d05ca8aa3cb405d
   --wheel ../wheels/pygments-2.20.0-py3-none-any.whl \
   --wheel ../wheels/pygments-2.21.0-py3-none-any.whl \
   --wheel ../wheels/pygments-2.21.1-py3-none-any.whl \
-  --output ../matrix.json || status=$?
+  --html ../matrix.html --output ../matrix.json || status=$?
 test "$status" = 2
 cd ..
 python checks/verify_matrix.py matrix.json

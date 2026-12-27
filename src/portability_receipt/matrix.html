@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Revision Lens | Dependency comparison</title>
+<style>
+:root{color-scheme:light;--bg:#fafafa;--pass:#096944;--fail:#ac3727}
+:root.dark{color-scheme:dark;--pass:#84dfb5;--fail:#ff9f91}
+body{max-width:1160px;margin:auto;padding:0 4vw 56px;background:var(--bg);color:var(--text)}
+header,nav,footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header{border-bottom:1px solid;padding-block:12px!important}header strong{margin-right:auto}
+button,summary{cursor:pointer}main{padding-top:36px}
+code,.mono{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#info,footer{color:var(--quiet);overflow-wrap:anywhere}
+nav{margin:28px 0 14px}input{min-width:0;flex:1}
+button[aria-pressed=true]{border-color:#ff8748;color:var(--text);background:var(--hover)}
+.scroll{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:10px}
+.scroll:focus-visible{outline:2px solid #ff8748}
+table{width:100%;border-spacing:0;text-align:center;background:var(--panel)}
+td,th{padding:14px 12px;border-bottom:1px solid var(--line);min-width:110px}
+thead th{position:sticky;top:0;z-index:2;background:var(--panel)}
+th:first-child{text-align:left;position:sticky;left:0;z-index:1;background:var(--panel);min-width:clamp(128px,36vw,300px);max-width:330px;border-right:1px solid var(--line)}
+thead th:first-child{z-index:3}
+tbody th{font-weight:500;overflow-wrap:anywhere}tbody tr:last-child>*{border-bottom:0}
+thead small{display:block;color:var(--quiet);font-weight:400;margin-top:3px}
+.pass{color:var(--pass)}.fail{color:var(--fail);font-weight:600;background:color-mix(in srgb,var(--fail) 8%,transparent)}
+#empty{padding:0 18px}footer{margin:12px 0 28px;justify-content:space-between}
+details{border-block-start:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+summary{font-weight:550}details code{display:block;margin:10px 0}
+@media(max-width:600px){header strong{width:100%}
+.scroll{max-height:none}
+table,tbody,tr,th,td{display:block}
+thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+tbody th:first-child{position:static;max-width:none;border:0;background:var(--hover);padding:14px}
+tbody td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px}
+tbody td:before{content:attr(data-wheel);color:var(--quiet);font-weight:400}
+tbody tr+tr{border-top:1px solid var(--line)}
+#query{flex-basis:100%}th,td{padding:12px 9px}main{padding-top:20px}}
+</style>
+<header><strong><img alt="" src="data:image/png;base64,LOGO_DATA">Revision Lens</strong>
+<button id="theme">Light mode</button><button id="export">Export JSON</button></header>
+<main>
+<div id="range"></div><h1>Dependency comparison</h1>
+<p id="info"></p>
+<nav aria-label="Filter results">
+<input type="search" id="query" aria-label="Search tests" placeholder="Search tests" spellcheck="false">
+<button id="changed" aria-pressed="false">Differences only</button>
+</nav>
+<div class="scroll" tabindex="0" role="region" aria-label="Test outcomes by wheel">
+<table><thead><tr id="columns"><th scope="col">Test</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden>No matching tests.</p>
+</div>
+<footer><span id="count" aria-live="polite"></span><span id="context"></span></footer>
+<h2>Environments</h2><div id="versions"></div>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+function append(parent,tag,text){
+ const node=document.createElement(tag);
+ node.textContent=text;
+ parent.append(node);
+ return node;
+}
+const names=[...new Set(data.matrix.flatMap(row=>Object.keys(row.tests||{})))];
+const changes=new Set((data.differences||[]).map(item=>item.test));
+names.sort((a,b)=>Number(changes.has(b))-Number(changes.has(a)));
+const wheelName=row=>row.wheel.split('-').slice(0,2).join(' ');
+el('range').textContent=data.commit.slice(0,12)+' / '+data.file;
+el('context').textContent=data.system+' / Python '+data.python+' / '+data.trials+' trials per testable wheel';
+el('changed').disabled=data.differences===null;
+el('info').textContent=data.differences===null?'A comparison requires at least two wheels with stable test results.':
+ changes.size+' of '+names.length+' tests changed across '+data.matrix.length+' wheels.';
+for(const row of data.matrix){
+ const th=append(el('columns'),'th',wheelName(row));
+ th.scope='col';
+ const values=Object.values(row.tests||{});
+ append(th,'small',values.length?values.filter(v=>v==='pass').length+' of '+values.length+' passed':row.status);
+ const details=append(el('versions'),'details','');
+ append(details,'summary',row.wheel+' / '+row.status);
+ if(row.sha256)append(details,'code','SHA-256 '+row.sha256);
+ append(details,'code',Object.entries(row.installed||{}).map(([k,v])=>k+'=='+v).join(', '));
+}
+function render(){
+ const body=el('rows');
+ body.replaceChildren();
+ const term=el('query').value.toLowerCase();
+ for(const name of names){
+   if(el('changed').getAttribute('aria-pressed')==='true'&&!changes.has(name))continue;
+   if(!name.toLowerCase().includes(term)&&!name.toLowerCase().replaceAll('_',' ').includes(term))continue;
+   const tr=body.insertRow();
+   const raw=name.startsWith(data.file+'::')?name.slice(data.file.length+2):name;
+   const label=append(tr,'th',raw.replace(/^test_/,'').replaceAll('_',' '));
+   label.scope='row';label.title=name;
+   for(const row of data.matrix){
+     const result=row.tests&&Object.hasOwn(row.tests,name)?row.tests[name]:'missing';
+     const cell=tr.insertCell();
+     cell.dataset.wheel=wheelName(row);
+     cell.textContent=({pass:'Passed',skip:'Skipped',missing:'No result',xfail:'Expected failure'})[result]||result.replace(/^(fail|error):/,'');
+     if(result==='pass')cell.className='pass';
+     if(/^(fail:|error:|unexpected-success)/.test(result))cell.className='fail';
+   }
+ }
+ el('count').textContent=body.rows.length+' of '+names.length+' tests';
+ el('empty').hidden=body.rows.length>0;
+}
+el('changed').onclick=event=>{
+ const button=event.currentTarget;
+ button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+ render();
+};
+el('query').oninput=render;
+el('theme').onclick=()=>{el('theme').textContent=document.documentElement.classList.toggle('dark')?'Light mode':'Dark mode'};
+el('export').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ link.download='dependency-matrix.json';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render();
+</script></html>

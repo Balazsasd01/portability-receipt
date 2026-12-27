@@ -228,6 +228,15 @@ def matrix(archive, wheels, script, *, pytest=False, shared=()):
     return results
 
 
+def render_matrix(result, output):
+    from .reports import offline_template
+
+    payload = json.dumps(result, ensure_ascii=True).replace("<", r"\u003c")
+    output.write_text(
+        offline_template("matrix.html").replace("/*DATA*/", payload), encoding="utf8"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["context", "matrix"])
@@ -248,7 +257,12 @@ def main():
     parser.add_argument("--budget", type=int, default=50000)
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--html", type=Path, help="Offline pytest matrix report")
     args = parser.parse_args()
+    if args.html and (args.action != "matrix" or not args.pytest):
+        parser.error("--html requires matrix with --pytest")
+    if args.html and args.output and args.html.resolve() == args.output.resolve():
+        parser.error("Choose different paths for HTML and JSON")
     if args.action != "matrix" and (args.pytest or args.with_wheel):
         parser.error("--pytest and --with-wheel require matrix")
     if args.action == "matrix" and args.pytest and not args.script.endswith(".py"):
@@ -290,6 +304,8 @@ def main():
                         "differences": compare_matrix(result["matrix"]),
                     }
                 )
+        if args.html:
+            render_matrix(result, args.html)
         raw = json.dumps(result, indent=2)
         if args.output:
             args.output.write_text(raw, encoding="utf8")

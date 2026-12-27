@@ -32,7 +32,7 @@ jobs:
             --wheel ../wheels/pygments-2.20.0-py3-none-any.whl \
             --wheel ../wheels/pygments-2.21.0-py3-none-any.whl \
             --wheel ../wheels/pygments-2.21.1-py3-none-any.whl \
-            --output ../matrix.json || status=$?
+            --html ../matrix.html --output ../matrix.json || status=$?
           test "$status" = 2
           cd ..
           python checks/verify_matrix.py matrix.json
@@ -40,4 +40,6 @@ jobs:
         if: always()
         with:
           name: dependency-matrix
-          path: matrix.json
+          path: |
+            matrix.json
+            matrix.html

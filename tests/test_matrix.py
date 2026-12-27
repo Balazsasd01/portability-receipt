@@ -14,6 +14,16 @@ from portability_receipt.project import (
 
 
 class MatrixTests(unittest.TestCase):
+    def test_matrix_does_not_embed_executable_test_ids(self):
+        from portability_receipt.project import render_matrix
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "unsafe.html"
+            render_matrix({"file": "</script><script>alert(1)</script>"}, output)
+            html = output.read_text(encoding="utf8")
+            self.assertNotIn("<script>alert(1)", html)
+            self.assertIn(r"\u003c/script>", html)
+
     def test_missing_is_distinct_from_skip(self):
         rows = [{"tests": {"a": "pass", "b": "skip"}}, {"tests": {"a": "pass"}}]
         self.assertEqual(
