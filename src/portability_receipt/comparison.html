@@ -33,6 +33,7 @@ td:not(:first-child):before{content:attr(data-label);color:var(--sub)}input{flex
 <small id="range"></small><h1 id="title"></h1>
 <p id="info"></p><div id="strip" aria-hidden="true"></div><div id="stats"></div>
 <p id="searchResult"></p>
+<details id="signals" hidden open><summary>Test changes to review</summary><ul></ul></details>
 <details><summary>Revisions and run status</summary><pre style="white-space:pre-wrap"><code id="details"></code></pre></details>
 </section>
 <nav aria-label="Test filters"><input type="search" autocomplete="off" spellcheck="false" name="test" id="query" aria-label="Search tests" placeholder="Search test names">
@@ -53,6 +54,15 @@ byId('info').textContent='Both revisions ran '+data.directory+' from '+data.suit
 byId('trials').textContent=(data.runner||'unittest')+', '+data.trials+' trials per comparison';
 byId('details').textContent=['base','head','suite','directory','pattern'].map(key=>key+'  '+data[key]).join('\n')+'\n'+JSON.stringify(data.status,null,2);
 if(data.bisect)byId('searchResult').textContent=data.bisect.blocked?'Search blocked at '+data.bisect.blocked:'First failing revision '+data.bisect.first_bad;
+for(const [name,reason] of Object.entries(data.tests||{})){
+ const panel=byId('signals');
+ panel.hidden=false;
+ const item=document.createElement('li');
+ const code=document.createElement('code');
+ code.textContent=name;
+ item.append(code,' ',reason);
+ panel.querySelector('ul').append(item);
+}
 const stats=byId('stats');
 for(const label of ['regression','fixed','uncertain','new','unchanged']){
  const n=data.rows.filter(row=>row.change===label).length;
@@ -81,8 +91,9 @@ function render(){
  const term=byId('query').value.toLowerCase();
  const rows=byId('rows');
  rows.replaceChildren();
- for(const row of data.rows){
-   if(!row.test.toLowerCase().includes(term))continue;
+ for(const [index,row] of data.rows.entries()){
+   const name=display.names[index];
+   if(!row.test.toLowerCase().includes(term)&&!name.toLowerCase().includes(term))continue;
    if(mode==='hidden' && !missed(row))continue;
    if(mode==='different' && row.change==='unchanged' && row.native===row.head)continue;
    if(mode && !['different','hidden'].includes(mode) && row.change!==mode)continue;
@@ -90,14 +101,18 @@ function render(){
    ['test','base','head','native','change'].forEach((key,i)=>{
      const cell=tr.insertCell();
      cell.dataset.label=labels[i];
-     cell.textContent=row[key];
      if(i===0){
-       const cut=row.test.lastIndexOf('::')>=0?row.test.lastIndexOf('::')+2:row.test.lastIndexOf('.')+1;
-       const scope=document.createElement('small');
-       scope.textContent=row.test.slice(0,cut).replace(/[:.]+$/,'');
-       cell.replaceChildren(scope,row.test.slice(cut));
+       const details=document.createElement('details');
+       const summary=document.createElement('summary');
+       const raw=document.createElement('code');
+       summary.textContent=name;
+       raw.textContent=row.test;
+       details.append(summary,raw);
+       cell.append(details);
+     }else{
+       cell.textContent=key==='change'?row[key][0].toUpperCase()+row[key].slice(1):display.outcomes[row[key]];
+       cell.className=colors[row[key].split(':')[0]]||'';
      }
-     cell.className=i===0?'mono':colors[row[key].split(':')[0]]||'';
    });
  }
  byId('count').textContent=rows.children.length+' of '+data.rows.length;

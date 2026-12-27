@@ -1,0 +1,1109 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "8988de66332ef26f0873ed80f2f466f525b46b0a",
+  "head": "28ab73678adc39eacc2610bd67c1c4a37def6c28",
+  "suite": "28ab73678adc39eacc2610bd67c1c4a37def6c28",
+  "directory": "tests",
+  "pattern": "test_recipes.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_recipes.py::AllEqualTests::test_empty",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::AllEqualTests::test_false",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::AllEqualTests::test_groupby_calls",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::AllEqualTests::test_key",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::AllEqualTests::test_one",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::AllEqualTests::test_tricky",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::AllEqualTests::test_true",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::BatchedTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::BatchedTests::test_strict",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::BeforeAndAfterTests::test_empty",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::BeforeAndAfterTests::test_nested_remainder",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::BeforeAndAfterTests::test_never_false",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::BeforeAndAfterTests::test_never_true",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::BeforeAndAfterTests::test_some_true",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::ConsumeTests::test_negative_consume",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::ConsumeTests::test_null_consume",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::ConsumeTests::test_sanity",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::ConsumeTests::test_total_consume",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::Convolvetests::test_derivative",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::Convolvetests::test_infinite_signal",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::Convolvetests::test_moving_average",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::DotproductTests::test_happy_path",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::FactorTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::FactorTests::test_cross_check",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::FirstTrueTests::test_default",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::FirstTrueTests::test_nothing_true",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::FirstTrueTests::test_pred",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::FirstTrueTests::test_something_true",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::FlattenTests::test_basic_usage",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::FlattenTests::test_single_level",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::GrouperTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::GrouperTests::test_fill",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::GrouperTests::test_ignore",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::GrouperTests::test_invalid_incomplete",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::GrouperTests::test_strict",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::GrouperTests::test_strict_fails",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::IterExceptTests::test_exact_exception",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::IterExceptTests::test_first",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::IterExceptTests::test_generic_exception",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::IterExceptTests::test_multiple",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::IterExceptTests::test_uncaught_exception_is_raised",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::IterIndexTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::IterIndexTests::test_start",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::IterIndexTests::test_stop",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::LoopsTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::MatMulTests::test_m_by_n",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::MatMulTests::test_n_by_n",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::MultinomialTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NcyclesTests::test_happy_path",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NcyclesTests::test_null_case",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NcyclesTests::test_pathological_case",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthCombinationTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthCombinationTests::test_invalid_index",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthCombinationTests::test_invalid_r",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthCombinationTests::test_long",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthPermutationTests::test_invalid_index",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthPermutationTests::test_invalid_r",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthPermutationTests::test_long",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthPermutationTests::test_negative_index",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthPermutationTests::test_null",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthPermutationTests::test_r_equal_to_n",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthPermutationTests::test_r_less_than_n",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthTests::test_default",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::NthTests::test_negative_item_raises",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PadnoneTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PairwiseTests::test_base_case",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PairwiseTests::test_coverage",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PairwiseTests::test_short_case",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PartitionTests::test_arbitrary",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PartitionTests::test_bool",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PartitionTests::test_pred_is_none",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PolynomialDerivativeTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PolynomialEvalTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PolynomialFromRootsTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PolynomialFromRootsTests::test_large",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PowersetTests::test_combinatorics",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PrependTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PrependTests::test_multiple",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PrimeFunctionTests::test_is_prime_pseudoprimes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PrimeFunctionTests::test_primes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::PrimeFunctionTests::test_special_primes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::QuantifyTests::test_custom_predicate",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::QuantifyTests::test_happy_path",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RandomCombinationTests::test_no_replacement",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RandomCombinationTests::test_pseudorandomness",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RandomCombinationWithReplacementTests::test_pseudorandomness",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RandomCombinationWithReplacementTests::test_replacement",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RandomPermutationTests::test_full_permutation",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RandomPermutationTests::test_partial_permutation",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RandomProductTests::test_list_with_repeat",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RandomProductTests::test_simple_lists",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RepeatfuncTests::test_added_arguments",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RepeatfuncTests::test_finite_repeat",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RepeatfuncTests::test_null_times",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RepeatfuncTests::test_simple_repeat",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::ReshapeTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::ReshapeTests::test_empty",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::ReshapeTests::test_zero",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RoundrobinTests::test_even_groups",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::RoundrobinTests::test_uneven_groups",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::SieveTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::SieveTests::test_prime_counts",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::SieveTests::test_small_numbers",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::SlidingWindowTests::test_deque_version",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::SlidingWindowTests::test_islice_version",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::SlidingWindowTests::test_zero",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::SubslicesTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::SumOfSquaresTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TabulateTests::test_count",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TabulateTests::test_simple_tabulate",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TailTests::test_iterator_equal",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TailTests::test_iterator_greater",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TailTests::test_iterator_less",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TailTests::test_sized_equal",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TailTests::test_sized_greater",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TailTests::test_sized_less",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TakeTests::test_negative_take",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TakeTests::test_null_take",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TakeTests::test_simple_take",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TakeTests::test_take_too_much",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TotientTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TransposeTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TransposeTests::test_empty",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TransposeTests::test_incompatible_allow",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TransposeTests::test_incompatible_error",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::TriplewiseTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::UniqueEverseenTests::test_custom_key",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::UniqueEverseenTests::test_everseen",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::UniqueEverseenTests::test_unhashable",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::UniqueEverseenTests::test_unhashable_key",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::UniqueJustseenTests::test_custom_key",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::UniqueJustseenTests::test_justseen",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::UniqueTests::test_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::UniqueTests::test_key",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_recipes.py::UniqueTests::test_reverse",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_recipes.py::TakeTests::test_negative_take": "pass",
+    "tests/test_recipes.py::TakeTests::test_null_take": "pass",
+    "tests/test_recipes.py::TakeTests::test_simple_take": "pass",
+    "tests/test_recipes.py::TakeTests::test_take_too_much": "pass",
+    "tests/test_recipes.py::TabulateTests::test_count": "pass",
+    "tests/test_recipes.py::TabulateTests::test_simple_tabulate": "pass",
+    "tests/test_recipes.py::TailTests::test_iterator_equal": "pass",
+    "tests/test_recipes.py::TailTests::test_iterator_greater": "pass",
+    "tests/test_recipes.py::TailTests::test_iterator_less": "pass",
+    "tests/test_recipes.py::TailTests::test_sized_equal": "pass",
+    "tests/test_recipes.py::TailTests::test_sized_greater": "pass",
+    "tests/test_recipes.py::TailTests::test_sized_less": "pass",
+    "tests/test_recipes.py::ConsumeTests::test_negative_consume": "pass",
+    "tests/test_recipes.py::ConsumeTests::test_null_consume": "pass",
+    "tests/test_recipes.py::ConsumeTests::test_sanity": "pass",
+    "tests/test_recipes.py::ConsumeTests::test_total_consume": "pass",
+    "tests/test_recipes.py::NthTests::test_basic": "pass",
+    "tests/test_recipes.py::NthTests::test_default": "pass",
+    "tests/test_recipes.py::NthTests::test_negative_item_raises": "pass",
+    "tests/test_recipes.py::AllEqualTests::test_empty": "pass",
+    "tests/test_recipes.py::AllEqualTests::test_false": "pass",
+    "tests/test_recipes.py::AllEqualTests::test_groupby_calls": "pass",
+    "tests/test_recipes.py::AllEqualTests::test_key": "pass",
+    "tests/test_recipes.py::AllEqualTests::test_one": "pass",
+    "tests/test_recipes.py::AllEqualTests::test_tricky": "pass",
+    "tests/test_recipes.py::AllEqualTests::test_true": "pass",
+    "tests/test_recipes.py::QuantifyTests::test_custom_predicate": "pass",
+    "tests/test_recipes.py::QuantifyTests::test_happy_path": "pass",
+    "tests/test_recipes.py::PadnoneTests::test_basic": "pass",
+    "tests/test_recipes.py::NcyclesTests::test_happy_path": "pass",
+    "tests/test_recipes.py::NcyclesTests::test_null_case": "pass",
+    "tests/test_recipes.py::NcyclesTests::test_pathological_case": "pass",
+    "tests/test_recipes.py::DotproductTests::test_happy_path": "pass",
+    "tests/test_recipes.py::FlattenTests::test_basic_usage": "pass",
+    "tests/test_recipes.py::FlattenTests::test_single_level": "pass",
+    "tests/test_recipes.py::RepeatfuncTests::test_added_arguments": "pass",
+    "tests/test_recipes.py::RepeatfuncTests::test_finite_repeat": "pass",
+    "tests/test_recipes.py::RepeatfuncTests::test_null_times": "pass",
+    "tests/test_recipes.py::RepeatfuncTests::test_simple_repeat": "pass",
+    "tests/test_recipes.py::PairwiseTests::test_base_case": "pass",
+    "tests/test_recipes.py::PairwiseTests::test_coverage": "pass",
+    "tests/test_recipes.py::PairwiseTests::test_short_case": "pass",
+    "tests/test_recipes.py::GrouperTests::test_basic": "pass",
+    "tests/test_recipes.py::GrouperTests::test_fill": "pass",
+    "tests/test_recipes.py::GrouperTests::test_ignore": "pass",
+    "tests/test_recipes.py::GrouperTests::test_invalid_incomplete": "pass",
+    "tests/test_recipes.py::GrouperTests::test_strict": "pass",
+    "tests/test_recipes.py::GrouperTests::test_strict_fails": "pass",
+    "tests/test_recipes.py::RoundrobinTests::test_even_groups": "pass",
+    "tests/test_recipes.py::RoundrobinTests::test_uneven_groups": "pass",
+    "tests/test_recipes.py::PartitionTests::test_arbitrary": "pass",
+    "tests/test_recipes.py::PartitionTests::test_bool": "pass",
+    "tests/test_recipes.py::PartitionTests::test_pred_is_none": "pass",
+    "tests/test_recipes.py::PowersetTests::test_combinatorics": "pass",
+    "tests/test_recipes.py::UniqueEverseenTests::test_custom_key": "pass",
+    "tests/test_recipes.py::UniqueEverseenTests::test_everseen": "pass",
+    "tests/test_recipes.py::UniqueEverseenTests::test_unhashable": "pass",
+    "tests/test_recipes.py::UniqueEverseenTests::test_unhashable_key": "pass",
+    "tests/test_recipes.py::UniqueJustseenTests::test_custom_key": "pass",
+    "tests/test_recipes.py::UniqueJustseenTests::test_justseen": "pass",
+    "tests/test_recipes.py::UniqueTests::test_basic": "pass",
+    "tests/test_recipes.py::UniqueTests::test_key": "pass",
+    "tests/test_recipes.py::UniqueTests::test_reverse": "pass",
+    "tests/test_recipes.py::IterExceptTests::test_exact_exception": "pass",
+    "tests/test_recipes.py::IterExceptTests::test_first": "pass",
+    "tests/test_recipes.py::IterExceptTests::test_generic_exception": "pass",
+    "tests/test_recipes.py::IterExceptTests::test_multiple": "pass",
+    "tests/test_recipes.py::IterExceptTests::test_uncaught_exception_is_raised": "pass",
+    "tests/test_recipes.py::FirstTrueTests::test_default": "pass",
+    "tests/test_recipes.py::FirstTrueTests::test_nothing_true": "pass",
+    "tests/test_recipes.py::FirstTrueTests::test_pred": "pass",
+    "tests/test_recipes.py::FirstTrueTests::test_something_true": "pass",
+    "tests/test_recipes.py::RandomProductTests::test_list_with_repeat": "pass",
+    "tests/test_recipes.py::RandomProductTests::test_simple_lists": "pass",
+    "tests/test_recipes.py::RandomPermutationTests::test_full_permutation": "pass",
+    "tests/test_recipes.py::RandomPermutationTests::test_partial_permutation": "pass",
+    "tests/test_recipes.py::RandomCombinationTests::test_no_replacement": "pass",
+    "tests/test_recipes.py::RandomCombinationTests::test_pseudorandomness": "pass",
+    "tests/test_recipes.py::RandomCombinationWithReplacementTests::test_pseudorandomness": "pass",
+    "tests/test_recipes.py::RandomCombinationWithReplacementTests::test_replacement": "pass",
+    "tests/test_recipes.py::NthCombinationTests::test_basic": "pass",
+    "tests/test_recipes.py::NthCombinationTests::test_invalid_index": "pass",
+    "tests/test_recipes.py::NthCombinationTests::test_invalid_r": "pass",
+    "tests/test_recipes.py::NthCombinationTests::test_long": "pass",
+    "tests/test_recipes.py::NthPermutationTests::test_invalid_index": "pass",
+    "tests/test_recipes.py::NthPermutationTests::test_invalid_r": "pass",
+    "tests/test_recipes.py::NthPermutationTests::test_long": "pass",
+    "tests/test_recipes.py::NthPermutationTests::test_negative_index": "pass",
+    "tests/test_recipes.py::NthPermutationTests::test_null": "pass",
+    "tests/test_recipes.py::NthPermutationTests::test_r_equal_to_n": "pass",
+    "tests/test_recipes.py::NthPermutationTests::test_r_less_than_n": "pass",
+    "tests/test_recipes.py::PrependTests::test_basic": "pass",
+    "tests/test_recipes.py::PrependTests::test_multiple": "pass",
+    "tests/test_recipes.py::Convolvetests::test_derivative": "pass",
+    "tests/test_recipes.py::Convolvetests::test_infinite_signal": "pass",
+    "tests/test_recipes.py::Convolvetests::test_moving_average": "pass",
+    "tests/test_recipes.py::BeforeAndAfterTests::test_empty": "pass",
+    "tests/test_recipes.py::BeforeAndAfterTests::test_nested_remainder": "pass",
+    "tests/test_recipes.py::BeforeAndAfterTests::test_never_false": "pass",
+    "tests/test_recipes.py::BeforeAndAfterTests::test_never_true": "pass",
+    "tests/test_recipes.py::BeforeAndAfterTests::test_some_true": "pass",
+    "tests/test_recipes.py::TriplewiseTests::test_basic": "pass",
+    "tests/test_recipes.py::SlidingWindowTests::test_deque_version": "pass",
+    "tests/test_recipes.py::SlidingWindowTests::test_islice_version": "pass",
+    "tests/test_recipes.py::SlidingWindowTests::test_zero": "pass",
+    "tests/test_recipes.py::SubslicesTests::test_basic": "pass",
+    "tests/test_recipes.py::PolynomialFromRootsTests::test_basic": "pass",
+    "tests/test_recipes.py::PolynomialFromRootsTests::test_large": "pass",
+    "tests/test_recipes.py::PolynomialEvalTests::test_basic": "pass",
+    "tests/test_recipes.py::IterIndexTests::test_basic": "pass",
+    "tests/test_recipes.py::IterIndexTests::test_start": "pass",
+    "tests/test_recipes.py::IterIndexTests::test_stop": "pass",
+    "tests/test_recipes.py::SieveTests::test_basic": "pass",
+    "tests/test_recipes.py::SieveTests::test_prime_counts": "pass",
+    "tests/test_recipes.py::SieveTests::test_small_numbers": "pass",
+    "tests/test_recipes.py::BatchedTests::test_basic": "pass",
+    "tests/test_recipes.py::BatchedTests::test_strict": "pass",
+    "tests/test_recipes.py::TransposeTests::test_basic": "pass",
+    "tests/test_recipes.py::TransposeTests::test_empty": "pass",
+    "tests/test_recipes.py::TransposeTests::test_incompatible_allow": "skip",
+    "tests/test_recipes.py::TransposeTests::test_incompatible_error": "pass",
+    "tests/test_recipes.py::ReshapeTests::test_basic": "pass",
+    "tests/test_recipes.py::ReshapeTests::test_empty": "pass",
+    "tests/test_recipes.py::ReshapeTests::test_zero": "pass",
+    "tests/test_recipes.py::MatMulTests::test_m_by_n": "pass",
+    "tests/test_recipes.py::MatMulTests::test_n_by_n": "pass",
+    "tests/test_recipes.py::FactorTests::test_basic": "pass",
+    "tests/test_recipes.py::FactorTests::test_cross_check": "pass",
+    "tests/test_recipes.py::SumOfSquaresTests::test_basic": "pass",
+    "tests/test_recipes.py::PolynomialDerivativeTests::test_basic": "pass",
+    "tests/test_recipes.py::TotientTests::test_basic": "pass",
+    "tests/test_recipes.py::PrimeFunctionTests::test_is_prime_pseudoprimes": "pass",
+    "tests/test_recipes.py::PrimeFunctionTests::test_primes": "pass",
+    "tests/test_recipes.py::PrimeFunctionTests::test_special_primes": "pass",
+    "tests/test_recipes.py::LoopsTests::test_basic": "pass",
+    "tests/test_recipes.py::MultinomialTests::test_basic": "pass"
+  },
+  "tests": {}
+}

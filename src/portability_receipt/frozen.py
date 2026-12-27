@@ -157,13 +157,47 @@ def compare(args, base, head, locate):
         return result
 
 
+def label(test):
+    name, bracket, params = test.partition("[")
+    name = re.split(r"::|\.", name)[-1]
+    words = name.removeprefix("test_").replace("_", " ").strip() or name
+    return words[:1].upper() + words[1:] + bracket + params
+
+
+def outcome(value):
+    return {
+        "fail:AssertionError": "Assertion failed",
+        "pass": "Passed",
+        "skip": "Skipped",
+        "xfail": "Expected failure",
+        "missing": "Not reported",
+        "unexpected-success": "Unexpected pass",
+    }.get(value, value.replace("fail:", "Failed: ").replace("error:", "Error: "))
+
+
+def safe_cell(value):
+    return re.sub(r"[^\w .:-]", "_", value)[:240]
+
+
 def publish(result, html, summary):
     if html:
         from .reports import offline_template
 
         template = offline_template("comparison.html")
         payload = json.dumps(result, ensure_ascii=True).replace("<", r"\u003c")
-        html.write_text(template.replace("/*DATA*/", payload), encoding="utf8")
+        labels = {
+            "names": [label(row["test"]) for row in result["rows"]],
+            "outcomes": {
+                v: outcome(v)
+                for row in result["rows"]
+                for v in (row["base"], row["head"], row["native"])
+            },
+        }
+        display = json.dumps(labels, ensure_ascii=True).replace("<", r"\u003c")
+        html.write_text(
+            template.replace("/*DATA*/", payload + ", display=" + display),
+            encoding="utf8",
+        )
     if summary:
         lines = [
             f"## Regression Guard: {result['verdict']}",
@@ -190,8 +224,16 @@ def publish(result, html, summary):
             )
             for row in changes[:50]:
                 cells = [
-                    re.sub(r"[^\w.:-]", "_", row[key])[:200]
-                    for key in ("test", "base", "head", "native", "change")
+                    label(row["test"]),
+                    *(outcome(row[k]) for k in ("base", "head", "native")),
+                    row["change"],
                 ]
-                lines.append("| " + " | ".join(f"`{item}`" for item in cells) + " |")
+                lines.append("| " + " | ".join(safe_cell(v) for v in cells) + " |")
+            lines.extend(["", "<details><summary>Test identifiers</summary>", ""])
+            lines.extend(f"- `{safe_cell(r['test'])}`" for r in changes[:50])
+            lines.append("</details>")
+        if result.get("tests"):
+            lines.extend(["", "### Test changes to review", ""])
+            for name, reason in list(result["tests"].items())[:50]:
+                lines.append(f"- `{safe_cell(name)}` {reason}")
         summary.write_text("\n".join(lines) + "\n", encoding="utf8")

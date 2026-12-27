@@ -2,7 +2,7 @@
   "name": "revision-lens",
   "displayName": "Revision Lens",
   "publisher": "Balazsasd01",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Compare a fixed pytest or unittest suite with Portability Receipt.",
   "license": "MIT",
   "repository": {

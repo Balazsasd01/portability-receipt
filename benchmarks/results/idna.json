@@ -1,0 +1,101 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "3eef1680132907e90afb0feb29136f6895001f3c",
+  "head": "729225d8b0c58bc66bb38d1d0faf281a757ece59",
+  "suite": "729225d8b0c58bc66bb38d1d0faf281a757ece59",
+  "directory": "tests",
+  "pattern": "test_idna.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_idna.py::IDNATests::testIDNTLDALabels",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_idna.py::IDNATests::testIDNTLDULabels",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_idna.py::IDNATests::test_check_bidi",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_idna.py::IDNATests::test_check_hyphen_ok",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_idna.py::IDNATests::test_check_initial_combiner",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_idna.py::IDNATests::test_decode",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_idna.py::IDNATests::test_encode",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_idna.py::IDNATests::test_valid_contextj",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_idna.py::IDNATests::test_valid_contexto",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_idna.py::IDNATests::test_valid_label_length",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_idna.py::IDNATests::testIDNTLDALabels": "pass",
+    "tests/test_idna.py::IDNATests::testIDNTLDULabels": "pass",
+    "tests/test_idna.py::IDNATests::test_check_bidi": "pass",
+    "tests/test_idna.py::IDNATests::test_check_hyphen_ok": "pass",
+    "tests/test_idna.py::IDNATests::test_check_initial_combiner": "pass",
+    "tests/test_idna.py::IDNATests::test_decode": "pass",
+    "tests/test_idna.py::IDNATests::test_encode": "pass",
+    "tests/test_idna.py::IDNATests::test_valid_contextj": "pass",
+    "tests/test_idna.py::IDNATests::test_valid_contexto": "pass",
+    "tests/test_idna.py::IDNATests::test_valid_label_length": "pass"
+  },
+  "tests": {}
+}

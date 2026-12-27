@@ -86,3 +86,9 @@ dialog::backdrop {background:#08090b99}
  #timing .picker>button {width:100%}
  #rows td:not(:first-child):before {font:13px/1.5 system-ui}
 }
+
+#rows details summary {font-weight:550;color:var(--text);text-wrap:pretty}
+#rows details summary::marker {color:var(--quiet)}
+#rows details code {display:block;margin-top:8px;font-size:12px;color:var(--quiet);user-select:all}
+#signals {margin:16px 0;padding:12px 16px;border-left:3px solid var(--warn);background:var(--panel)}
+#signals summary {color:var(--warn)}

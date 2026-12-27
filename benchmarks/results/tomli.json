@@ -1,0 +1,69 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "7c2368d2cb6c2a49b0fca08765fbba65686efd88",
+  "head": "73c3d102eb81fe0d2b87f905df4f740f8878d8da",
+  "suite": "73c3d102eb81fe0d2b87f905df4f740f8878d8da",
+  "directory": "tests",
+  "pattern": "test_misc.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_misc.py::TestMiscellaneous::test_deepcopy",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_misc.py::TestMiscellaneous::test_incorrect_load",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_misc.py::TestMiscellaneous::test_inline_array_recursion_limit",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_misc.py::TestMiscellaneous::test_inline_table_recursion_limit",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_misc.py::TestMiscellaneous::test_load",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_misc.py::TestMiscellaneous::test_parse_float",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_misc.py::TestMiscellaneous::test_deepcopy": "pass",
+    "tests/test_misc.py::TestMiscellaneous::test_incorrect_load": "pass",
+    "tests/test_misc.py::TestMiscellaneous::test_inline_array_recursion_limit": "pass",
+    "tests/test_misc.py::TestMiscellaneous::test_inline_table_recursion_limit": "pass",
+    "tests/test_misc.py::TestMiscellaneous::test_load": "pass",
+    "tests/test_misc.py::TestMiscellaneous::test_parse_float": "pass"
+  },
+  "tests": {}
+}

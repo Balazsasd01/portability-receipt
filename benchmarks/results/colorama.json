@@ -1,0 +1,45 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "a45949b3252633060261c9666b6aada4b2f2f020",
+  "head": "3de9f013df4b470069d03d250224062e8cf15c49",
+  "suite": "3de9f013df4b470069d03d250224062e8cf15c49",
+  "directory": "colorama/tests",
+  "pattern": "ansi_test.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "colorama/tests/ansi_test.py::AnsiTest::testBackAttributes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "colorama/tests/ansi_test.py::AnsiTest::testForeAttributes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "colorama/tests/ansi_test.py::AnsiTest::testStyleAttributes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "colorama/tests/ansi_test.py::AnsiTest::testBackAttributes": "pass",
+    "colorama/tests/ansi_test.py::AnsiTest::testForeAttributes": "pass",
+    "colorama/tests/ansi_test.py::AnsiTest::testStyleAttributes": "pass"
+  },
+  "tests": {}
+}

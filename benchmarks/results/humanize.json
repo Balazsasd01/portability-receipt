@@ -1,0 +1,19 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "8059ebe1732c89177709476165f6e87cc76fe1b7",
+  "head": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+  "suite": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+  "directory": "tests",
+  "pattern": "test_filesize.py",
+  "trials": 2,
+  "status": {
+    "base": "failed",
+    "head": "failed",
+    "native": "failed"
+  },
+  "verdict": "inconclusive",
+  "rows": [],
+  "native_tests": {},
+  "tests": {}
+}

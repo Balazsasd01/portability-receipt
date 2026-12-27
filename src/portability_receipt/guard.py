@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from fnmatch import fnmatchcase
 from pathlib import Path
 from statistics import median
 
@@ -33,15 +34,61 @@ def sample(proc, deadline):
     return {"cpu_ms": round(cpu * 1000), "rss_bytes": peak, "samples": samples}
 
 
-def inventory(repo, sha):
+def signals(fn):
+    """Count checks and identify comparable assertion subjects without executing tests."""
+    checks = skips = 0
+    exact, loose, exceptions = set(), set(), set()
+    for node in ast.walk(fn):
+        if isinstance(node, ast.Assert):
+            expr = node.test
+            if isinstance(expr, ast.Constant) and expr.value:
+                continue
+            checks += 1
+            if isinstance(expr, ast.Compare) and len(expr.ops) == 1:
+                if isinstance(expr.ops[0], ast.Eq):
+                    exact.add(ast.dump(expr.left))
+                elif (
+                    isinstance(expr.ops[0], ast.IsNot)
+                    and isinstance(expr.comparators[0], ast.Constant)
+                    and expr.comparators[0].value is None
+                ):
+                    loose.add(ast.dump(expr.left))
+            elif isinstance(expr, (ast.Name, ast.Attribute, ast.Call, ast.Subscript)):
+                loose.add(ast.dump(expr))
+        elif isinstance(node, ast.Call):
+            name = getattr(node.func, "attr", getattr(node.func, "id", ""))
+            if name.startswith("assert") or name == "raises":
+                checks += 1
+                if node.args:
+                    first = node.args[0]
+                    if name in ("assertEqual", "assertListEqual", "assertDictEqual"):
+                        exact.add(ast.dump(first))
+                    if name in ("assertTrue", "assertIsNotNone"):
+                        loose.add(ast.dump(first))
+                    if name in ("raises", "assertRaises") and isinstance(
+                        first, ast.Name
+                    ):
+                        exceptions.add(first.id)
+            if name in ("skip", "skipif", "skipIf", "skipUnless", "xfail"):
+                skips += 1
+        elif isinstance(node, ast.Attribute) and node.attr in ("skip", "xfail"):
+            # Bare decorators are not calls. Count them separately below.
+            skips += int(node in fn.decorator_list)
+    return checks, skips, exact, loose, exceptions
+
+
+def inventory(repo, sha, directory=None, pattern="test*.py"):
     tests = {}
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp) / "tree"
         archive = Path(tmp) / "tree.tar"
         archive_commit(repo, sha, archive)
         unpack(archive, root)
-        for path in root.rglob("*.py"):
-            if not (path.match("test*.py") or path.match("*_test.py")):
+        for path in (root / directory if directory else root).rglob("*.py"):
+            if not (
+                fnmatchcase(path.name, pattern)
+                or (pattern == "test*.py" and path.match("*_test.py"))
+            ):
                 continue
             name = path.relative_to(root).as_posix()
             try:
@@ -51,36 +98,29 @@ def inventory(repo, sha):
             for scope in [tree] + [n for n in tree.body if isinstance(n, ast.ClassDef)]:
                 prefix = name + "::" + (scope.name + "::" if scope is not tree else "")
                 for fn in scope.body:
-                    if not isinstance(
+                    if isinstance(
                         fn, (ast.FunctionDef, ast.AsyncFunctionDef)
-                    ) or not fn.name.startswith("test"):
-                        continue
-                    checks = skips = 0
-                    for node in ast.walk(fn):
-                        if isinstance(node, ast.Assert) and not (
-                            isinstance(node.test, ast.Constant) and node.test.value
-                        ):
-                            checks += 1
-                        if isinstance(node, ast.Attribute):
-                            checks += (
-                                node.attr.startswith("assert") or node.attr == "raises"
-                            )
-                            skips += (
-                                node.attr.startswith("skip") or node.attr == "xfail"
-                            )
-                    tests[prefix + fn.name] = (checks, skips)
+                    ) and fn.name.startswith("test"):
+                        tests[prefix + fn.name] = signals(fn)
     return tests
 
 
 def compare_tests(old, new):
     findings = {}
-    for key, (checks, skips) in old.items():
+    broad = {"Exception", "BaseException"}
+    for key, (checks, skips, exact, loose, exceptions) in old.items():
         if key not in new:
             findings[key] = "removed or renamed"
-        elif new[key][1] > skips:
+            continue
+        count, ignored, strict, weak, caught = new[key]
+        if ignored > skips:
             findings[key] = "new skip or xfail"
-        elif new[key][0] < checks:
+        elif count < checks:
             findings[key] = "fewer assertions"
+        elif (exact - strict) & (weak - loose):
+            findings[key] = "equality replaced by truth or presence check"
+        elif (exceptions - caught - broad) and (caught - exceptions) & broad:
+            findings[key] = "broader exception accepted"
     return findings
 
 
@@ -124,7 +164,15 @@ def guard(args):
     if args.unittest or args.pytest:
         from .frozen import compare
 
-        return compare(args, base, head, locate)
+        result = compare(args, base, head, locate)
+        directory = Path(args.unittest or args.pytest)
+        result["tests"] = compare_tests(
+            inventory(repo, base, directory, args.pattern),
+            inventory(repo, head, directory, args.pattern),
+        )
+        if result["tests"] and result["verdict"] == "passed":
+            result["verdict"] = "review"
+        return result
     if args.metrics:
         import psutil
 

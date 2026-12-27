@@ -12,3 +12,6 @@ demo-report/
 
 .vscode-test/
 *.vsix
+
+site/
+revision-lens/

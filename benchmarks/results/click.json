@@ -1,0 +1,357 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "262bdf02288daf9a37b9e815b44acafd62b5c6fe",
+  "head": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+  "suite": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+  "directory": "tests",
+  "pattern": "test_arguments.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_arguments.py::test_argument_unbounded_nargs_cant_have_default",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_bytes_args",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_defaults_for_nargs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_deprecated_required",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_deprecated_usage",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_deprecated_warning[True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_deprecated_warning[USE B INSTEAD]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_duplicate_names_warning[args_one0-args_two0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_eat_options",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_empty_nargs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_envvar_flag_value",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_file_args",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_file_atomics",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_implicit_non_required",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_missing_arg",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_missing_argument_string_cast",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_multiple_not_allowed",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_multiple_param_decls_not_allowed",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_bad_default[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_bad_default[value1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_bad_default[value2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_envvar[-1--expect5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_envvar[-1-a b c-expect4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_envvar[2--None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_envvar[2-a b c-Takes 2 values but 3 were given.]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_envvar[2-a b-expect2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_envvar[2-a-Takes 2 values but 1 was given.]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_envvar_only_if_values_empty",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_err",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_specified_plus_star_ordering",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_star",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_star_ordering",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_tup",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_tup_composite[opts0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_tup_composite[opts1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_tup_composite[opts2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nargs_tup_composite[opts3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_nested_subcommand_help",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_path_allow_dash",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_stdout_default",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_subcommand_help",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_arguments.py::test_when_argument_decorator_is_used_multiple_times_cls_is_preserved",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_arguments.py::test_nargs_star": "pass",
+    "tests/test_arguments.py::test_argument_unbounded_nargs_cant_have_default": "pass",
+    "tests/test_arguments.py::test_nargs_tup": "pass",
+    "tests/test_arguments.py::test_nargs_tup_composite[opts0]": "pass",
+    "tests/test_arguments.py::test_nargs_tup_composite[opts1]": "pass",
+    "tests/test_arguments.py::test_nargs_tup_composite[opts2]": "pass",
+    "tests/test_arguments.py::test_nargs_tup_composite[opts3]": "pass",
+    "tests/test_arguments.py::test_nargs_err": "pass",
+    "tests/test_arguments.py::test_bytes_args": "pass",
+    "tests/test_arguments.py::test_file_args": "pass",
+    "tests/test_arguments.py::test_path_allow_dash": "pass",
+    "tests/test_arguments.py::test_file_atomics": "pass",
+    "tests/test_arguments.py::test_stdout_default": "pass",
+    "tests/test_arguments.py::test_nargs_envvar[2--None]": "pass",
+    "tests/test_arguments.py::test_nargs_envvar[2-a-Takes 2 values but 1 was given.]": "pass",
+    "tests/test_arguments.py::test_nargs_envvar[2-a b-expect2]": "pass",
+    "tests/test_arguments.py::test_nargs_envvar[2-a b c-Takes 2 values but 3 were given.]": "pass",
+    "tests/test_arguments.py::test_nargs_envvar[-1-a b c-expect4]": "pass",
+    "tests/test_arguments.py::test_nargs_envvar[-1--expect5]": "pass",
+    "tests/test_arguments.py::test_envvar_flag_value": "pass",
+    "tests/test_arguments.py::test_nargs_envvar_only_if_values_empty": "pass",
+    "tests/test_arguments.py::test_empty_nargs": "pass",
+    "tests/test_arguments.py::test_missing_arg": "pass",
+    "tests/test_arguments.py::test_missing_argument_string_cast": "pass",
+    "tests/test_arguments.py::test_implicit_non_required": "pass",
+    "tests/test_arguments.py::test_deprecated_usage": "pass",
+    "tests/test_arguments.py::test_deprecated_warning[True]": "pass",
+    "tests/test_arguments.py::test_deprecated_warning[USE B INSTEAD]": "pass",
+    "tests/test_arguments.py::test_deprecated_required": "pass",
+    "tests/test_arguments.py::test_eat_options": "pass",
+    "tests/test_arguments.py::test_nargs_star_ordering": "pass",
+    "tests/test_arguments.py::test_nargs_specified_plus_star_ordering": "pass",
+    "tests/test_arguments.py::test_defaults_for_nargs": "pass",
+    "tests/test_arguments.py::test_multiple_param_decls_not_allowed": "pass",
+    "tests/test_arguments.py::test_multiple_not_allowed": "pass",
+    "tests/test_arguments.py::test_nargs_bad_default[value0]": "pass",
+    "tests/test_arguments.py::test_nargs_bad_default[value1]": "pass",
+    "tests/test_arguments.py::test_nargs_bad_default[value2]": "pass",
+    "tests/test_arguments.py::test_subcommand_help": "pass",
+    "tests/test_arguments.py::test_nested_subcommand_help": "pass",
+    "tests/test_arguments.py::test_when_argument_decorator_is_used_multiple_times_cls_is_preserved": "pass",
+    "tests/test_arguments.py::test_duplicate_names_warning[args_one0-args_two0]": "pass"
+  },
+  "tests": {}
+}

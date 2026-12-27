@@ -1,0 +1,285 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "5fbcc3d7e435cc40bca95d779ec9e9ad2534bc27",
+  "head": "3dca08ce5bbe673d7df25f44f3dda92505d1043d",
+  "suite": "3dca08ce5bbe673d7df25f44f3dda92505d1043d",
+  "directory": "tests",
+  "pattern": "test_filters.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_filters.py::TestExclude::test_allow[excl0-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_allow[excl1-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_allow[excl2-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_allow[excl3-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_allow[excl4-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_allow[excl5-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_allow[excl6-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_allow[excl7-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_drop_class[excl0-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_drop_class[excl1-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_drop_class[excl2-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_drop_class[excl3-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_drop_class[excl4-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_drop_class[excl5-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_drop_class[excl6-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestExclude::test_drop_class[excl7-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_allow[incl0-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_allow[incl1-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_allow[incl2-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_allow[incl3-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_allow[incl4-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_allow[incl5-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_allow[incl6-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_allow[incl7-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_drop_class[incl0-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_drop_class[incl1-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_drop_class[incl2-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_drop_class[incl3-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_drop_class[incl4-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_drop_class[incl5-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_drop_class[incl6-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestInclude::test_drop_class[incl7-hello]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestSplitWhat::test_splits",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_filters.py::TestSplitWhat::test_splits": "pass",
+    "tests/test_filters.py::TestInclude::test_allow[incl0-42]": "pass",
+    "tests/test_filters.py::TestInclude::test_allow[incl1-hello]": "pass",
+    "tests/test_filters.py::TestInclude::test_allow[incl2-42]": "pass",
+    "tests/test_filters.py::TestInclude::test_allow[incl3-hello]": "pass",
+    "tests/test_filters.py::TestInclude::test_allow[incl4-42]": "pass",
+    "tests/test_filters.py::TestInclude::test_allow[incl5-hello]": "pass",
+    "tests/test_filters.py::TestInclude::test_allow[incl6-42]": "pass",
+    "tests/test_filters.py::TestInclude::test_allow[incl7-hello]": "pass",
+    "tests/test_filters.py::TestInclude::test_drop_class[incl0-42]": "pass",
+    "tests/test_filters.py::TestInclude::test_drop_class[incl1-hello]": "pass",
+    "tests/test_filters.py::TestInclude::test_drop_class[incl2-42]": "pass",
+    "tests/test_filters.py::TestInclude::test_drop_class[incl3-hello]": "pass",
+    "tests/test_filters.py::TestInclude::test_drop_class[incl4-42]": "pass",
+    "tests/test_filters.py::TestInclude::test_drop_class[incl5-hello]": "pass",
+    "tests/test_filters.py::TestInclude::test_drop_class[incl6-42]": "pass",
+    "tests/test_filters.py::TestInclude::test_drop_class[incl7-hello]": "pass",
+    "tests/test_filters.py::TestExclude::test_allow[excl0-42]": "pass",
+    "tests/test_filters.py::TestExclude::test_allow[excl1-hello]": "pass",
+    "tests/test_filters.py::TestExclude::test_allow[excl2-42]": "pass",
+    "tests/test_filters.py::TestExclude::test_allow[excl3-hello]": "pass",
+    "tests/test_filters.py::TestExclude::test_allow[excl4-42]": "pass",
+    "tests/test_filters.py::TestExclude::test_allow[excl5-hello]": "pass",
+    "tests/test_filters.py::TestExclude::test_allow[excl6-42]": "pass",
+    "tests/test_filters.py::TestExclude::test_allow[excl7-hello]": "pass",
+    "tests/test_filters.py::TestExclude::test_drop_class[excl0-42]": "pass",
+    "tests/test_filters.py::TestExclude::test_drop_class[excl1-hello]": "pass",
+    "tests/test_filters.py::TestExclude::test_drop_class[excl2-42]": "pass",
+    "tests/test_filters.py::TestExclude::test_drop_class[excl3-hello]": "pass",
+    "tests/test_filters.py::TestExclude::test_drop_class[excl4-42]": "pass",
+    "tests/test_filters.py::TestExclude::test_drop_class[excl5-hello]": "pass",
+    "tests/test_filters.py::TestExclude::test_drop_class[excl6-42]": "pass",
+    "tests/test_filters.py::TestExclude::test_drop_class[excl7-hello]": "pass"
+  },
+  "tests": {}
+}

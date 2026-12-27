@@ -104,6 +104,14 @@ class FrozenTests(unittest.TestCase):
             self.guard(3, "--pattern", "no_match.py")["status"]["base"], "empty"
         )
 
+    def test_green_but_weaker(self):
+        self.commit(0, "self.assertIsNotNone(price)")
+        report = self.guard(4)
+        self.assertEqual(report["rows"][0]["change"], "unchanged")
+        self.assertIn(
+            "equality replaced by truth or presence check", report["tests"].values()
+        )
+
     def test_removed_test(self):
         self.git("rm", "tests/test_price.py")
         self.git("commit", "-qm", "delete")

@@ -1,0 +1,213 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "6b51fd8f7386983b7038ad973557367cbd48579a",
+  "head": "28ace20b140d15c083e1cbc163ee6b7778ba098c",
+  "suite": "28ace20b140d15c083e1cbc163ee6b7778ba098c",
+  "directory": "tests",
+  "pattern": "test_escape.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_escape.py::test_escape[None-&><'\"\\U0001f37a xyz-&amp;&gt;&lt;&#39;&#34;\\U0001f37a xyz]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[None-&><'\"\\u3053\\u3093\\u3070\\u3093\\u306f-&amp;&gt;&lt;&#39;&#34;\\u3053\\u3093\\u3070\\u3093\\u306f]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[None-&><'\"efgh-&amp;&gt;&lt;&#39;&#34;efgh]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[None--]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[None-\\U0001f363\\U0001f362&><'\"-\\U0001f363\\U0001f362&amp;&gt;&lt;&#39;&#34;]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[None-\\U0001f363\\U0001f362&><'\"\\U0001f37a xyz-\\U0001f363\\U0001f362&amp;&gt;&lt;&#39;&#34;\\U0001f37a xyz]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[None-\\u3053\\u3093\\u306b\\u3061\\u306f&><'\"-\\u3053\\u3093\\u306b\\u3061\\u306f&amp;&gt;&lt;&#39;&#34;]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[None-\\u3053\\u3093\\u306b\\u3061\\u306f&><'\"\\u3053\\u3093\\u3070\\u3093\\u306f-\\u3053\\u3093\\u306b\\u3061\\u306f&amp;&gt;&lt;&#39;&#34;\\u3053\\u3093\\u3070\\u3093\\u306f]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[None-abcd&><'\"-abcd&amp;&gt;&lt;&#39;&#34;]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[None-abcd&><'\"efgh-abcd&amp;&gt;&lt;&#39;&#34;efgh]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[markupsafe._native-&><'\"\\U0001f37a xyz-&amp;&gt;&lt;&#39;&#34;\\U0001f37a xyz]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[markupsafe._native-&><'\"\\u3053\\u3093\\u3070\\u3093\\u306f-&amp;&gt;&lt;&#39;&#34;\\u3053\\u3093\\u3070\\u3093\\u306f]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[markupsafe._native-&><'\"efgh-&amp;&gt;&lt;&#39;&#34;efgh]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[markupsafe._native--]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[markupsafe._native-\\U0001f363\\U0001f362&><'\"-\\U0001f363\\U0001f362&amp;&gt;&lt;&#39;&#34;]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[markupsafe._native-\\U0001f363\\U0001f362&><'\"\\U0001f37a xyz-\\U0001f363\\U0001f362&amp;&gt;&lt;&#39;&#34;\\U0001f37a xyz]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[markupsafe._native-\\u3053\\u3093\\u306b\\u3061\\u306f&><'\"-\\u3053\\u3093\\u306b\\u3061\\u306f&amp;&gt;&lt;&#39;&#34;]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[markupsafe._native-\\u3053\\u3093\\u306b\\u3061\\u306f&><'\"\\u3053\\u3093\\u3070\\u3093\\u306f-\\u3053\\u3093\\u306b\\u3061\\u306f&amp;&gt;&lt;&#39;&#34;\\u3053\\u3093\\u3070\\u3093\\u306f]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[markupsafe._native-abcd&><'\"-abcd&amp;&gt;&lt;&#39;&#34;]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_escape[markupsafe._native-abcd&><'\"efgh-abcd&amp;&gt;&lt;&#39;&#34;efgh]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_proxy[None]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_proxy[markupsafe._native]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_subclass[None]",
+      "base": "skip",
+      "head": "skip",
+      "native": "skip",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_escape.py::test_subclass[markupsafe._native]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_escape.py::test_escape[markupsafe._native--]": "pass",
+    "tests/test_escape.py::test_escape[markupsafe._native-abcd&><'\"efgh-abcd&amp;&gt;&lt;&#39;&#34;efgh]": "pass",
+    "tests/test_escape.py::test_escape[markupsafe._native-&><'\"efgh-&amp;&gt;&lt;&#39;&#34;efgh]": "pass",
+    "tests/test_escape.py::test_escape[markupsafe._native-abcd&><'\"-abcd&amp;&gt;&lt;&#39;&#34;]": "pass",
+    "tests/test_escape.py::test_escape[markupsafe._native-\\u3053\\u3093\\u306b\\u3061\\u306f&><'\"\\u3053\\u3093\\u3070\\u3093\\u306f-\\u3053\\u3093\\u306b\\u3061\\u306f&amp;&gt;&lt;&#39;&#34;\\u3053\\u3093\\u3070\\u3093\\u306f]": "pass",
+    "tests/test_escape.py::test_escape[markupsafe._native-&><'\"\\u3053\\u3093\\u3070\\u3093\\u306f-&amp;&gt;&lt;&#39;&#34;\\u3053\\u3093\\u3070\\u3093\\u306f]": "pass",
+    "tests/test_escape.py::test_escape[markupsafe._native-\\u3053\\u3093\\u306b\\u3061\\u306f&><'\"-\\u3053\\u3093\\u306b\\u3061\\u306f&amp;&gt;&lt;&#39;&#34;]": "pass",
+    "tests/test_escape.py::test_escape[markupsafe._native-\\U0001f363\\U0001f362&><'\"\\U0001f37a xyz-\\U0001f363\\U0001f362&amp;&gt;&lt;&#39;&#34;\\U0001f37a xyz]": "pass",
+    "tests/test_escape.py::test_escape[markupsafe._native-&><'\"\\U0001f37a xyz-&amp;&gt;&lt;&#39;&#34;\\U0001f37a xyz]": "pass",
+    "tests/test_escape.py::test_escape[markupsafe._native-\\U0001f363\\U0001f362&><'\"-\\U0001f363\\U0001f362&amp;&gt;&lt;&#39;&#34;]": "pass",
+    "tests/test_escape.py::test_proxy[markupsafe._native]": "pass",
+    "tests/test_escape.py::test_subclass[markupsafe._native]": "pass",
+    "tests/test_escape.py::test_escape[None--]": "skip",
+    "tests/test_escape.py::test_escape[None-abcd&><'\"efgh-abcd&amp;&gt;&lt;&#39;&#34;efgh]": "skip",
+    "tests/test_escape.py::test_escape[None-&><'\"efgh-&amp;&gt;&lt;&#39;&#34;efgh]": "skip",
+    "tests/test_escape.py::test_escape[None-abcd&><'\"-abcd&amp;&gt;&lt;&#39;&#34;]": "skip",
+    "tests/test_escape.py::test_escape[None-\\u3053\\u3093\\u306b\\u3061\\u306f&><'\"\\u3053\\u3093\\u3070\\u3093\\u306f-\\u3053\\u3093\\u306b\\u3061\\u306f&amp;&gt;&lt;&#39;&#34;\\u3053\\u3093\\u3070\\u3093\\u306f]": "skip",
+    "tests/test_escape.py::test_escape[None-&><'\"\\u3053\\u3093\\u3070\\u3093\\u306f-&amp;&gt;&lt;&#39;&#34;\\u3053\\u3093\\u3070\\u3093\\u306f]": "skip",
+    "tests/test_escape.py::test_escape[None-\\u3053\\u3093\\u306b\\u3061\\u306f&><'\"-\\u3053\\u3093\\u306b\\u3061\\u306f&amp;&gt;&lt;&#39;&#34;]": "skip",
+    "tests/test_escape.py::test_escape[None-\\U0001f363\\U0001f362&><'\"\\U0001f37a xyz-\\U0001f363\\U0001f362&amp;&gt;&lt;&#39;&#34;\\U0001f37a xyz]": "skip",
+    "tests/test_escape.py::test_escape[None-&><'\"\\U0001f37a xyz-&amp;&gt;&lt;&#39;&#34;\\U0001f37a xyz]": "skip",
+    "tests/test_escape.py::test_escape[None-\\U0001f363\\U0001f362&><'\"-\\U0001f363\\U0001f362&amp;&gt;&lt;&#39;&#34;]": "skip",
+    "tests/test_escape.py::test_proxy[None]": "skip",
+    "tests/test_escape.py::test_subclass[None]": "skip"
+  },
+  "tests": {}
+}

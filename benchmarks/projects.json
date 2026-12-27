@@ -1,0 +1,98 @@
+[
+  {
+    "repo": "pallets-eco/blinker",
+    "base": "cfe116fa7912d8dcb0deee4907aa63d1efaadf5b",
+    "head": "669f3a027828d19786e708b511277fabcd6b9532",
+    "directory": "tests",
+    "pattern": "test_signals.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "kjd/idna",
+    "base": "3eef1680132907e90afb0feb29136f6895001f3c",
+    "head": "729225d8b0c58bc66bb38d1d0faf281a757ece59",
+    "directory": "tests",
+    "pattern": "test_idna.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "pallets/click",
+    "base": "262bdf02288daf9a37b9e815b44acafd62b5c6fe",
+    "head": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+    "directory": "tests",
+    "pattern": "test_arguments.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "tartley/colorama",
+    "base": "a45949b3252633060261c9666b6aada4b2f2f020",
+    "head": "3de9f013df4b470069d03d250224062e8cf15c49",
+    "directory": "colorama/tests",
+    "pattern": "ansi_test.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "hukkin/tomli",
+    "base": "7c2368d2cb6c2a49b0fca08765fbba65686efd88",
+    "head": "73c3d102eb81fe0d2b87f905df4f740f8878d8da",
+    "directory": "tests",
+    "pattern": "test_misc.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "pypa/packaging",
+    "base": "600ecea15b2388037b8dc94883504ca612947576",
+    "head": "f58537628042c7f29780b9d33f31597e7fc9d664",
+    "directory": "tests",
+    "pattern": "test_version.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "pallets/markupsafe",
+    "base": "6b51fd8f7386983b7038ad973557367cbd48579a",
+    "head": "28ace20b140d15c083e1cbc163ee6b7778ba098c",
+    "directory": "tests",
+    "pattern": "test_escape.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "more-itertools/more-itertools",
+    "base": "8988de66332ef26f0873ed80f2f466f525b46b0a",
+    "head": "28ab73678adc39eacc2610bd67c1c4a37def6c28",
+    "directory": "tests",
+    "pattern": "test_recipes.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "base": "8059ebe1732c89177709476165f6e87cc76fe1b7",
+    "head": "2968d44280a68f775db73ddeb2f2fc6c05edac84",
+    "directory": "tests",
+    "pattern": "test_filesize.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "base": "5fbcc3d7e435cc40bca95d779ec9e9ad2534bc27",
+    "head": "3dca08ce5bbe673d7df25f44f3dda92505d1043d",
+    "directory": "tests",
+    "pattern": "test_filters.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "pallets/itsdangerous",
+    "base": "b0410878b9e46bd4c008eeac8cf4ed3d345e69b4",
+    "head": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "directory": "tests",
+    "pattern": "test*.py",
+    "runner": "pytest"
+  },
+  {
+    "repo": "un33k/python-slugify",
+    "base": "b91081447b68517081089aeb758628036fd79222",
+    "head": "c9e9698c70c8fe1ffe6e13158bb19a6251471b8b",
+    "directory": "tests",
+    "pattern": "test_modern_word_boundary.py",
+    "runner": "unittest"
+  }
+]

@@ -1,0 +1,2397 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "b0410878b9e46bd4c008eeac8cf4ed3d345e69b4",
+  "head": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "suite": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "directory": "tests",
+  "pattern": "test*.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_itsdangerous/test_encoding.py::test_base64[\\u7121\\u9650]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_encoding.py::test_base64[infinite]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_encoding.py::test_base64_bad",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_encoding.py::test_int_bytes[0-]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_encoding.py::test_int_bytes[18446744073709551615-\\xff\\xff\\xff\\xff\\xff\\xff\\xff\\xff]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_encoding.py::test_int_bytes[192-\\xc0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_encoding.py::test_want_bytes[ma\\xf1ana]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_encoding.py::test_want_bytes[tomorrow]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_alt_salt[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_alt_salt[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_bad_payload_exception[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_bad_payload_exception[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_bad_signature_exception[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_bad_signature_exception[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[Serializer-<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[Serializer-<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[Serializer-<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[Serializer-<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_fallback_signers[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_fallback_signers[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_file[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_file[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_iter_unsigners[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_iter_unsigners[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_loads_unsafe[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_loads_unsafe[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-str]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-text]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-value4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-value5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-str]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-text]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-value4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-value5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer_kwargs[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer_kwargs[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_signer_cls[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_signer_cls[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_signer_kwargs[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_signer_kwargs[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_serializer.py::test_digests",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_algorithm[None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_algorithm[algorithm1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_algorithm[algorithm2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_algorithm[algorithm3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_broken_signature",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_changed_value",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_digest_method",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_invalid_key_derivation",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_invalid_separator",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_key_derivation[concat]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_key_derivation[django-concat]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_key_derivation[hmac]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_key_derivation[none]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_no_separator",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_secret_keys",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::TestSigner::test_signer",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_signer.py::test_abstract_algorithm",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_alt_salt[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_alt_salt[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_bad_payload_exception[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_bad_payload_exception[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_bad_signature_exception[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_bad_signature_exception[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[Serializer-<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[Serializer-<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[Serializer-<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[Serializer-<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_fallback_signers[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_fallback_signers[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_file[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_file[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_iter_unsigners[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_iter_unsigners[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_loads_unsafe[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_loads_unsafe[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-str]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-text]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-value4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-value5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-str]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-text]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-value4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-value5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer_kwargs[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer_kwargs[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_signer_cls[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_signer_cls[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_signer_kwargs[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSerializer::test_signer_kwargs[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_algorithm[None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_algorithm[algorithm1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_algorithm[algorithm2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_algorithm[algorithm3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_broken_signature",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_changed_value",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_digest_method",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_invalid_key_derivation",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_invalid_separator",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_key_derivation[concat]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_key_derivation[django-concat]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_key_derivation[hmac]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_key_derivation[none]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_no_separator",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_secret_keys",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestSigner::test_signer",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_alt_salt",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_bad_payload_exception",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_bad_signature_exception",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_changed_value[<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_changed_value[<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_changed_value[<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_changed_value[<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_fallback_signers",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_file",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_iter_unsigners",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_loads_unsafe",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_max_age",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_return_payload",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[str]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[text]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[value4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[value5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer_kwargs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_signer_cls",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_signer_kwargs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_algorithm[None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_algorithm[algorithm1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_algorithm[algorithm2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_algorithm[algorithm3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_broken_signature",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_changed_value",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_digest_method",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_future_age",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_invalid_key_derivation",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_invalid_separator",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_key_derivation[concat]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_key_derivation[django-concat]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_key_derivation[hmac]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_key_derivation[none]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_future_timestamp",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_timestamp",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_max_age",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_no_separator",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_return_timestamp",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_secret_keys",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_sig_error_date_signed",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_signer",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_timestamp_missing",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_alt_salt[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_alt_salt[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_bad_payload_exception[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_bad_payload_exception[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_bad_signature_exception[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_bad_signature_exception[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[Serializer-<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[Serializer-<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[Serializer-<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[Serializer-<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_fallback_signers[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_fallback_signers[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_file[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_file[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_iter_unsigners[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_iter_unsigners[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_loads_unsafe[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_loads_unsafe[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-str]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-text]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-value4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-value5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-str]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-text]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-value4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-value5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer_kwargs[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer_kwargs[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_signer_cls[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_signer_cls[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_signer_kwargs[Serializer]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_signer_kwargs[serializer_factory1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_alt_salt",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_bad_payload_exception",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_bad_signature_exception",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_changed_value[<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_changed_value[<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_changed_value[<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_changed_value[<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_fallback_signers",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_file",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_iter_unsigners",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_loads_unsafe",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_max_age",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_return_payload",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[str]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[text]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[value4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[value5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer_kwargs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_signer_cls",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_signer_kwargs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_alt_salt[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_alt_salt[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_bad_payload_exception[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_bad_payload_exception[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_bad_signature_exception[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_bad_signature_exception[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[value0-<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[value0-<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[value0-<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[value0-<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[zlib-<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[zlib-<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[zlib-<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[zlib-<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_fallback_signers[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_fallback_signers[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_file[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_file[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_iter_unsigners",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_loads_unsafe[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_loads_unsafe[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[str]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[text]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[value4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[value5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer_kwargs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_signer_cls[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_signer_cls[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_signer_kwargs[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_signer_kwargs[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_iter_unsigners",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[str]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[text]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer_kwargs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[value0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[zlib]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_itsdangerous/test_encoding.py::test_want_bytes[ma\\xf1ana]": "pass",
+    "tests/test_itsdangerous/test_encoding.py::test_want_bytes[tomorrow]": "pass",
+    "tests/test_itsdangerous/test_encoding.py::test_base64[\\u7121\\u9650]": "pass",
+    "tests/test_itsdangerous/test_encoding.py::test_base64[infinite]": "pass",
+    "tests/test_itsdangerous/test_encoding.py::test_base64_bad": "pass",
+    "tests/test_itsdangerous/test_encoding.py::test_int_bytes[0-]": "pass",
+    "tests/test_itsdangerous/test_encoding.py::test_int_bytes[192-\\xc0]": "pass",
+    "tests/test_itsdangerous/test_encoding.py::test_int_bytes[18446744073709551615-\\xff\\xff\\xff\\xff\\xff\\xff\\xff\\xff]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-None]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-True]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-str]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-text]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-value4]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[Serializer-value5]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-None]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-True]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-str]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-text]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-value4]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer[serializer_factory1-value5]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[Serializer-<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[Serializer-<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[Serializer-<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[Serializer-<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_bad_signature_exception[Serializer]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_bad_signature_exception[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_bad_payload_exception[Serializer]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_bad_payload_exception[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_loads_unsafe[Serializer]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_loads_unsafe[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_file[Serializer]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_file[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_alt_salt[Serializer]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_alt_salt[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_signer_cls[Serializer]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_signer_cls[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_signer_kwargs[Serializer]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_signer_kwargs[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer_kwargs[Serializer]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_serializer_kwargs[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_fallback_signers[Serializer]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_fallback_signers[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_iter_unsigners[Serializer]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::TestSerializer::test_iter_unsigners[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_serializer.py::test_digests": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_signer": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_no_separator": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_broken_signature": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_changed_value": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_invalid_separator": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_key_derivation[concat]": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_key_derivation[django-concat]": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_key_derivation[hmac]": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_key_derivation[none]": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_invalid_key_derivation": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_digest_method": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_algorithm[None]": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_algorithm[algorithm1]": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_algorithm[algorithm2]": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_algorithm[algorithm3]": "pass",
+    "tests/test_itsdangerous/test_signer.py::TestSigner::test_secret_keys": "pass",
+    "tests/test_itsdangerous/test_signer.py::test_abstract_algorithm": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-None]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-True]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-str]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-text]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-value4]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[Serializer-value5]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-None]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-True]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-str]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-text]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-value4]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer[serializer_factory1-value5]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[Serializer-<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[Serializer-<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[Serializer-<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[Serializer-<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_bad_signature_exception[Serializer]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_bad_signature_exception[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_bad_payload_exception[Serializer]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_bad_payload_exception[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_loads_unsafe[Serializer]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_loads_unsafe[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_file[Serializer]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_file[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_alt_salt[Serializer]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_alt_salt[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_signer_cls[Serializer]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_signer_cls[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_signer_kwargs[Serializer]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_signer_kwargs[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer_kwargs[Serializer]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_serializer_kwargs[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_fallback_signers[Serializer]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_fallback_signers[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_iter_unsigners[Serializer]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSerializer::test_iter_unsigners[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_signer": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_no_separator": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_broken_signature": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_changed_value": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_invalid_separator": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_key_derivation[concat]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_key_derivation[django-concat]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_key_derivation[hmac]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_key_derivation[none]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_invalid_key_derivation": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_digest_method": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_algorithm[None]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_algorithm[algorithm1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_algorithm[algorithm2]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_algorithm[algorithm3]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestSigner::test_secret_keys": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_signer": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_no_separator": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_broken_signature": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_changed_value": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_invalid_separator": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_key_derivation[concat]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_key_derivation[django-concat]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_key_derivation[hmac]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_key_derivation[none]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_invalid_key_derivation": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_digest_method": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_algorithm[None]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_algorithm[algorithm1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_algorithm[algorithm2]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_algorithm[algorithm3]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_secret_keys": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_max_age": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_return_timestamp": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_timestamp_missing": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_timestamp": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_malformed_future_timestamp": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_future_age": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimestampSigner::test_sig_error_date_signed": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[None]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[True]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[str]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[text]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[value4]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer[value5]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_changed_value[<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_changed_value[<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_changed_value[<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_changed_value[<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_bad_signature_exception": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_bad_payload_exception": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_loads_unsafe": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_file": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_alt_salt": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_signer_cls": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_signer_kwargs": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_serializer_kwargs": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_fallback_signers": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_iter_unsigners": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_max_age": "pass",
+    "tests/test_itsdangerous/test_timed.py::TestTimedSerializer::test_return_payload": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-None]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-True]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-str]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-text]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-value4]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[Serializer-value5]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-None]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-True]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-str]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-text]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-value4]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer[serializer_factory1-value5]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[Serializer-<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[Serializer-<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[Serializer-<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[Serializer-<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_changed_value[serializer_factory1-<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_bad_signature_exception[Serializer]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_bad_signature_exception[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_bad_payload_exception[Serializer]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_bad_payload_exception[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_loads_unsafe[Serializer]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_loads_unsafe[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_file[Serializer]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_file[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_alt_salt[Serializer]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_alt_salt[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_signer_cls[Serializer]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_signer_cls[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_signer_kwargs[Serializer]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_signer_kwargs[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer_kwargs[Serializer]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_serializer_kwargs[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_fallback_signers[Serializer]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_fallback_signers[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_iter_unsigners[Serializer]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestSerializer::test_iter_unsigners[serializer_factory1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[None]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[True]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[str]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[text]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[value4]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer[value5]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_changed_value[<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_changed_value[<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_changed_value[<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_changed_value[<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_bad_signature_exception": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_bad_payload_exception": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_loads_unsafe": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_file": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_alt_salt": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_signer_cls": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_signer_kwargs": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_serializer_kwargs": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_fallback_signers": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_iter_unsigners": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_max_age": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestTimedSerializer::test_return_payload": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[None]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[True]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[str]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[text]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[value4]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer[value5]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[value0-<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[value0-<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[value0-<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[value0-<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[zlib-<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[zlib-<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[zlib-<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_changed_value[zlib-<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_bad_signature_exception[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_bad_signature_exception[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_bad_payload_exception[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_bad_payload_exception[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_loads_unsafe[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_loads_unsafe[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_file[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_file[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_alt_salt[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_alt_salt[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_signer_cls[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_signer_cls[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_signer_kwargs[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_signer_kwargs[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_serializer_kwargs": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_fallback_signers[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_fallback_signers[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeSerializer::test_iter_unsigners": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[None]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[True]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[str]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[text]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value4]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer[value5]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[value0-<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>1]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>2]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_changed_value[zlib-<lambda>3]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_signature_exception[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_bad_payload_exception[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_loads_unsafe[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_file[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_alt_salt[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_cls[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_signer_kwargs[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_serializer_kwargs": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_fallback_signers[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_iter_unsigners": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_max_age[zlib]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[value0]": "pass",
+    "tests/test_itsdangerous/test_url_safe.py::TestURLSafeTimedSerializer::test_return_payload[zlib]": "pass"
+  },
+  "tests": {}
+}

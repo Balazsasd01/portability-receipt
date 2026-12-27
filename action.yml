@@ -1,0 +1,46 @@
+name: Revision Lens
+description: Compare committed Python tests across Git revisions
+branding:
+  icon: check-circle
+  color: orange
+inputs:
+  base:
+    description: Base commit, present in the checkout
+    required: true
+  head:
+    description: Head commit
+    default: HEAD
+  tests:
+    description: Test directory inside the repository
+    default: tests
+  runner:
+    description: pytest or unittest
+    default: pytest
+  executable:
+    description: receipt-guard executable from your configured Python environment
+    default: receipt-guard
+outputs:
+  exit-code:
+    description: Guard exit status, 0 passed, 2 regression, 3 inconclusive, 4 review
+    value: ${{ steps.compare.outputs.code }}
+runs:
+  using: composite
+  steps:
+    - id: compare
+      shell: bash
+      env:
+        RECEIPT_BASE: ${{ inputs.base }}
+        RECEIPT_HEAD: ${{ inputs.head }}
+        RECEIPT_TESTS: ${{ inputs.tests }}
+        RECEIPT_RUNNER: ${{ inputs.runner }}
+        RECEIPT_EXE: ${{ inputs.executable }}
+      run: |
+        case "$RECEIPT_RUNNER" in pytest|unittest) ;; *) echo "Invalid runner"; exit 1;; esac
+        mkdir -p revision-lens
+        set +e
+        "$RECEIPT_EXE" --base="$RECEIPT_BASE" --head="$RECEIPT_HEAD" "--$RECEIPT_RUNNER=$RECEIPT_TESTS" --timeout 120 --html revision-lens/index.html --summary revision-lens/summary.md --output revision-lens/report.json
+        code=$?
+        set -e
+        echo "code=$code" >> "$GITHUB_OUTPUT"
+        if [ -f revision-lens/summary.md ]; then cat revision-lens/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+        exit "$code"

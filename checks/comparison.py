@@ -27,6 +27,15 @@ with sync_playwright() as pw:
             )
             button.click()
             assert page.locator("tbody tr").count() == len(data["rows"])
+        if data["rows"]:
+            details = page.locator("#rows details").first
+            details.locator("summary").click()
+            assert details.locator("code").inner_text() == data["rows"][0]["test"]
+            if data["rows"][0]["base"] == "fail:AssertionError":
+                assert "Assertion failed" in page.inner_text("#rows")
+                page.fill("#query", "replacement delimiters")
+                assert page.locator("#rows tr").count() == 1
+                page.fill("#query", "")
         page.click("#theme")
         assert not page.locator("html.dark").count()
         page.click("#filter-button")
