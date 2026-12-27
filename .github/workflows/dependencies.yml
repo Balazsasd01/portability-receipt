@@ -1,0 +1,43 @@
+name: Check Rich dependency compatibility
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+      - name: Run Rich tests against four Pygments wheels
+        run: |
+          python -m pip install .
+          git init -q rich-source
+          git -C rich-source fetch --depth=1 https://github.com/Textualize/rich.git 7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3
+          python -m pip download --only-binary=:all: -d wheels pytest==9.2.0 markdown-it-py==4.4.0 Pygments==2.19.2 packaging==26.4 pluggy==1.7.0 iniconfig==2.3.1 mdurl==0.1.2
+          for version in 2.20.0 2.21.0 2.21.1; do
+            python -m pip download --only-binary=:all: -d wheels "Pygments==$version"
+          done
+          cd rich-source
+          status=0
+          receipt-project matrix tests/test_markdown.py --pytest --ref 7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3 \
+            --with-wheel ../wheels/pytest-9.2.0-py3-none-any.whl \
+            --with-wheel ../wheels/markdown_it_py-4.4.0-py3-none-any.whl \
+            --wheel ../wheels/pygments-2.19.2-py3-none-any.whl \
+            --wheel ../wheels/pygments-2.20.0-py3-none-any.whl \
+            --wheel ../wheels/pygments-2.21.0-py3-none-any.whl \
+            --wheel ../wheels/pygments-2.21.1-py3-none-any.whl \
+            --output ../matrix.json || status=$?
+          test "$status" = 2
+          cd ..
+          python checks/verify_matrix.py matrix.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: dependency-matrix
+          path: matrix.json

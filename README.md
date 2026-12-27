@@ -14,6 +14,10 @@ Run the same command under small environment changes, inspect a failing Python f
 
 Add `--require-fix` when you expect a test to fail on the older code and pass on the newer code. If all selected tests already passed before the change, the guard requests review (exit 4). [Run six real examples](benchmarks/fixes/README.md) or inspect the [Flask IPv6 report](https://balazsasd01.github.io/portability-receipt/flask.html).
 
+## Did a dependency update change the result?
+
+The development CLI can run a committed pytest file against several local wheels. [Repeat the Rich compatibility check](benchmarks/dependencies/README.md) to compare the same eight tests across four Pygments versions. The report records the installed versions and identifies the test whose output changed.
+
 ## When did the behavior change?
 
 From the development checkout, compare a known passing revision to a failing one with `--bisect`. Reverse the test outcomes and use `--bisect-fix` to locate a fix. [Reproduce both Humanize searches](benchmarks/diagnostics/README.md#locating-a-regression-and-its-fix). The fix search is newer than PyPI 0.6.0.

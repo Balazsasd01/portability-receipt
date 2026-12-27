@@ -1,0 +1,129 @@
+{
+  "commit": "7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3",
+  "matrix": [
+    {
+      "wheel": "pygments-2.19.2-py3-none-any.whl",
+      "installed": {
+        "colorama": "0.4.6",
+        "iniconfig": "2.3.1",
+        "markdown-it-py": "4.4.0",
+        "mdurl": "0.1.2",
+        "packaging": "26.4",
+        "pip": "26.1.2",
+        "pluggy": "1.7.0",
+        "Pygments": "2.19.2",
+        "pytest": "9.2.0"
+      },
+      "sha256": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b",
+      "tests": {
+        "tests/test_markdown.py::test_markdown_render": "pass",
+        "tests/test_markdown.py::test_inline_code": "pass",
+        "tests/test_markdown.py::test_markdown_table": "pass",
+        "tests/test_markdown.py::test_inline_styles_in_table": "pass",
+        "tests/test_markdown.py::test_inline_styles_with_justification": "pass",
+        "tests/test_markdown.py::test_partial_table": "pass",
+        "tests/test_markdown.py::test_table_with_empty_cells": "pass",
+        "tests/test_markdown.py::test_inline_code_in_table_cells": "pass"
+      },
+      "status": "passed"
+    },
+    {
+      "wheel": "pygments-2.20.0-py3-none-any.whl",
+      "installed": {
+        "colorama": "0.4.6",
+        "iniconfig": "2.3.1",
+        "markdown-it-py": "4.4.0",
+        "mdurl": "0.1.2",
+        "packaging": "26.4",
+        "pip": "26.1.2",
+        "pluggy": "1.7.0",
+        "Pygments": "2.20.0",
+        "pytest": "9.2.0"
+      },
+      "sha256": "81a9e26dd42fd28a23a2d169d86d7ac03b46e2f8b59ed4698fb4785f946d0176",
+      "tests": {
+        "tests/test_markdown.py::test_markdown_render": "pass",
+        "tests/test_markdown.py::test_inline_code": "pass",
+        "tests/test_markdown.py::test_markdown_table": "pass",
+        "tests/test_markdown.py::test_inline_styles_in_table": "pass",
+        "tests/test_markdown.py::test_inline_styles_with_justification": "pass",
+        "tests/test_markdown.py::test_partial_table": "pass",
+        "tests/test_markdown.py::test_table_with_empty_cells": "pass",
+        "tests/test_markdown.py::test_inline_code_in_table_cells": "pass"
+      },
+      "status": "passed"
+    },
+    {
+      "wheel": "pygments-2.21.0-py3-none-any.whl",
+      "installed": {
+        "colorama": "0.4.6",
+        "iniconfig": "2.3.1",
+        "markdown-it-py": "4.4.0",
+        "mdurl": "0.1.2",
+        "packaging": "26.4",
+        "pip": "26.1.2",
+        "pluggy": "1.7.0",
+        "Pygments": "2.21.0",
+        "pytest": "9.2.0"
+      },
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "tests": {
+        "tests/test_markdown.py::test_markdown_render": "pass",
+        "tests/test_markdown.py::test_inline_code": "pass",
+        "tests/test_markdown.py::test_markdown_table": "pass",
+        "tests/test_markdown.py::test_inline_styles_in_table": "pass",
+        "tests/test_markdown.py::test_inline_styles_with_justification": "pass",
+        "tests/test_markdown.py::test_partial_table": "pass",
+        "tests/test_markdown.py::test_table_with_empty_cells": "pass",
+        "tests/test_markdown.py::test_inline_code_in_table_cells": "fail:AssertionError"
+      },
+      "status": "test-failed"
+    },
+    {
+      "wheel": "pygments-2.21.1-py3-none-any.whl",
+      "installed": {
+        "colorama": "0.4.6",
+        "iniconfig": "2.3.1",
+        "markdown-it-py": "4.4.0",
+        "mdurl": "0.1.2",
+        "packaging": "26.4",
+        "pip": "26.1.2",
+        "pluggy": "1.7.0",
+        "Pygments": "2.21.1",
+        "pytest": "9.2.0"
+      },
+      "sha256": "25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6",
+      "tests": {
+        "tests/test_markdown.py::test_markdown_render": "pass",
+        "tests/test_markdown.py::test_inline_code": "pass",
+        "tests/test_markdown.py::test_markdown_table": "pass",
+        "tests/test_markdown.py::test_inline_styles_in_table": "pass",
+        "tests/test_markdown.py::test_inline_styles_with_justification": "pass",
+        "tests/test_markdown.py::test_partial_table": "pass",
+        "tests/test_markdown.py::test_table_with_empty_cells": "pass",
+        "tests/test_markdown.py::test_inline_code_in_table_cells": "fail:AssertionError"
+      },
+      "status": "test-failed"
+    }
+  ],
+  "runner": "pytest",
+  "python": "3.14.6",
+  "system": "Windows",
+  "file": "tests/test_markdown.py",
+  "trials": 2,
+  "shared": [
+    "pytest-9.2.0-py3-none-any.whl",
+    "markdown_it_py-4.4.0-py3-none-any.whl"
+  ],
+  "differences": [
+    {
+      "test": "tests/test_markdown.py::test_inline_code_in_table_cells",
+      "outcomes": [
+        "pass",
+        "pass",
+        "fail:AssertionError",
+        "fail:AssertionError"
+      ]
+    }
+  ]
+}
