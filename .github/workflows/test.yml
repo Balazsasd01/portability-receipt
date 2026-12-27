@@ -51,6 +51,33 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install ".[pytest]"
       - run: python -m unittest discover -s tests -v
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      RECEIPT_BROWSER: chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install . playwright
+      - name: Render saved results with the installed templates
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from portability_receipt.frozen import publish
+          from portability_receipt.reports import save
+          for record in sorted(Path("sample/history").glob("*.json")):
+              save(json.loads(record.read_bytes()), Path("demo-report"))
+          source = Path("docs/0.3/slugify.json")
+          publish(json.loads(source.read_bytes()), source.with_suffix(".html"), None)
+          PY
+      - run: python checks/dashboard.py demo-report/index.html
+      - run: python checks/comparison.py docs/0.3/slugify.html
   review:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

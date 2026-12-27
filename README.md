@@ -1,6 +1,6 @@
 # Portability Receipt
 
-**0.3.0** · [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) · [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) · [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.3.0)
+[PyPI 0.3.0](https://pypi.org/project/portability-receipt/0.3.0/) | [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) | [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) | [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.3.0)
 
 Run the same command under small environment changes, inspect a failing Python frame, then test a proposed fix in a disposable copy. The original checkout stays untouched by the harness. Python 3.10+ and Git are required. The core runner has no third-party runtime dependencies.
 
@@ -9,7 +9,7 @@ Run the same command under small environment changes, inspect a failing Python f
 Run the same committed Python tests against two revisions, then compare the results with the newer revision's own tests. Open `comparison.html` and choose **Regression missed by head tests** to find cases where the old assertion fails but the new test passes.
 
 ```sh
-python -m pip install .
+python -m pip install portability-receipt
 receipt-guard --base HEAD~1 --unittest tests --pattern test_cli.py --timeout 120 --html comparison.html --output comparison.json
 ```
 
@@ -19,7 +19,7 @@ Use a trusted checkout with both revisions available. [Reproduce a python-slugif
 
 Open the offline report directly or install the VSIX from GitHub Releases. In a trusted Git workspace, run **Revision Lens: Compare Revisions**. The report opens in dark mode. Search by test ID or filter for regressions missed by the newer tests.
 
-For pytest projects, install the project's test dependencies in the same environment as the runner. From a source checkout, install with `python -m pip install ".[pytest]"`. Run this from the target repository:
+For pytest projects, install the project's test dependencies in the same environment as the runner. Install pytest support with `python -m pip install "portability-receipt[pytest]"`. Run this from the target repository:
 
 ```sh
 receipt-guard --base HEAD~1 --pytest tests --html revision-lens.html --output revision-lens.json

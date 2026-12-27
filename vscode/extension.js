@@ -33,7 +33,7 @@ function activate(context) {
     const args = ['--base='+base,'--'+runner+'='+tests,'--timeout','120','--html',html,'--output',json];
     await vscode.window.withProgress({
       location:vscode.ProgressLocation.Notification,
-      title:'Revision Lens · '+runner+' · '+base+' → HEAD'
+      title:'Revision Lens: running '+runner+' from '+base+' to HEAD'
     }, () => new Promise((resolve,reject) => {
       execFile(exe,args,{cwd:folder.uri.fsPath,windowsHide:true,maxBuffer:32*1024*1024},(err,stdout,stderr)=>{
         if (err && ![2,3,4].includes(err.code)) reject(new Error(stderr || err.message));

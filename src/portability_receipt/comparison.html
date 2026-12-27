@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" class="dark"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Revision Lens · Test comparison</title>
+<title>Revision Lens | Test comparison</title>
 <style>
 :root{color-scheme:light;--bg:#f8f9fa;--ink:#17232a;--sub:#52646f;--line:#d6dfe3;--accent:#066955;--bad:#b43221;--warn:#895005;--surface:white}
 :root.dark{color-scheme:dark;--bg:#11161a;--ink:#f1f5f7;--sub:#aabdc8;--line:#35434d;--accent:#61deba;--bad:#ff9382;--warn:#ffd080;--surface:#182127}
@@ -28,17 +28,17 @@ table,tbody,tr,td{display:block}tr{padding:12px;border-bottom:1px solid var(--li
 td{padding:4px 0;border:0}td:not(:first-child){display:flex;justify-content:space-between;gap:8px}
 td:not(:first-child):before{content:attr(data-label);color:var(--sub)}input{flex-basis:100%}}
 </style>
-<header><strong><img alt="" src="data:image/png;base64,LOGO_DATA">Revision Lens</strong><button id="theme">Light mode</button><button id="export">↓ Export JSON</button></header>
-<main><section>
+<a class="skip" href="#main">Skip to results</a><header><strong><img width="32" height="32" alt="" src="data:image/png;base64,LOGO_DATA">Revision Lens</strong><button id="theme">Light mode</button><button id="export">Export JSON</button></header>
+<main id="main"><section>
 <small id="range"></small><h1 id="title"></h1>
 <p id="info"></p><div id="strip" aria-hidden="true"></div><div id="stats"></div>
 <p id="searchResult"></p>
 <details><summary>Revisions and run status</summary><pre style="white-space:pre-wrap"><code id="details"></code></pre></details>
 </section>
-<nav aria-label="Test filters"><input type="search" id="query" aria-label="Search tests" placeholder="Search test names">
+<nav aria-label="Test filters"><input type="search" autocomplete="off" spellcheck="false" name="test" id="query" aria-label="Search tests" placeholder="Search test names">
 <select id="filter" aria-label="Show outcomes"><option value="">All outcomes</option><option value="different">Differences only</option><option value="hidden">Regression missed by head tests</option></select>
 <span id="count" aria-live="polite"></span></nav>
-<table><thead><tr><th>Test</th><th>Base</th><th>Head</th><th>Head’s own tests</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th>Test</th><th>Base</th><th>Head</th><th>Native tests</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="empty" hidden>No matching tests.</p>
 <footer>Portability Receipt <span id="trials"></span></footer></main>
 <script>
@@ -48,26 +48,36 @@ const missed=row=>row.change==='regression' && row.native==='pass';
 const colors={pass:'good',fixed:'good',regression:'bad',fail:'bad',uncertain:'warn',error:'warn',unchanged:'same'};
 const titles={passed:'Comparison passed',review:'Review the head tests',regression:'Regression detected',inconclusive:'Comparison inconclusive'};
 byId('title').textContent=titles[data.verdict];
-byId('range').textContent='REGRESSION GUARD   /   '+data.base.slice(0,10)+' → '+data.head.slice(0,10);
-byId('info').textContent='Base and head use '+data.directory+' from '+data.suite.slice(0,10)+'. The third result uses the tests shipped with head.';
-byId('trials').textContent=(data.runner||'unittest')+' · '+data.trials+' trials per comparison';
+byId('range').textContent='Base '+data.base.slice(0,10)+' to head '+data.head.slice(0,10);
+byId('info').textContent='Both revisions ran '+data.directory+' from '+data.suite.slice(0,10)+'. Native results use the head revision’s own tests.';
+byId('trials').textContent=(data.runner||'unittest')+', '+data.trials+' trials per comparison';
 byId('details').textContent=['base','head','suite','directory','pattern'].map(key=>key+'  '+data[key]).join('\n')+'\n'+JSON.stringify(data.status,null,2);
 if(data.bisect)byId('searchResult').textContent=data.bisect.blocked?'Search blocked at '+data.bisect.blocked:'First failing revision '+data.bisect.first_bad;
-const totals=[];
+const stats=byId('stats');
 for(const label of ['regression','fixed','uncertain','new','unchanged']){
  const n=data.rows.filter(row=>row.change===label).length;
  if(!n)continue;
- totals.push(n+' '+(label==='regression' && n>1?'regressions':label));
+ const toggle=document.createElement('button');
+ toggle.textContent=n+' '+(label==='regression' && n>1?'regressions':label);
+ toggle.dataset.outcome=label;
+ toggle.className=colors[label]||'warn';
+ toggle.onclick=()=>{
+   const filter=byId('filter');
+   filter.value=filter.value===label?'':label;
+   filter.dispatchEvent(new Event('change'));
+ };
+ stats.append(toggle);
  byId('filter').add(new Option(label+' ('+n+')',label));
  const bar=document.createElement('span');
  bar.className=colors[label]||'warn';
  bar.style.flex=n;
  byId('strip').append(bar);
 }
-byId('stats').textContent=totals.join('   ·   ')||'No comparable results. Check run status.';
+if(!stats.children.length)stats.textContent='No comparable results. Check run status.';
 const labels=[...document.querySelectorAll('th')].map(el=>el.textContent);
 function render(){
  const mode=byId('filter').value;
+ for(const button of stats.children)button.setAttribute('aria-pressed',String(mode===button.dataset.outcome));
  const term=byId('query').value.toLowerCase();
  const rows=byId('rows');
  rows.replaceChildren();

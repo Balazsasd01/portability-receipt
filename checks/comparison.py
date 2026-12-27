@@ -1,6 +1,7 @@
 """Check a generated HTML/JSON pair with Edge and Playwright."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -9,12 +10,23 @@ from playwright.sync_api import sync_playwright
 report = Path(sys.argv[1]).resolve()
 data = json.loads(report.with_suffix(".json").read_text(encoding="utf8"))
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(channel="msedge")
+    browser = pw.chromium.launch(channel=os.environ.get("RECEIPT_BROWSER","msedge"))
     for width in (390, 1280):
         page = browser.new_page(viewport={"width": width, "height": 920})
         page.goto(report.as_uri())
         assert page.locator("tbody tr").count() == len(data["rows"])
         assert page.locator("html.dark").count()
+        assert page.locator("#export svg").count() == 1
+        assert "\u00b7" not in page.inner_text("body")
+        for button in page.locator("#stats button").all():
+            outcome = button.get_attribute("data-outcome")
+            button.click()
+            assert button.get_attribute("aria-pressed") == "true"
+            assert page.locator("tbody tr").count() == sum(
+                row["change"] == outcome for row in data["rows"]
+            )
+            button.click()
+            assert page.locator("tbody tr").count() == len(data["rows"])
         page.click("#theme")
         assert not page.locator("html.dark").count()
         page.click("#filter-button")

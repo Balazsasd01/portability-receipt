@@ -166,10 +166,10 @@ def publish(result, html, summary):
         html.write_text(template.replace("/*DATA*/", payload), encoding="utf8")
     if summary:
         lines = [
-            f"## Regression Guard · {result['verdict']}",
-            f"Base `{result['base'][:12]}` → head `{result['head'][:12]}` with tests from `{result['suite'][:12]}`",
+            f"## Regression Guard: {result['verdict']}",
+            f"Base `{result['base'][:12]}` to head `{result['head'][:12]}` with tests from `{result['suite'][:12]}`",
             "",
-            " · ".join(f"{key} **{value}**" for key, value in result["status"].items()),
+            ", ".join(f"{key} **{value}**" for key, value in result["status"].items()),
             "",
         ]
         changes = [
@@ -184,7 +184,7 @@ def publish(result, html, summary):
             lines.extend(
                 [
                     "",
-                    "| Test | Base | Head | Head’s own tests | Change |",
+                    "| Test | Base | Head | Native tests | Change |",
                     "|---|---|---|---|---|",
                 ]
             )

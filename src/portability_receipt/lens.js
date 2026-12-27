@@ -19,7 +19,7 @@ function attachPicker(select) {
   function sync(){
     box.hidden=select.hidden;
     label.textContent=select.selectedOptions[0]?.textContent || '';
-    trigger.setAttribute('aria-label',select.getAttribute('aria-label')+' · '+label.textContent);
+    trigger.setAttribute('aria-label',select.getAttribute('aria-label')+', '+label.textContent);
   }
   function close(){
     menu.hidden=true;
@@ -48,7 +48,9 @@ function attachPicker(select) {
     menu.style.minWidth=rect.width+'px';
     menu.style.left=Math.max(8,Math.min(innerWidth-menu.offsetWidth-8,rect.left))+'px';
     menu.style.top=(rect.bottom+menu.offsetHeight+6<innerHeight ? rect.bottom+6 : Math.max(6,rect.top-menu.offsetHeight-6))+'px';
-    menu.children[select.selectedIndex]?.focus({preventScroll:true});
+    const current=menu.children[select.selectedIndex];
+    current?.focus({preventScroll:true});
+    current?.scrollIntoView({block:'nearest'});
   }
   trigger.onclick=()=>menu.hidden?open():close();
   box.addEventListener('keydown',e=>{
@@ -80,3 +82,10 @@ function attachPicker(select) {
   close();
 }
 document.querySelectorAll('select').forEach(attachPicker);
+for(const button of document.querySelectorAll('#export, #json, #patch')){
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  icon.setAttribute('viewBox','0 0 20 20');
+  icon.setAttribute('aria-hidden','true');
+  icon.innerHTML='<path d="M10 2.5V12m-4-4 4 4 4-4M3 12.5V15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';
+  button.prepend(icon);
+}

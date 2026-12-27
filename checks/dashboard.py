@@ -1,11 +1,13 @@
 """Run after examples/demo.py with Playwright and Edge installed."""
+import json
+import os
 import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(channel="msedge")
+    browser = pw.chromium.launch(channel=os.environ.get("RECEIPT_BROWSER","msedge"))
     for width in (390, 1280):
         page = browser.new_page(viewport={"width": width, "height": 900})
         errors = []
@@ -24,6 +26,13 @@ with sync_playwright() as pw:
         page.click("#filter-button")
         page.get_by_role("option", name="Inconclusive").click()
         assert "No matching" in page.inner_text("#panel")
+        page.click("#all")
+        assert page.locator("#rows tr:visible").count() == page.locator("#times button").count()
+        assert page.locator("#json svg").count() == 1
+        with page.expect_download() as download:
+            page.click("#json")
+        expected = Path(sys.argv[1]).with_name("report.json")
+        assert json.loads(download.value.path().read_bytes()) == json.loads(expected.read_bytes())
         page.click("#runs-button")
         page.locator("#runs-options [role=option]").nth(1).click()
         page.click("#times button:has-text('external-cwd')")
