@@ -2,7 +2,7 @@
   "name": "revision-lens",
   "displayName": "Revision Lens",
   "publisher": "Balazsasd01",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Compare a fixed pytest or unittest suite with Portability Receipt.",
   "license": "MIT",
   "repository": {
@@ -31,6 +31,14 @@
       {
         "command": "revisionLens.open",
         "title": "Revision Lens: Open Last Report"
+      },
+      {
+        "command": "revisionLens.trace",
+        "title": "Revision Lens: Find Regression or Fix"
+      },
+      {
+        "command": "revisionLens.diff",
+        "title": "Revision Lens: Show Located Commit Diff"
       }
     ],
     "configuration": {
