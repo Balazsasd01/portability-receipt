@@ -197,7 +197,34 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     def test_unrelated_error_blocks_bisection(self):
         middle = self.commit("missing_name", "pass")
         self.commit(1, "pass")
-        self.assertEqual(self.guard(2, "--bisect")["bisect"], {"blocked": middle})
+        search = self.guard(2, "--bisect")["bisect"]
+        self.assertEqual(search["blocked"], middle)
+        self.assertEqual(search["older"], self.base)
+        self.assertEqual(search["newer"], self.git("rev-parse", "HEAD"))
+        self.assertNotIn("first_bad", search)
+
+    def test_bisect_around_unrelated_failure(self):
+        self.commit(0, "pass")
+        middle = self.commit("missing_name", "pass")
+        good = self.commit(0, "pass")
+        bad = self.commit(1, "pass")
+        search = self.guard(2, "--bisect")["bisect"]
+        self.assertEqual(search["probes"][0], {"commit": middle, "state": "unknown"})
+        self.assertEqual((search["last_good"], search["first_bad"]), (good, bad))
+
+    def test_locate_fix_and_report_probes(self):
+        self.base = self.commit(1, "self.assertEqual(price, 0)")
+        failing = self.commit(2, "self.assertEqual(price, 0)")
+        fixed = self.commit(0, "self.assertEqual(price, 0)")
+        self.commit(0, "self.assertEqual(price, 0)  # later")
+        summary = self.root / "fix.md"
+        search = self.guard(0, "--bisect-fix", "--summary", str(summary))["bisect"]
+        self.assertEqual(
+            (search["last_failing"], search["first_fixed"]), (failing, fixed)
+        )
+        self.assertIn(fixed, summary.read_text())
+        self.base = fixed
+        self.assertNotIn("bisect", self.guard(4, "--bisect-fix"))
 
     def test_empty_selection(self):
         self.assertEqual(

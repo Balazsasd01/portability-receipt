@@ -54,7 +54,31 @@ byId('range').textContent='Base '+data.base.slice(0,10)+' to head '+data.head.sl
 byId('info').textContent='Both revisions ran '+data.directory+' from '+data.suite.slice(0,10)+'. Native results use the head revision’s own tests.';
 byId('trials').textContent=(data.runner||'unittest')+', '+data.trials+' trials per comparison';
 byId('details').textContent=['base','head','suite','directory','pattern'].map(key=>key+'  '+data[key]).join('\n')+'\n'+JSON.stringify(data.status,null,2);
-if(data.bisect)byId('searchResult').textContent=data.bisect.blocked?'Search blocked at '+data.bisect.blocked:'First failing revision '+data.bisect.first_bad;
+if(data.bisect){
+ const search=data.bisect;
+ const short=sha=>sha.slice(0,12);
+ const label=search.blocked ? (search.older?'Unresolved between '+short(search.older)+' and '+short(search.newer):'Search blocked at '+short(search.blocked))
+   :search.first_fixed?'First fixed '+short(search.first_fixed)+' after '+short(search.last_failing)
+   :'First failing '+short(search.first_bad)+' after '+short(search.last_good);
+ byId('searchResult').textContent=label;
+ if(search.probes?.length){
+   const log=document.createElement('details');
+   const title=document.createElement('summary');
+   title.textContent='Intermediate revisions tested ('+search.probes.length+')';
+   log.append(title);
+   const list=document.createElement('ol');
+   for(const probe of search.probes){
+     const item=document.createElement('li');
+     const code=document.createElement('code');
+     code.textContent=short(probe.commit);
+     code.title=probe.commit;
+     item.append(code,'  ',probe.state);
+     list.append(item);
+   }
+   log.append(list);
+   byId('searchResult').after(log);
+ }
+}
 for(const [name,reason] of Object.entries(data.tests||{})){
  const panel=byId('signals');
  panel.hidden=false;

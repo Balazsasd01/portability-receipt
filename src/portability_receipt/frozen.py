@@ -339,7 +339,9 @@ def compare(args, base, head, locate):
                 diagnostics[role] = {"code": reason, "hint": HINTS[reason]}
         if diagnostics:
             result["diagnostics"] = diagnostics
-        if args.bisect and failures:
+        if args.bisect_fix:
+            failures = {r["test"]: r["base"] for r in rows if r["change"] == "fixed"}
+        if (args.bisect or args.bisect_fix) and failures:
 
             def check(sha):
                 records = run(sha)["tests"]
@@ -349,7 +351,11 @@ def compare(args, base, head, locate):
                     return "pass"
                 return "unknown"
 
-            result["bisect"] = locate(args.repo, base, head, check)
+            result["bisect"] = locate(
+                args.repo, base, head, check, fixing=args.bisect_fix
+            )
+        if result.get("bisect", {}).get("blocked") and result["verdict"] == "passed":
+            result["verdict"] = "review"
         if translations:
             result["gettext"] = {
                 "directory": args.compile_messages.as_posix(),
@@ -423,6 +429,21 @@ def publish(result, html, summary):
         lines.append(
             f"Test IDs compared: {len(result['rows'])}. Differences: {len(changes)}."
         )
+        if search := result.get("bisect"):
+            if "blocked" in search:
+                lines.append(
+                    f"Unresolved between `{search['older']}` and `{search['newer']}`."
+                )
+            elif "first_fixed" in search:
+                lines.append(
+                    f"Last failing `{search['last_failing']}`, first fixed `{search['first_fixed']}`."
+                )
+            else:
+                lines.append(
+                    f"Last passing `{search['last_good']}`, first failing `{search['first_bad']}`."
+                )
+            for probe in search["probes"]:
+                lines.append(f"- `{probe['commit']}` {probe['state']}")
         if result.get("require_fix"):
             lines.append(
                 f"Required fix check: {sum(row['change'] == 'fixed' for row in result['rows'])} failing tests now pass."

@@ -15,6 +15,16 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={"width": width, "height": 920})
         page.goto(report.as_uri())
         assert page.locator("tbody tr").count() == len(data["rows"])
+        if search := data.get("bisect"):
+            boundary = search.get("first_fixed") or search.get("first_bad")
+            if boundary:
+                assert boundary[:12] in page.inner_text("#searchResult")
+            if search.get("probes"):
+                page.get_by_text("Intermediate revisions tested", exact=False).click()
+                for probe in search["probes"]:
+                    assert probe["commit"][:12] in page.inner_text(
+                        "#searchResult + details"
+                    )
         assert page.locator("html.dark").count()
         assert page.locator("#export svg").count() == 1
         assert "\u00b7" not in page.inner_text("body")
@@ -33,6 +43,13 @@ with sync_playwright() as pw:
             assert details.locator("code").inner_text() == data["rows"][0]["test"]
             if data["rows"][0]["base"] == "fail:AssertionError":
                 assert "Assertion failed" in page.inner_text("#rows")
+            query = data["rows"][0]["test"]
+            page.fill("#query", query)
+            assert page.locator("#rows tr").count() == sum(
+                query.lower() in row["test"].lower() for row in data["rows"]
+            )
+            page.fill("#query", "")
+            if "replacement_delimiters" in query:
                 page.fill("#query", "replacement delimiters")
                 assert page.locator("#rows tr").count() == 1
                 page.fill("#query", "")

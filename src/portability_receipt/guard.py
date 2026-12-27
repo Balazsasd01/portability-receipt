@@ -137,25 +137,53 @@ def classify(report, compare):
     return "unknown"
 
 
-def locate(repo, good, bad, check):
+def locate(repo, base, head, check, *, fixing=False):
+    """Bracket one monotonic transition on the first-parent chain."""
     chain = (
-        git(repo, "rev-list", "--first-parent", bad, stdout=subprocess.PIPE)
+        git(repo, "rev-list", "--first-parent", head, stdout=subprocess.PIPE)
         .stdout.decode()
         .splitlines()
     )
-    if good not in chain:
+    if base not in chain:
         raise InputError("Base must be on head's first-parent chain")
-    left, right = 0, chain.index(good)
+    left, right = 0, chain.index(base)
+    before, after = ("fail", "pass") if fixing else ("pass", "fail")
+    probes = []
+    skipped = set()
     while right - left > 1:
-        mid = (left + right) // 2
+        center = (left + right) // 2
+        # Probe the nearest remaining revision if the midpoint couldn't run.
+        candidates = (
+            center + offset
+            for distance in range(len(skipped) + 1)
+            for offset in (-distance, distance)
+        )
+        mid = next(
+            (i for i in candidates if left < i < right and i not in skipped), None
+        )
+        if mid is None or len(skipped) >= 8:
+            blocked = next(i for i in sorted(skipped) if left < i < right)
+            return {
+                "blocked": chain[blocked],
+                "older": chain[right],
+                "newer": chain[left],
+                "probes": probes,
+            }
         state = check(chain[mid])
-        if state == "unknown":
-            return {"blocked": chain[mid]}
-        if state == "pass":
+        probes.append({"commit": chain[mid], "state": state})
+        if state == before:
             right = mid
-        else:
+        elif state == after:
             left = mid
-    return {"first_bad": chain[left], "last_good": chain[right]}
+        else:
+            skipped.add(mid)
+    if fixing:
+        return {
+            "first_fixed": chain[left],
+            "last_failing": chain[right],
+            "probes": probes,
+        }
+    return {"first_bad": chain[left], "last_good": chain[right], "probes": probes}
 
 
 def guard(args):
@@ -264,7 +292,15 @@ def main():
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--base", required=True)
     parser.add_argument("--head", default="HEAD")
-    parser.add_argument("--bisect", action="store_true")
+    search = parser.add_mutually_exclusive_group()
+    search.add_argument(
+        "--bisect", action="store_true", help="Locate a pass-to-fail transition"
+    )
+    search.add_argument(
+        "--bisect-fix",
+        action="store_true",
+        help="Locate a fail-to-pass transition in a fixed suite",
+    )
     parser.add_argument(
         "--build-version-file",
         type=Path,
@@ -322,6 +358,8 @@ def main():
     parser.add_argument("--summary", type=Path, help="Markdown unittest comparison")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.bisect_fix:
+        args.require_fix = True
     if args.pytest_k is not None and (not args.pytest or not args.pytest_k.strip()):
         parser.error("--pytest-k requires --pytest and a nonempty expression")
     if args.exclude_dir is not None:
@@ -348,6 +386,7 @@ def main():
         args.exclude_dir
         or args.build_version_file
         or args.compile_messages
+        or args.bisect_fix
         or args.require_fix
         or args.fail_on_skip
         or args.suite_ref
