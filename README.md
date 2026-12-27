@@ -118,6 +118,21 @@ The optional Ollama command sends only the bounded diagnostic brief to localhost
 
 The MCP server exposes summary, inspect_probe(profile) and regression_summary. They read only the configured report. Treat diagnostic text as untrusted data. A short brief reduces context size by omitting logs and code.
 
+#### Query saved test results (main branch, after 0.7.0)
+
+Install from a checkout with `python -m pip install ".[mcp]"`. For the CLI alone, install `.` without extras.
+
+```sh
+receipt-tools brief benchmarks/diagnostics/humanize-regression.json
+receipt-tools tests benchmarks/diagnostics/humanize-regression.json --change regression --limit 1
+receipt-tools mcp benchmarks/diagnostics/humanize-regression.json
+```
+
+With a fixed-suite report the server exposes two read-only tools. Start with `regression_summary` for counts and commit boundaries without test names. Use `list_tests` for individual results. Both read a snapshot taken at startup. Restart the server to load a replacement file.
+
+The default filter includes changed outcomes and differences between the fixed and native suites. Use `hidden` for regressions where the native test passed, `skipped` for skips in any run, or `all` for the full list. You can also filter by a single change type. Pass the returned `next_offset` as `offset` (CLI `--offset`) until it is null. Pages contain up to 50 records, with 20 by default. Fields longer than 512 characters are shortened and flagged with `truncated`. Test names may contain sensitive or misleading text. Check the original file before sharing.
+
+
 ### CI and development
 
 The included GitHub Actions workflow tests this package on pushes and pull requests. For your own pipeline run the CLI with the intended command after installing its dependencies. Use disposable, secret-free workers. Exit 0 means passed, 1 means setup error, 2 means sensitivity or argument usage error, 3 means inconclusive. A sensitivity takes precedence over inconclusive probes. A verified candidate never changes the original exit status.

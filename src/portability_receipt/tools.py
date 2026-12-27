@@ -1,4 +1,5 @@
 import argparse
+import json
 from pathlib import Path
 
 from .analysis import brief
@@ -10,17 +11,28 @@ def main():
     parser = argparse.ArgumentParser(
         description="Read a saved local Portability Receipt report."
     )
-    parser.add_argument("action", choices=["mcp", "explain", "brief"])
+    parser.add_argument("action", choices=["mcp", "explain", "brief", "tests"])
     parser.add_argument("path", type=Path)
     parser.add_argument("--model")
     parser.add_argument("--stream", choices=["ollama", "lm-studio"])
+    parser.add_argument("--change", default="differences")
+    parser.add_argument("--offset", type=int, default=0)
+    parser.add_argument("--limit", type=int, default=20)
     args = parser.parse_args()
     try:
-        read(args.path)
-        if args.action == "mcp":
-            serve(args.path.resolve())
+        report = read(args.path)
+        if args.action == "tests":
+            from .evidence import page
+
+            if report["schema"] != "receipt-suite/v1":
+                parser.error("tests requires a fixed-suite JSON report")
+            print(
+                json.dumps(page(report, args.change, args.offset, args.limit), indent=2)
+            )
+        elif args.action == "mcp":
+            serve(report)
         elif args.action == "brief":
-            print(brief(read(args.path)))
+            print(brief(report))
         elif args.stream:
             from .local import stream
 

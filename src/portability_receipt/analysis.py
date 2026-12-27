@@ -127,6 +127,10 @@ def propose(root, case):
 
 
 def brief(r):
+    if r.get("schema") == "receipt-suite/v1":
+        from .evidence import comparison_brief
+
+        return comparison_brief(r)
     lines = [
         f"Commit {r['commit']} on {r['platform']} | {r['verdict']}",
         f"Stable baseline: {r['stable_control']}",
