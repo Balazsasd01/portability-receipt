@@ -12,9 +12,9 @@ steps:
   - uses: actions/setup-python@v7
     with:
       python-version: '3.12'
-  - run: python -m pip install "portability-receipt[pytest]==0.4.0"
+  - run: python -m pip install "portability-receipt[pytest]==0.6.0"
   # Install your project's test dependencies here.
-  - uses: Balazsasd01/portability-receipt@v0.4.0
+  - uses: Balazsasd01/portability-receipt@v0.6.0
     with:
       base: HEAD~1
       tests: tests
@@ -31,3 +31,12 @@ Results appear in the job summary. The action returns the guard's exit code. Reg
 ## Static test changes
 
 The AST check flags removed or renamed tests, fewer assertions, added skips, equality changed to truthiness or presence on the same expression, and a specific exception replaced by Exception or BaseException. It compares syntax, not program meaning. Refactoring can trigger review, and many weakened tests remain undetected. Runtime comparisons remain the primary evidence.
+
+
+## Find a change in CI
+
+The development action supports a local repository path (`repo`), a fixed suite revision (`suite-ref`), a filename pattern (`pattern`), pytest selection (`pytest-k`), `fail-on-skip` and `search`. Use the same reviewed development revision of both the action and CLI. For a checkout of this repository, install `python -m pip install ".[pytest]"` and run the local action with `uses: ./`. See [the full Jinja workflow](../.github/workflows/action.yml).
+
+Set `search` to `regression` to find where a passing test began failing, or `fix` to find where a failing test started passing. The default is `none`. For a fix, explicitly select the revision containing the new test with `suite-ref`. Fetch the full first-parent range and trust all intermediate code.
+
+A step with `id: locate` exposes `steps.locate.outputs.verdict` and `steps.locate.outputs.boundary`. The latter contains the full commit ID only for a resolved search. Use `if: always()` when consuming outputs after nonzero exits. Output artifacts remain under `revision-lens/`. A failed invocation without fresh report files cannot supply a previous run's verdict.

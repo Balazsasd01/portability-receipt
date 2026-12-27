@@ -16,10 +16,34 @@ inputs:
   runner:
     description: pytest or unittest
     default: pytest
+  repo:
+    description: Local repository directory
+    default: "."
+  suite-ref:
+    description: Commit supplying the fixed tests (defaults to base)
+    default: ""
+  pattern:
+    description: Test filename pattern
+    default: "test*.py"
+  pytest-k:
+    description: Optional pytest selection expression
+    default: ""
+  search:
+    description: "Search direction: none, regression or fix"
+    default: "none"
+  fail-on-skip:
+    description: Request review if any test is skipped
+    default: "false"
   executable:
     description: receipt-guard executable from your configured Python environment
     default: receipt-guard
 outputs:
+  boundary:
+    description: Located first failing or first fixed commit, otherwise empty
+    value: ${{ steps.compare.outputs.boundary }}
+  verdict:
+    description: Guard verdict from this run
+    value: ${{ steps.compare.outputs.verdict }}
   exit-code:
     description: Guard exit status, 0 passed, 2 regression, 3 inconclusive, 4 review
     value: ${{ steps.compare.outputs.code }}
@@ -34,13 +58,52 @@ runs:
         RECEIPT_TESTS: ${{ inputs.tests }}
         RECEIPT_RUNNER: ${{ inputs.runner }}
         RECEIPT_EXE: ${{ inputs.executable }}
+        RECEIPT_REPO: ${{ inputs.repo }}
+        RECEIPT_SUITE: ${{ inputs.suite-ref }}
+        RECEIPT_PATTERN: ${{ inputs.pattern }}
+        RECEIPT_FILTER: ${{ inputs.pytest-k }}
+        RECEIPT_SEARCH: ${{ inputs.search }}
+        RECEIPT_STRICT: ${{ inputs.fail-on-skip }}
       run: |
         case "$RECEIPT_RUNNER" in pytest|unittest) ;; *) echo "Invalid runner"; exit 1;; esac
-        mkdir -p revision-lens
-        set +e
-        "$RECEIPT_EXE" --base="$RECEIPT_BASE" --head="$RECEIPT_HEAD" "--$RECEIPT_RUNNER=$RECEIPT_TESTS" --timeout 120 --html revision-lens/index.html --summary revision-lens/summary.md --output revision-lens/report.json
-        code=$?
-        set -e
+        args=("--repo=$RECEIPT_REPO" "--base=$RECEIPT_BASE" "--head=$RECEIPT_HEAD" "--$RECEIPT_RUNNER=$RECEIPT_TESTS" "--pattern=$RECEIPT_PATTERN")
+        if [[ -n "$RECEIPT_SUITE" ]]; then args+=("--suite-ref=$RECEIPT_SUITE"); fi
+        if [[ -n "$RECEIPT_FILTER" ]]; then args+=("--pytest-k=$RECEIPT_FILTER"); fi
+        case "$RECEIPT_SEARCH" in
+          none) ;;
+          regression) args+=(--bisect) ;;
+          fix) args+=(--bisect-fix) ;;
+          *) echo "Invalid search direction"; exit 1 ;;
+        esac
+        case "$RECEIPT_STRICT" in
+          true) args+=(--fail-on-skip) ;;
+          false) ;;
+          *) echo "Invalid fail-on-skip value"; exit 1 ;;
+        esac
+        report=$(mktemp -d)
+        code=0
+        "$RECEIPT_EXE" "${args[@]}" --timeout 120 --html "$report/index.html" --summary "$report/summary.md" --output "$report/report.json" > /dev/null || code=$?
         echo "code=$code" >> "$GITHUB_OUTPUT"
-        if [ -f revision-lens/summary.md ]; then cat revision-lens/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+        case "$code" in 0|2|3|4) ;; *) exit "$code" ;; esac
+        if [[ ! -f "$report/report.json" || ! -f "$report/index.html" || ! -f "$report/summary.md" ]]; then
+          echo "No complete report. Check the installed receipt-guard version and inputs." >&2
+          if [[ "$code" == 0 ]]; then exit 1; fi
+          exit "$code"
+        fi
+        mkdir -p revision-lens
+        cp "$report/index.html" "$report/report.json" "$report/summary.md" revision-lens/
+        python -I - <<'PY' >> "$GITHUB_OUTPUT"
+        import json, re
+        from pathlib import Path
+        data = json.loads(Path("revision-lens/report.json").read_bytes())
+        verdict = data["verdict"]
+        if verdict not in {"passed", "regression", "inconclusive", "review"}:
+            raise SystemExit("Invalid verdict")
+        print("verdict=" + verdict)
+        search = data.get("bisect", {})
+        commit = search.get("first_fixed") or search.get("first_bad")
+        if commit and re.fullmatch(r"[a-f0-9]{40}(?:[a-f0-9]{24})?", commit):
+            print("boundary=" + commit)
+        PY
+        cat revision-lens/summary.md >> "$GITHUB_STEP_SUMMARY"
         exit "$code"
