@@ -1,0 +1,493 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "0b2880591780a426b0551436f47a17e7a76d954f",
+  "head": "bad5771ce54fd643538f177aab1465e4375e2039",
+  "suite": "bad5771ce54fd643538f177aab1465e4375e2039",
+  "directory": "tests",
+  "pattern": "test_parser.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_parser.py::test_parse_stream[ a = b -expected4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[ export 'a'=b-expected6]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[# a=b-expected7]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[# comment 1\\n# comment 2-expected54]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[# comment\\na=\"b\\nc\"\\nd=e\\n-expected52]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream['a'=b-expected2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[-expected0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[[=b-expected3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[\\n\\n-expected48]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[\\ufeffa=b-expected56]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[\\ufeffa=b\\nc=d-expected57]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a: b-expected41]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a: b\\r\\nc=d-expected42]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a: b\\r\\nc=d\\r\\ne: f-expected43]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=  # b-expected12]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a= #b-expected11]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a= #c\\nd=e-expected16]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\"\\nb=c-expected51]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\"\\xe0\"-expected39]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\"b c \"-expected23]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\"b\\\\\"c\"-expected31]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\"b\\\\\\\\\"\\nc=\"d\"-expected36]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\"b\\\\\\\\c\"-expected34]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\"b\\\\nc\"-expected29]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\"b\\nc\"-expected26]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\"b\\nc\"-expected28]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=# # comment-expected14]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=#b-expected13]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a='b c '-expected22]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a='b\\\\'c'-expected32]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a='b\\\\\\\\'\\nc='d'-expected35]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a='b\\\\\\\\\\\\'c'-expected37]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a='b\\\\\\\\c'-expected33]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a='b\\\\nc'-expected30]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a='b\\nc'-expected27]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\\nb=c-expected47]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\\t#c-expected15]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=\\xe0-expected38]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b  c-expected19]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b #c-expected9]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b c -expected21]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b c-expected17]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b#c-expected8]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b-expected1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b\\n# comment 1-expected53]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b\\n\\n-expected49]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b\\n\\nc=d-expected50]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b\\nc=d-expected44]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b\\r\\nc=d-expected46]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b\\rc=d-expected45]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b\\t#c-expected10]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b\\tc-expected18]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[a=b\\xa0 c-expected20]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[export a=b-expected5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[export export_a=1-expected24]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[export port=8000-expected25]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[no_value_var-expected40]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_parser.py::test_parse_stream[uglyKey[%$=\"S3cr3t_P4ssw#rD\" #\\na=b-expected55]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_parser.py::test_parse_stream[-expected0]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b-expected1]": "pass",
+    "tests/test_parser.py::test_parse_stream['a'=b-expected2]": "pass",
+    "tests/test_parser.py::test_parse_stream[[=b-expected3]": "pass",
+    "tests/test_parser.py::test_parse_stream[ a = b -expected4]": "pass",
+    "tests/test_parser.py::test_parse_stream[export a=b-expected5]": "pass",
+    "tests/test_parser.py::test_parse_stream[ export 'a'=b-expected6]": "pass",
+    "tests/test_parser.py::test_parse_stream[# a=b-expected7]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b#c-expected8]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b #c-expected9]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b\\t#c-expected10]": "pass",
+    "tests/test_parser.py::test_parse_stream[a= #b-expected11]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=  # b-expected12]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=#b-expected13]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=# # comment-expected14]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\\t#c-expected15]": "pass",
+    "tests/test_parser.py::test_parse_stream[a= #c\\nd=e-expected16]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b c-expected17]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b\\tc-expected18]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b  c-expected19]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b\\xa0 c-expected20]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b c -expected21]": "pass",
+    "tests/test_parser.py::test_parse_stream[a='b c '-expected22]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\"b c \"-expected23]": "pass",
+    "tests/test_parser.py::test_parse_stream[export export_a=1-expected24]": "pass",
+    "tests/test_parser.py::test_parse_stream[export port=8000-expected25]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\"b\\nc\"-expected26]": "pass",
+    "tests/test_parser.py::test_parse_stream[a='b\\nc'-expected27]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\"b\\nc\"-expected28]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\"b\\\\nc\"-expected29]": "pass",
+    "tests/test_parser.py::test_parse_stream[a='b\\\\nc'-expected30]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\"b\\\\\"c\"-expected31]": "pass",
+    "tests/test_parser.py::test_parse_stream[a='b\\\\'c'-expected32]": "pass",
+    "tests/test_parser.py::test_parse_stream[a='b\\\\\\\\c'-expected33]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\"b\\\\\\\\c\"-expected34]": "pass",
+    "tests/test_parser.py::test_parse_stream[a='b\\\\\\\\'\\nc='d'-expected35]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\"b\\\\\\\\\"\\nc=\"d\"-expected36]": "pass",
+    "tests/test_parser.py::test_parse_stream[a='b\\\\\\\\\\\\'c'-expected37]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\\xe0-expected38]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\"\\xe0\"-expected39]": "pass",
+    "tests/test_parser.py::test_parse_stream[no_value_var-expected40]": "pass",
+    "tests/test_parser.py::test_parse_stream[a: b-expected41]": "pass",
+    "tests/test_parser.py::test_parse_stream[a: b\\r\\nc=d-expected42]": "pass",
+    "tests/test_parser.py::test_parse_stream[a: b\\r\\nc=d\\r\\ne: f-expected43]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b\\nc=d-expected44]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b\\rc=d-expected45]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b\\r\\nc=d-expected46]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\\nb=c-expected47]": "pass",
+    "tests/test_parser.py::test_parse_stream[\\n\\n-expected48]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b\\n\\n-expected49]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b\\n\\nc=d-expected50]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=\"\\nb=c-expected51]": "pass",
+    "tests/test_parser.py::test_parse_stream[# comment\\na=\"b\\nc\"\\nd=e\\n-expected52]": "pass",
+    "tests/test_parser.py::test_parse_stream[a=b\\n# comment 1-expected53]": "pass",
+    "tests/test_parser.py::test_parse_stream[# comment 1\\n# comment 2-expected54]": "pass",
+    "tests/test_parser.py::test_parse_stream[uglyKey[%$=\"S3cr3t_P4ssw#rD\" #\\na=b-expected55]": "pass",
+    "tests/test_parser.py::test_parse_stream[\\ufeffa=b-expected56]": "pass",
+    "tests/test_parser.py::test_parse_stream[\\ufeffa=b\\nc=d-expected57]": "pass"
+  },
+  "require_fix": true,
+  "exclude_dir": "docs",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

@@ -1,0 +1,1084 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "20be10e566a505cc47bdec5fa6ad56d5fbdfb4ae",
+  "head": "2eb4542cbab101910d220229a8f09c94f76c19d1",
+  "suite": "2eb4542cbab101910d220229a8f09c94f76c19d1",
+  "directory": "tests",
+  "pattern": "test_filters.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_filters.py::TestFilter::test_abs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_attribute_map",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_batch",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_block",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_bool_reject",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_bool_select",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_capitalize",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_center",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_chaining",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_default",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_dictsort[-[('aa', 0), ('AB', 3), ('b', 1), ('c', 2)]]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_dictsort[by=\"value\"-[('aa', 0), ('b', 1), ('c', 2), ('AB', 3)]]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_dictsort[reverse=true-[('c', 2), ('b', 1), ('AB', 3), ('aa', 0)]]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_dictsort[true-[('AB', 3), ('aa', 0), ('b', 1), ('c', 2)]]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_empty_map",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_escape",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_filesizeformat",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_filesizeformat_issue59",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_filter_calling",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_filter_undefined",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_filter_undefined_in_condexpr",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_filter_undefined_in_elif",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_filter_undefined_in_else",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_filter_undefined_in_if",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_filter_undefined_in_nested_if",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_filtertag",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_first",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_float[32.32-32.32]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_float[42-42.0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_float[abc-0.0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_float_default",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_forceescape",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_format",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_func_reject_attr",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_func_select_attr",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_groupby",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3\\nb: 2\\n]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3\\na: 1\\nb: 2\\n]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_groupby_default",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_groupby_multidot",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_groupby_tuple_index",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_indent",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_indent_markup_input",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_indent_width_string",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_int[12345678901234567890-12345678901234567890]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_int[1e10000-0]",
+      "base": "fail:OverflowError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_int[32.32-32]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_int[42-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_int[abc-0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_int_base[011-8-9]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_int_base[0x33Z-16-0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_int_base[0x4d32-16-19762]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_int_default",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_int_special_method",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_items",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_items_undefined",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_join",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_join_attribute",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_json_dump",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_last",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_length",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_lower",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_map_default",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_map_sum",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_min_max[{{ [\"a\", \"B\"]|max }}-B]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_min_max[{{ [\"a\", \"B\"]|max(case_sensitive=true) }}-a]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_min_max[{{ [\"a\", \"B\"]|min }}-a]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_min_max[{{ [\"a\", \"B\"]|min(case_sensitive=true) }}-B]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_min_max[{{ []|max }}-]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_min_max[{{ []|min }}-]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_min_max_attribute[max-9]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_min_max_attribute[min-1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_pprint",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_random",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_replace",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_reverse",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_round_negative",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_round_positive",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_safe",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_simple_map",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_simple_reject",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_simple_reject_attr",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_simple_select",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_simple_select_attr",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_slice",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sort1",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sort2",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sort3",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sort4",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sort5",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sort6",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sort7",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sort8",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_string",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_striptags",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sum",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sum_attributes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sum_attributes_nested",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_sum_attributes_tuple",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_title",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_trim[ .-stays]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_trim[.-  ..stays]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_trim[None-..stays..]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_truncate",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_truncate_end_length",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_truncate_very_short",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_unique",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_unique_attribute",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_unique_case_sensitive",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_upper",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlencode[Hello, world!-Hello%2C%20world%21]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlencode[Hello, world\\u203d-Hello%2C%20world%E2%80%BD]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlencode[a b/c-a%20b/c]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlencode[value2-f=1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlencode[value3-f=1&amp;z=2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlencode[value4-%E2%80%BD=1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlencode[value5-0=1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlencode[value6-a+b%2Fc=a+b%2Fc]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlize",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlize_extra_schemes_parameter",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlize_rel_policy",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_urlize_target_parameter",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_wordcount",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_wordwrap",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_xmlattr",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[ ]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[/]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[=]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[>]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[\\n]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[\\t]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[\\x0c]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_filters.py::TestFilter::test_filter_calling": "pass",
+    "tests/test_filters.py::TestFilter::test_capitalize": "pass",
+    "tests/test_filters.py::TestFilter::test_center": "pass",
+    "tests/test_filters.py::TestFilter::test_default": "pass",
+    "tests/test_filters.py::TestFilter::test_dictsort[-[('aa', 0), ('AB', 3), ('b', 1), ('c', 2)]]": "pass",
+    "tests/test_filters.py::TestFilter::test_dictsort[true-[('AB', 3), ('aa', 0), ('b', 1), ('c', 2)]]": "pass",
+    "tests/test_filters.py::TestFilter::test_dictsort[by=\"value\"-[('aa', 0), ('b', 1), ('c', 2), ('AB', 3)]]": "pass",
+    "tests/test_filters.py::TestFilter::test_dictsort[reverse=true-[('c', 2), ('b', 1), ('AB', 3), ('aa', 0)]]": "pass",
+    "tests/test_filters.py::TestFilter::test_batch": "pass",
+    "tests/test_filters.py::TestFilter::test_slice": "pass",
+    "tests/test_filters.py::TestFilter::test_escape": "pass",
+    "tests/test_filters.py::TestFilter::test_trim[None-..stays..]": "pass",
+    "tests/test_filters.py::TestFilter::test_trim[.-  ..stays]": "pass",
+    "tests/test_filters.py::TestFilter::test_trim[ .-stays]": "pass",
+    "tests/test_filters.py::TestFilter::test_striptags": "pass",
+    "tests/test_filters.py::TestFilter::test_filesizeformat": "pass",
+    "tests/test_filters.py::TestFilter::test_filesizeformat_issue59": "pass",
+    "tests/test_filters.py::TestFilter::test_first": "pass",
+    "tests/test_filters.py::TestFilter::test_float[42-42.0]": "pass",
+    "tests/test_filters.py::TestFilter::test_float[abc-0.0]": "pass",
+    "tests/test_filters.py::TestFilter::test_float[32.32-32.32]": "pass",
+    "tests/test_filters.py::TestFilter::test_float_default": "pass",
+    "tests/test_filters.py::TestFilter::test_format": "pass",
+    "tests/test_filters.py::TestFilter::test_indent": "pass",
+    "tests/test_filters.py::TestFilter::test_indent_markup_input": "pass",
+    "tests/test_filters.py::TestFilter::test_indent_width_string": "pass",
+    "tests/test_filters.py::TestFilter::test_int[42-42]": "pass",
+    "tests/test_filters.py::TestFilter::test_int[abc-0]": "pass",
+    "tests/test_filters.py::TestFilter::test_int[32.32-32]": "pass",
+    "tests/test_filters.py::TestFilter::test_int[12345678901234567890-12345678901234567890]": "pass",
+    "tests/test_filters.py::TestFilter::test_int[1e10000-0]": "pass",
+    "tests/test_filters.py::TestFilter::test_int_base[0x4d32-16-19762]": "pass",
+    "tests/test_filters.py::TestFilter::test_int_base[011-8-9]": "pass",
+    "tests/test_filters.py::TestFilter::test_int_base[0x33Z-16-0]": "pass",
+    "tests/test_filters.py::TestFilter::test_int_default": "pass",
+    "tests/test_filters.py::TestFilter::test_int_special_method": "pass",
+    "tests/test_filters.py::TestFilter::test_join": "pass",
+    "tests/test_filters.py::TestFilter::test_join_attribute": "pass",
+    "tests/test_filters.py::TestFilter::test_last": "pass",
+    "tests/test_filters.py::TestFilter::test_length": "pass",
+    "tests/test_filters.py::TestFilter::test_lower": "pass",
+    "tests/test_filters.py::TestFilter::test_items": "pass",
+    "tests/test_filters.py::TestFilter::test_items_undefined": "pass",
+    "tests/test_filters.py::TestFilter::test_pprint": "pass",
+    "tests/test_filters.py::TestFilter::test_random": "pass",
+    "tests/test_filters.py::TestFilter::test_reverse": "pass",
+    "tests/test_filters.py::TestFilter::test_string": "pass",
+    "tests/test_filters.py::TestFilter::test_title": "pass",
+    "tests/test_filters.py::TestFilter::test_truncate": "pass",
+    "tests/test_filters.py::TestFilter::test_truncate_very_short": "pass",
+    "tests/test_filters.py::TestFilter::test_truncate_end_length": "pass",
+    "tests/test_filters.py::TestFilter::test_upper": "pass",
+    "tests/test_filters.py::TestFilter::test_urlize": "pass",
+    "tests/test_filters.py::TestFilter::test_urlize_rel_policy": "pass",
+    "tests/test_filters.py::TestFilter::test_urlize_target_parameter": "pass",
+    "tests/test_filters.py::TestFilter::test_urlize_extra_schemes_parameter": "pass",
+    "tests/test_filters.py::TestFilter::test_wordcount": "pass",
+    "tests/test_filters.py::TestFilter::test_block": "pass",
+    "tests/test_filters.py::TestFilter::test_chaining": "pass",
+    "tests/test_filters.py::TestFilter::test_sum": "pass",
+    "tests/test_filters.py::TestFilter::test_sum_attributes": "pass",
+    "tests/test_filters.py::TestFilter::test_sum_attributes_nested": "pass",
+    "tests/test_filters.py::TestFilter::test_sum_attributes_tuple": "pass",
+    "tests/test_filters.py::TestFilter::test_abs": "pass",
+    "tests/test_filters.py::TestFilter::test_round_positive": "pass",
+    "tests/test_filters.py::TestFilter::test_round_negative": "pass",
+    "tests/test_filters.py::TestFilter::test_xmlattr": "pass",
+    "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[\\t]": "pass",
+    "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[\\n]": "pass",
+    "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[\\x0c]": "pass",
+    "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[ ]": "pass",
+    "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[/]": "pass",
+    "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[>]": "pass",
+    "tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[=]": "pass",
+    "tests/test_filters.py::TestFilter::test_sort1": "pass",
+    "tests/test_filters.py::TestFilter::test_sort2": "pass",
+    "tests/test_filters.py::TestFilter::test_sort3": "pass",
+    "tests/test_filters.py::TestFilter::test_sort4": "pass",
+    "tests/test_filters.py::TestFilter::test_sort5": "pass",
+    "tests/test_filters.py::TestFilter::test_sort6": "pass",
+    "tests/test_filters.py::TestFilter::test_sort7": "pass",
+    "tests/test_filters.py::TestFilter::test_sort8": "pass",
+    "tests/test_filters.py::TestFilter::test_unique": "pass",
+    "tests/test_filters.py::TestFilter::test_unique_case_sensitive": "pass",
+    "tests/test_filters.py::TestFilter::test_unique_attribute": "pass",
+    "tests/test_filters.py::TestFilter::test_min_max[{{ [\"a\", \"B\"]|min }}-a]": "pass",
+    "tests/test_filters.py::TestFilter::test_min_max[{{ [\"a\", \"B\"]|min(case_sensitive=true) }}-B]": "pass",
+    "tests/test_filters.py::TestFilter::test_min_max[{{ []|min }}-]": "pass",
+    "tests/test_filters.py::TestFilter::test_min_max[{{ [\"a\", \"B\"]|max }}-B]": "pass",
+    "tests/test_filters.py::TestFilter::test_min_max[{{ [\"a\", \"B\"]|max(case_sensitive=true) }}-a]": "pass",
+    "tests/test_filters.py::TestFilter::test_min_max[{{ []|max }}-]": "pass",
+    "tests/test_filters.py::TestFilter::test_min_max_attribute[min-1]": "pass",
+    "tests/test_filters.py::TestFilter::test_min_max_attribute[max-9]": "pass",
+    "tests/test_filters.py::TestFilter::test_groupby": "pass",
+    "tests/test_filters.py::TestFilter::test_groupby_tuple_index": "pass",
+    "tests/test_filters.py::TestFilter::test_groupby_multidot": "pass",
+    "tests/test_filters.py::TestFilter::test_groupby_default": "pass",
+    "tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3\\nb: 2\\n]": "pass",
+    "tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3\\na: 1\\nb: 2\\n]": "pass",
+    "tests/test_filters.py::TestFilter::test_filtertag": "pass",
+    "tests/test_filters.py::TestFilter::test_replace": "pass",
+    "tests/test_filters.py::TestFilter::test_forceescape": "pass",
+    "tests/test_filters.py::TestFilter::test_safe": "pass",
+    "tests/test_filters.py::TestFilter::test_urlencode[Hello, world!-Hello%2C%20world%21]": "pass",
+    "tests/test_filters.py::TestFilter::test_urlencode[Hello, world\\u203d-Hello%2C%20world%E2%80%BD]": "pass",
+    "tests/test_filters.py::TestFilter::test_urlencode[value2-f=1]": "pass",
+    "tests/test_filters.py::TestFilter::test_urlencode[value3-f=1&amp;z=2]": "pass",
+    "tests/test_filters.py::TestFilter::test_urlencode[value4-%E2%80%BD=1]": "pass",
+    "tests/test_filters.py::TestFilter::test_urlencode[value5-0=1]": "pass",
+    "tests/test_filters.py::TestFilter::test_urlencode[value6-a+b%2Fc=a+b%2Fc]": "pass",
+    "tests/test_filters.py::TestFilter::test_urlencode[a b/c-a%20b/c]": "pass",
+    "tests/test_filters.py::TestFilter::test_simple_map": "pass",
+    "tests/test_filters.py::TestFilter::test_map_sum": "pass",
+    "tests/test_filters.py::TestFilter::test_attribute_map": "pass",
+    "tests/test_filters.py::TestFilter::test_empty_map": "pass",
+    "tests/test_filters.py::TestFilter::test_map_default": "pass",
+    "tests/test_filters.py::TestFilter::test_simple_select": "pass",
+    "tests/test_filters.py::TestFilter::test_bool_select": "pass",
+    "tests/test_filters.py::TestFilter::test_simple_reject": "pass",
+    "tests/test_filters.py::TestFilter::test_bool_reject": "pass",
+    "tests/test_filters.py::TestFilter::test_simple_select_attr": "pass",
+    "tests/test_filters.py::TestFilter::test_simple_reject_attr": "pass",
+    "tests/test_filters.py::TestFilter::test_func_select_attr": "pass",
+    "tests/test_filters.py::TestFilter::test_func_reject_attr": "pass",
+    "tests/test_filters.py::TestFilter::test_json_dump": "pass",
+    "tests/test_filters.py::TestFilter::test_wordwrap": "pass",
+    "tests/test_filters.py::TestFilter::test_filter_undefined": "pass",
+    "tests/test_filters.py::TestFilter::test_filter_undefined_in_if": "pass",
+    "tests/test_filters.py::TestFilter::test_filter_undefined_in_elif": "pass",
+    "tests/test_filters.py::TestFilter::test_filter_undefined_in_else": "pass",
+    "tests/test_filters.py::TestFilter::test_filter_undefined_in_nested_if": "pass",
+    "tests/test_filters.py::TestFilter::test_filter_undefined_in_condexpr": "pass"
+  },
+  "require_fix": true,
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

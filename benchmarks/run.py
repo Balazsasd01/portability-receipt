@@ -55,6 +55,11 @@ def run(case, root):
         "--output",
         str(output),
     ]
+    if "expected_fixed" in case:
+        args.extend(["--require-fix", "--fail-on-skip"])
+        for key in ("pytest_k", "exclude_dir"):
+            if key in case:
+                args.extend(["--" + key.replace("_", "-"), case[key]])
     start = time.perf_counter()
     code = subprocess.run(args, check=False, stdout=subprocess.DEVNULL).returncode
     elapsed = round(time.perf_counter() - start, 3)
@@ -62,6 +67,14 @@ def run(case, root):
         raise SystemExit(f"Guard failed for {name} (exit {code})")
     data = json.loads(output.read_bytes())
     print(name, data["status"], len(data["rows"]), data["verdict"], elapsed, flush=True)
+    if "expected_fixed" in case:
+        actual = [r["test"] for r in data["rows"] if r["change"] == "fixed"]
+        if (
+            actual != case["expected_fixed"]
+            or len(data["rows"]) != case["expected_total"]
+            or any(r["head"] != "pass" or r["native"] != "pass" for r in data["rows"])
+        ):
+            raise SystemExit(f"Unexpected test outcomes for {name}. Inspect {output}")
     return dict(
         **case,
         seconds=elapsed,
@@ -76,9 +89,15 @@ def run(case, root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
+    parser.add_argument(
+        "--fixes", action="store_true", help="Check six pinned upstream fixes"
+    )
     args = parser.parse_args()
     args.work.mkdir(exist_ok=True, parents=True)
-    cases = json.loads(Path(__file__).with_name("projects.json").read_bytes())
+    folder = Path(__file__).parent
+    if args.fixes:
+        folder = folder / "fixes"
+    cases = json.loads((folder / "projects.json").read_bytes())
     report = {
         "version": __version__,
         "python": platform.python_version(),

@@ -1,0 +1,92 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "19c67b9a3479841e9133bea94607c89ee931d3fc",
+  "head": "7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3",
+  "suite": "7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3",
+  "directory": "tests",
+  "pattern": "test_markdown.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_markdown.py::test_inline_code",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_markdown.py::test_inline_code_in_table_cells",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_markdown.py::test_inline_styles_in_table",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_markdown.py::test_inline_styles_with_justification",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_markdown.py::test_markdown_render",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_markdown.py::test_markdown_table",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_markdown.py::test_partial_table",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_markdown.py::test_table_with_empty_cells",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_markdown.py::test_markdown_render": "pass",
+    "tests/test_markdown.py::test_inline_code": "pass",
+    "tests/test_markdown.py::test_markdown_table": "pass",
+    "tests/test_markdown.py::test_inline_styles_in_table": "pass",
+    "tests/test_markdown.py::test_inline_styles_with_justification": "pass",
+    "tests/test_markdown.py::test_partial_table": "pass",
+    "tests/test_markdown.py::test_table_with_empty_cells": "pass",
+    "tests/test_markdown.py::test_inline_code_in_table_cells": "pass"
+  },
+  "require_fix": true,
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

@@ -1,0 +1,1020 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "795f4eaf6ef1fdc2fd1d7114c61ad384ede4322c",
+  "head": "051fd66352cf8b3f0797249858068dedaead6d39",
+  "suite": "051fd66352cf8b3f0797249858068dedaead6d39",
+  "directory": "tests",
+  "pattern": "test_http.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_accept",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_accept_matches",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_accept_mime_specificity",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_accept_parameter_with_space",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_authorization_basic_incorrect_padding",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_authorization_eq",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_authorization_header",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_authorization_ignore_invalid_parameters",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_authorization_token_padding",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_bad_authorization_header_encoding",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_bad_cookies",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cache_control_header",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_charset_accept",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_domain_encoding",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_domain_resolving",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_maxsize",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_partitioned",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_partitioned_sets_secure",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_quoting",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_samesite_attribute[None-foo=bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_samesite_attribute[lax-foo=bar; SameSite=Lax]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_samesite_attribute[none-foo=bar; SameSite=None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_samesite_attribute[strict-foo=bar; SameSite=Strict]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_samesite_invalid",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_unicode_dumping",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_unicode_keys",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_cookie_unicode_parsing",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_csp_header",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_dict_header[=foo, =-expect2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_dict_header[a=1, b=\"2, 3\", c=\"4, d=5-expect3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_dict_header[foo, bar=-expect1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_dict_header[foo=\"bar baz\", blah=42-expect0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_dump_cookie",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_dump_header",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_dump_options_header",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_empty_keys_are_ignored",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_etags",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_etags_nonzero",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_is_resource_modified",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_is_resource_modified_for_range_requests",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_language_accept",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_list_header[\"a\\\\\"b\", c-expect3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_list_header[a b, \"c, d\"-expect2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_list_header[a b, c-expect1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_list_header[a b-expect0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_list_header[a\"b,c\", \"d e\"-expect4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_list_header[a, \"b, c\", \"d, e-expect6]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_list_header[a, ,,b,-expect5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_mime_accept",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_cookie",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;  ; a=b ; -expect1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;=b-expect4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*0*=UTF-8''b;a*1=c;a*2*=%C2%B5-expect24]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*0*=b-expect23]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*0=b;a*1=c;d=e-expect22]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=ASCII'en'b-expect15]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=BAD''%62-expect19]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=US-ASCII''%62-expect16]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=US-ASCII''%C2%B5-expect18]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=UTF-8''%C2%B5-expect17]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=UTF-8'''%F0%9F%90%8D'.txt-expect20]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=b-expect14]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a-expect2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"';'\";b=\"\\xb5\";-expect7]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"\\U0001f40d.txt\"-expect21]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"b c\"-expect8]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"b\"-expect5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"b%22c\"-expect13]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"b\\\\\"c\";d=e-expect9]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"b\\\\\\\\\\\\\"c\"-expect12]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"c:\\\\\"-expect11]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"c:\\\\\\\\\"-expect10]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=-expect3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\\xb5-expect6]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=b;c=d;-expect0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header[value25-expect25]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header_broken_values",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header_case_insensitive",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header_empty[-]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header_empty[;a=b-]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header_empty[None-]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header_empty[v-v]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_options_header_empty[v;-v]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_parse_set_cookie_directive",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_remove_entity_headers",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_remove_hop_by_hop_headers",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_set_header",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_www_authenticate_eq",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_www_authenticate_header",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_http.py::TestHTTPUtility::test_www_authenticate_token_padding",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestRange::test_content_range_parsing",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestRange::test_if_range_parsing",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestRange::test_range_parsing",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::TestRegression::test_best_match_works",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_accept_invalid_float[+0.5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_accept_invalid_float[.5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_accept_invalid_float[0.5_1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_accept_invalid_float[\\U0001fbf0.\\U0001fbf5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_accept_valid_int_one_zero",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_authorization_to_header[Basic V2Vya3pldWc6V2VrcnpldWc=]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_authorization_to_header[value1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_content_range_invalid_int[*/\\U0001fbf1\\U0001fbf2\\U0001fbf3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_content_range_invalid_int[1-+2/3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_content_range_invalid_int[1_23-125/*]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_http_date[0-Thu, 01 Jan 1970 00:00:00 GMT]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_http_date[value0-Sun, 06 Nov 1994 08:49:37 GMT]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_http_date[value1-Sun, 06 Nov 1994 16:49:37 GMT]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_http_date[value2-Sun, 06 Nov 1994 08:49:37 GMT]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_http_date[value4-Thu, 01 Jan 1970 00:00:00 GMT]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_http_date[value5-Mon, 01 Jan 0001 00:00:00 GMT]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_http_date[value6-Tue, 01 Jan 0999 00:00:00 GMT]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_http_date[value7-Wed, 01 Jan 1000 00:00:00 GMT]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_http_date[value8-Wed, 01 Jan 2020 00:00:00 GMT]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_http_date[value9-Wed, 01 Jan 2020 00:00:00 GMT]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_parse_date[ Sun 02 Feb 1343 08:49:37 GMT-expect4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_parse_date[ Sun Nov  6 08:49:37 1994-expect2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_parse_date[Sun, 06 Nov 1994 08:49:37 GMT    -expect0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_parse_date[Sunday, 06-Nov-94 08:49:37 GMT-expect1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_parse_date[Thu, 01 Jan 1970 00:00:00 GMT-expect5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_parse_date[Thu, 33 Jan 1970 00:00:00 GMT-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_parse_date[foo-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_range_invalid_int[+1-]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_range_invalid_int[1-1_23]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_http.py::test_range_invalid_int[\\U0001fbf1\\U0001fbf2\\U0001fbf3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_http.py::TestHTTPUtility::test_accept": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_accept_parameter_with_space": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_mime_accept": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_accept_matches": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_accept_mime_specificity": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_charset_accept": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_language_accept": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_set_header": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_list_header[a b-expect0]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_list_header[a b, c-expect1]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_list_header[a b, \"c, d\"-expect2]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_list_header[\"a\\\\\"b\", c-expect3]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_list_header[a\"b,c\", \"d e\"-expect4]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_list_header[a, ,,b,-expect5]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_list_header[a, \"b, c\", \"d, e-expect6]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_dict_header[foo=\"bar baz\", blah=42-expect0]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_dict_header[foo, bar=-expect1]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_dict_header[=foo, =-expect2]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_dict_header[a=1, b=\"2, 3\", c=\"4, d=5-expect3]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cache_control_header": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_csp_header": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_authorization_header": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_authorization_ignore_invalid_parameters": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_authorization_token_padding": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_authorization_basic_incorrect_padding": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_bad_authorization_header_encoding": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_authorization_eq": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_www_authenticate_header": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_www_authenticate_token_padding": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_www_authenticate_eq": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_etags": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_etags_nonzero": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_remove_entity_headers": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_remove_hop_by_hop_headers": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header_empty[None-]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header_empty[-]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header_empty[;a=b-]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header_empty[v-v]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header_empty[v;-v]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=b;c=d;-expect0]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;  ; a=b ; -expect1]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a-expect2]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=-expect3]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;=b-expect4]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"b\"-expect5]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\\xb5-expect6]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"';'\";b=\"\\xb5\";-expect7]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"b c\"-expect8]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"b\\\\\"c\";d=e-expect9]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"c:\\\\\\\\\"-expect10]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"c:\\\\\"-expect11]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"b\\\\\\\\\\\\\"c\"-expect12]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"b%22c\"-expect13]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=b-expect14]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=ASCII'en'b-expect15]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=US-ASCII''%62-expect16]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=UTF-8''%C2%B5-expect17]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=US-ASCII''%C2%B5-expect18]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=BAD''%62-expect19]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*=UTF-8'''%F0%9F%90%8D'.txt-expect20]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a=\"\\U0001f40d.txt\"-expect21]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*0=b;a*1=c;d=e-expect22]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*0*=b-expect23]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[v;a*0*=UTF-8''b;a*1=c;a*2*=%C2%B5-expect24]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header[value25-expect25]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header_broken_values": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_options_header_case_insensitive": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_dump_options_header": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_dump_header": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_is_resource_modified": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_is_resource_modified_for_range_requests": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_cookie": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_dump_cookie": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_bad_cookies": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_empty_keys_are_ignored": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_quoting": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_parse_set_cookie_directive": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_domain_resolving": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_unicode_dumping": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_unicode_keys": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_unicode_parsing": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_domain_encoding": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_maxsize": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_samesite_attribute[strict-foo=bar; SameSite=Strict]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_samesite_attribute[lax-foo=bar; SameSite=Lax]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_samesite_attribute[none-foo=bar; SameSite=None]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_samesite_attribute[None-foo=bar]": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_samesite_invalid": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_partitioned": "pass",
+    "tests/test_http.py::TestHTTPUtility::test_cookie_partitioned_sets_secure": "pass",
+    "tests/test_http.py::TestRange::test_if_range_parsing": "pass",
+    "tests/test_http.py::TestRange::test_range_parsing": "pass",
+    "tests/test_http.py::TestRange::test_content_range_parsing": "pass",
+    "tests/test_http.py::TestRegression::test_best_match_works": "pass",
+    "tests/test_http.py::test_authorization_to_header[Basic V2Vya3pldWc6V2VrcnpldWc=]": "pass",
+    "tests/test_http.py::test_authorization_to_header[value1]": "pass",
+    "tests/test_http.py::test_parse_date[Sun, 06 Nov 1994 08:49:37 GMT    -expect0]": "pass",
+    "tests/test_http.py::test_parse_date[Sunday, 06-Nov-94 08:49:37 GMT-expect1]": "pass",
+    "tests/test_http.py::test_parse_date[ Sun Nov  6 08:49:37 1994-expect2]": "pass",
+    "tests/test_http.py::test_parse_date[foo-None]": "pass",
+    "tests/test_http.py::test_parse_date[ Sun 02 Feb 1343 08:49:37 GMT-expect4]": "pass",
+    "tests/test_http.py::test_parse_date[Thu, 01 Jan 1970 00:00:00 GMT-expect5]": "pass",
+    "tests/test_http.py::test_parse_date[Thu, 33 Jan 1970 00:00:00 GMT-None]": "pass",
+    "tests/test_http.py::test_http_date[value0-Sun, 06 Nov 1994 08:49:37 GMT]": "pass",
+    "tests/test_http.py::test_http_date[value1-Sun, 06 Nov 1994 16:49:37 GMT]": "pass",
+    "tests/test_http.py::test_http_date[value2-Sun, 06 Nov 1994 08:49:37 GMT]": "pass",
+    "tests/test_http.py::test_http_date[0-Thu, 01 Jan 1970 00:00:00 GMT]": "pass",
+    "tests/test_http.py::test_http_date[value4-Thu, 01 Jan 1970 00:00:00 GMT]": "pass",
+    "tests/test_http.py::test_http_date[value5-Mon, 01 Jan 0001 00:00:00 GMT]": "pass",
+    "tests/test_http.py::test_http_date[value6-Tue, 01 Jan 0999 00:00:00 GMT]": "pass",
+    "tests/test_http.py::test_http_date[value7-Wed, 01 Jan 1000 00:00:00 GMT]": "pass",
+    "tests/test_http.py::test_http_date[value8-Wed, 01 Jan 2020 00:00:00 GMT]": "pass",
+    "tests/test_http.py::test_http_date[value9-Wed, 01 Jan 2020 00:00:00 GMT]": "pass",
+    "tests/test_http.py::test_accept_invalid_float[.5]": "pass",
+    "tests/test_http.py::test_accept_invalid_float[+0.5]": "pass",
+    "tests/test_http.py::test_accept_invalid_float[0.5_1]": "pass",
+    "tests/test_http.py::test_accept_invalid_float[\\U0001fbf0.\\U0001fbf5]": "pass",
+    "tests/test_http.py::test_accept_valid_int_one_zero": "pass",
+    "tests/test_http.py::test_range_invalid_int[\\U0001fbf1\\U0001fbf2\\U0001fbf3]": "pass",
+    "tests/test_http.py::test_range_invalid_int[+1-]": "pass",
+    "tests/test_http.py::test_range_invalid_int[1-1_23]": "pass",
+    "tests/test_http.py::test_content_range_invalid_int[*/\\U0001fbf1\\U0001fbf2\\U0001fbf3]": "pass",
+    "tests/test_http.py::test_content_range_invalid_int[1-+2/3]": "pass",
+    "tests/test_http.py::test_content_range_invalid_int[1_23-125/*]": "pass"
+  },
+  "require_fix": true,
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

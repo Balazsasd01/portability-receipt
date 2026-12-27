@@ -1,18 +1,22 @@
 # Portability Receipt
 
-[PyPI 0.5.0](https://pypi.org/project/portability-receipt/0.5.0/) | [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) | [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) | [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.5.0)
+[PyPI 0.6.0](https://pypi.org/project/portability-receipt/0.6.0/) | [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) | [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) | [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.6.0)
 
 Run the same command under small environment changes, inspect a failing Python frame, then test a proposed fix in a disposable copy. The original checkout stays untouched by the harness. Python 3.10+ and Git are required. The core runner has no third-party runtime dependencies.
 
 [Open the live demo](https://balazsasd01.github.io/portability-receipt/) or [add the GitHub Action](docs/action.md).
 
-[What's new in 0.5.0](docs/release-0.5.md) | [Reproduce the two Humanize fixes](benchmarks/diagnostics/README.md#humanize)
+[What's new in 0.6.0](docs/release-0.6.md) | [Reproduce the two Humanize fixes](benchmarks/diagnostics/README.md#humanize)
 
 [0.4.0 release notes](docs/release-0.4.md) include [upstream validation on twelve projects](benchmarks/README.md).
 
+## Did the change fix the bug?
+
+Add `--require-fix` when you expect a test to fail on the older code and pass on the newer code. If all selected tests already passed before the change, the guard requests review (exit 4). [Run six real examples](benchmarks/fixes/README.md) or inspect the [Flask IPv6 report](https://balazsasd01.github.io/portability-receipt/flask.html).
+
 ## Did the tests run?
 
-On the main branch, add `--fail-on-skip` to a fixed-suite comparison to flag skipped tests in CI. In [a Humanize control run](https://balazsasd01.github.io/portability-receipt/humanize-skipped.html), 24 tests skipped because translation files were missing. With `--compile-messages src/humanize/locale`, [all 631 ran](https://balazsasd01.github.io/portability-receipt/humanize-complete.html). [Repeat both runs](benchmarks/diagnostics/README.md#checking-all-631-tests) from source. These flags are newer than PyPI 0.5.0.
+Add `--fail-on-skip` to a fixed-suite comparison to flag skipped tests in CI. In [a Humanize control run](https://balazsasd01.github.io/portability-receipt/humanize-skipped.html), 24 tests skipped because translation files were missing. With `--compile-messages src/humanize/locale`, [all 631 ran](https://balazsasd01.github.io/portability-receipt/humanize-complete.html). [Repeat both runs](benchmarks/diagnostics/README.md#checking-all-631-tests) from source.
 
 ## Did a change weaken the test that should catch it?
 

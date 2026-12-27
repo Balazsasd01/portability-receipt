@@ -10,7 +10,10 @@ out = Path("site")
 out.mkdir(exist_ok=True)
 for path in sorted(Path("sample/history").glob("*.json")):
     save(json.loads(path.read_bytes()), out / "environment")
-for source in Path("benchmarks/diagnostics").glob("*.json"):
+for source in [
+    *Path("benchmarks/diagnostics").glob("*.json"),
+    *Path("benchmarks/fixes/reports").glob("*.json"),
+]:
     publish(
         json.loads(source.read_bytes()), out / source.with_suffix(".html").name, None
     )
@@ -25,6 +28,17 @@ publish(json.loads(source.read_bytes()), out / "comparison.html", None)
 body{max-width:760px;margin:12vh auto;padding:24px}a{color:#ff9965}h1{font-size:48px;letter-spacing:-2px}
 li{margin:18px 0}p{color:#b4b8c2}small{color:#999}</style>
 <h1>Revision Lens</h1><p>Inspect Python test results across Git revisions.</p>
+<h2>Six bug fixes</h2>
+<p>Select Fixed in each report to see which tests failed on the parent commit.</p>
+<ul>
+<li><a href="jinja.html">Jinja</a> handles a number too large to convert to an integer.</li>
+<li><a href="werkzeug.html">Werkzeug</a> drops the extra space after Bearer.</li>
+<li><a href="flask.html">Flask</a> reads the port in [::1]:8080.</li>
+<li><a href="python-dotenv.html">python-dotenv</a> recovers after invalid lines with Windows line endings.</li>
+<li><a href="rich.html">Rich</a> highlights inline code inside Markdown tables.</li>
+<li><a href="markdown-it-py.html">markdown-it-py</a> restores parser rules after exceptions.</li>
+</ul>
+<h2>Other comparisons</h2>
 <ul><li><a href="comparison.html">Compare a python-slugify fix</a><p>A recorded upstream test fails on the parent commit and passes after the fix.</p></li>
 <li>Why did Blinker stop before running any tests?
 <p>With the same Python, pytest and commits, compare the <a href="blinker-control.html">missing plugin</a> with the <a href="blinker-compat.html">19 passing tests after installation</a>.</p></li>

@@ -1,0 +1,93 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+  "head": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+  "suite": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+  "directory": "tests",
+  "pattern": "test_basic.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_basic.py::test_run_from_config[None-None-[::1]:8080-::1-8080]",
+      "base": "fail:ValueError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080]": "pass",
+    "tests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080]": "pass",
+    "tests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80]": "pass",
+    "tests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80]": "pass",
+    "tests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0]": "pass",
+    "tests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080]": "pass",
+    "tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0]": "pass",
+    "tests/test_basic.py::test_run_from_config[None-None-[::1]:8080-::1-8080]": "pass"
+  },
+  "require_fix": true,
+  "pytest_k": "test_run_from_config",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

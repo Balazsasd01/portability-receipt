@@ -1,0 +1,588 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "75ff679b88320cf172c65ce172888abe3d6e9ff3",
+  "head": "92826b97b170b70fb8002d4b6e726bc8afe65cd3",
+  "suite": "92826b97b170b70fb8002d4b6e726bc8afe65cd3",
+  "directory": "tests",
+  "pattern": "test_main.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_api/test_main.py::test_add_render_rule",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_configure_with_components",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_disable",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_emptyStr",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_empty_config",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_empty_env",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_enable",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_fragments_join_merges_adjacent_text_tokens",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_get_rules",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_alert_token_map",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[ -False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[ -False-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[ -True-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[ -True-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[X-False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[X-False-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[X-True-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[X-True-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[x-False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[x-False-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[x-True-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[x-True-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_gfm_like2_tasklists_editable",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_inline_rules_do_not_slice_remaining_source[entity-named]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_inline_rules_do_not_slice_remaining_source[entity-numeric]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_inline_rules_do_not_slice_remaining_source[html_inline]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_load_presets",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_long_special_char_runs_render_correctly",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_normalize[a\\n\\rb-a\\n\\nb]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_normalize[a\\r\\nb-a\\nb]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_normalize[a\\r\\r\\nb-a\\n\\nb]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_normalize[a\\rb-a\\nb]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_normalize[a\\x00b\\r\\n\\x00-a\\ufffdb\\n\\ufffd]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_normalize[plain\\ntext-plain\\ntext]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_options_update_positional_type_error",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_override_options",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_parseInline",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_parse_inline_invalid_input_types",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_parse_invalid_input_types",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_pending_appends_do_not_materialise",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_renderInline",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_reset",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_reset_rules_on_exception",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_reset_rules_on_keyboard_interrupt",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_rule_names_generator_applies_to_all_chains[disable]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_rule_names_generator_applies_to_all_chains[enable]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_rule_names_generator_ignores_unknown_rules[disable]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_rule_names_generator_ignores_unknown_rules[enable]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_rule_names_generator_reports_unknown_rules[disable]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_rule_names_generator_reports_unknown_rules[enable]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_rule_reading_pending_each_char_renders_correctly",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_ruler_cache_after_generator_reads_rules[disable]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_ruler_cache_after_generator_reads_rules[enable]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_ruler_cache_after_invalid_rule[disable]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_ruler_cache_after_invalid_rule[enableOnly]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_ruler_cache_after_invalid_rule[enable]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_smartquotes_closer_lookup_does_not_rescan_openers",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_smartquotes_does_not_copy_text_per_quote",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_smartquotes_opener_limit[1000-openers]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_smartquotes_opener_limit[1001-openers]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_smartquotes_opener_limit[999-openers]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_smartquotes_pathological[double-openers-single-closers]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_smartquotes_pathological[quotes]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_smartquotes_pathological[single-openers-double-closers]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_smartquotes_unmatched_closers_render_correctly",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_src_char_code_follows_src",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_state_inline_pending_buffer_semantics",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_table_tokens",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_text_join_merges_adjacent_text_special_tokens",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_api/test_main.py::test_wrong_preset_name",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_api/test_main.py::test_get_rules": "pass",
+    "tests/test_api/test_main.py::test_load_presets": "pass",
+    "tests/test_api/test_main.py::test_override_options": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklists_editable": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[ -False-False]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[ -False-True]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[ -True-False]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[ -True-True]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[x-False-False]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[x-False-True]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[x-True-False]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[x-True-True]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[X-False-False]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[X-False-True]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[X-True-False]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_tasklist_xhtml[X-True-True]": "pass",
+    "tests/test_api/test_main.py::test_gfm_like2_alert_token_map": "pass",
+    "tests/test_api/test_main.py::test_enable": "pass",
+    "tests/test_api/test_main.py::test_disable": "pass",
+    "tests/test_api/test_main.py::test_ruler_cache_after_invalid_rule[enable]": "pass",
+    "tests/test_api/test_main.py::test_ruler_cache_after_invalid_rule[disable]": "pass",
+    "tests/test_api/test_main.py::test_ruler_cache_after_invalid_rule[enableOnly]": "pass",
+    "tests/test_api/test_main.py::test_ruler_cache_after_generator_reads_rules[enable]": "pass",
+    "tests/test_api/test_main.py::test_ruler_cache_after_generator_reads_rules[disable]": "pass",
+    "tests/test_api/test_main.py::test_reset": "pass",
+    "tests/test_api/test_main.py::test_reset_rules_on_exception": "pass",
+    "tests/test_api/test_main.py::test_reset_rules_on_keyboard_interrupt": "pass",
+    "tests/test_api/test_main.py::test_parseInline": "pass",
+    "tests/test_api/test_main.py::test_renderInline": "pass",
+    "tests/test_api/test_main.py::test_emptyStr": "pass",
+    "tests/test_api/test_main.py::test_empty_env": "pass",
+    "tests/test_api/test_main.py::test_table_tokens": "pass",
+    "tests/test_api/test_main.py::test_fragments_join_merges_adjacent_text_tokens": "pass",
+    "tests/test_api/test_main.py::test_text_join_merges_adjacent_text_special_tokens": "pass",
+    "tests/test_api/test_main.py::test_long_special_char_runs_render_correctly": "pass",
+    "tests/test_api/test_main.py::test_inline_rules_do_not_slice_remaining_source[entity-named]": "pass",
+    "tests/test_api/test_main.py::test_inline_rules_do_not_slice_remaining_source[entity-numeric]": "pass",
+    "tests/test_api/test_main.py::test_inline_rules_do_not_slice_remaining_source[html_inline]": "pass",
+    "tests/test_api/test_main.py::test_smartquotes_does_not_copy_text_per_quote": "pass",
+    "tests/test_api/test_main.py::test_smartquotes_unmatched_closers_render_correctly": "pass",
+    "tests/test_api/test_main.py::test_smartquotes_opener_limit[999-openers]": "pass",
+    "tests/test_api/test_main.py::test_smartquotes_opener_limit[1000-openers]": "pass",
+    "tests/test_api/test_main.py::test_smartquotes_opener_limit[1001-openers]": "pass",
+    "tests/test_api/test_main.py::test_smartquotes_closer_lookup_does_not_rescan_openers": "pass",
+    "tests/test_api/test_main.py::test_smartquotes_pathological[quotes]": "pass",
+    "tests/test_api/test_main.py::test_smartquotes_pathological[double-openers-single-closers]": "pass",
+    "tests/test_api/test_main.py::test_smartquotes_pathological[single-openers-double-closers]": "pass",
+    "tests/test_api/test_main.py::test_pending_appends_do_not_materialise": "pass",
+    "tests/test_api/test_main.py::test_state_inline_pending_buffer_semantics": "pass",
+    "tests/test_api/test_main.py::test_rule_reading_pending_each_char_renders_correctly": "pass",
+    "tests/test_api/test_main.py::test_rule_names_generator_applies_to_all_chains[enable]": "pass",
+    "tests/test_api/test_main.py::test_rule_names_generator_applies_to_all_chains[disable]": "pass",
+    "tests/test_api/test_main.py::test_rule_names_generator_reports_unknown_rules[enable]": "pass",
+    "tests/test_api/test_main.py::test_rule_names_generator_reports_unknown_rules[disable]": "pass",
+    "tests/test_api/test_main.py::test_rule_names_generator_ignores_unknown_rules[enable]": "pass",
+    "tests/test_api/test_main.py::test_rule_names_generator_ignores_unknown_rules[disable]": "pass",
+    "tests/test_api/test_main.py::test_src_char_code_follows_src": "pass",
+    "tests/test_api/test_main.py::test_options_update_positional_type_error": "pass",
+    "tests/test_api/test_main.py::test_wrong_preset_name": "pass",
+    "tests/test_api/test_main.py::test_empty_config": "pass",
+    "tests/test_api/test_main.py::test_configure_with_components": "pass",
+    "tests/test_api/test_main.py::test_add_render_rule": "pass",
+    "tests/test_api/test_main.py::test_parse_invalid_input_types": "pass",
+    "tests/test_api/test_main.py::test_parse_inline_invalid_input_types": "pass",
+    "tests/test_api/test_main.py::test_normalize[a\\r\\nb-a\\nb]": "pass",
+    "tests/test_api/test_main.py::test_normalize[a\\rb-a\\nb]": "pass",
+    "tests/test_api/test_main.py::test_normalize[a\\r\\r\\nb-a\\n\\nb]": "pass",
+    "tests/test_api/test_main.py::test_normalize[a\\n\\rb-a\\n\\nb]": "pass",
+    "tests/test_api/test_main.py::test_normalize[a\\x00b\\r\\n\\x00-a\\ufffdb\\n\\ufffd]": "pass",
+    "tests/test_api/test_main.py::test_normalize[plain\\ntext-plain\\ntext]": "pass"
+  },
+  "require_fix": true,
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

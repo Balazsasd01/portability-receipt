@@ -1,0 +1,78 @@
+[
+  {
+    "repo": "pallets/jinja",
+    "base": "20be10e566a505cc47bdec5fa6ad56d5fbdfb4ae",
+    "head": "2eb4542cbab101910d220229a8f09c94f76c19d1",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_filters.py",
+    "expected_fixed": [
+      "tests/test_filters.py::TestFilter::test_int[1e10000-0]"
+    ],
+    "expected_total": 132
+  },
+  {
+    "repo": "pallets/werkzeug",
+    "base": "795f4eaf6ef1fdc2fd1d7114c61ad384ede4322c",
+    "head": "051fd66352cf8b3f0797249858068dedaead6d39",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_http.py",
+    "expected_fixed": [
+      "tests/test_http.py::TestHTTPUtility::test_www_authenticate_header"
+    ],
+    "expected_total": 124
+  },
+  {
+    "repo": "pallets/flask",
+    "base": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+    "head": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_basic.py",
+    "pytest_k": "test_run_from_config",
+    "expected_fixed": [
+      "tests/test_basic.py::test_run_from_config[None-None-[::1]:8080-::1-8080]"
+    ],
+    "expected_total": 8
+  },
+  {
+    "repo": "theskumar/python-dotenv",
+    "base": "0b2880591780a426b0551436f47a17e7a76d954f",
+    "head": "bad5771ce54fd643538f177aab1465e4375e2039",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_parser.py",
+    "exclude_dir": "docs",
+    "expected_fixed": [
+      "tests/test_parser.py::test_parse_stream[a: b\\r\\nc=d-expected42]",
+      "tests/test_parser.py::test_parse_stream[a: b\\r\\nc=d\\r\\ne: f-expected43]"
+    ],
+    "expected_total": 58
+  },
+  {
+    "repo": "Textualize/rich",
+    "base": "19c67b9a3479841e9133bea94607c89ee931d3fc",
+    "head": "7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_markdown.py",
+    "expected_fixed": [
+      "tests/test_markdown.py::test_inline_code_in_table_cells"
+    ],
+    "expected_total": 8
+  },
+  {
+    "repo": "executablebooks/markdown-it-py",
+    "base": "75ff679b88320cf172c65ce172888abe3d6e9ff3",
+    "head": "92826b97b170b70fb8002d4b6e726bc8afe65cd3",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_main.py",
+    "expected_fixed": [
+      "tests/test_api/test_main.py::test_reset_rules_on_exception",
+      "tests/test_api/test_main.py::test_reset_rules_on_keyboard_interrupt"
+    ],
+    "expected_total": 70
+  }
+]
