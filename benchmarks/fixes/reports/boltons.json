@@ -1,0 +1,164 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "59bd0fbc60352f5fe1ca96b758f363fb67729a66",
+  "head": "1e6c79503e0926a64618b840d009aab58e176abb",
+  "suite": "1e6c79503e0926a64618b840d009aab58e176abb",
+  "directory": "tests",
+  "pattern": "test_timeutils.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_timeutils.py::test_daterange_datetime_hourly",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_daterange_infinite",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_daterange_month_step_clamps_day",
+      "base": "fail:ValueError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_daterange_wrong_direction",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_daterange_years",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_daterange_years_step",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_dt_to_timestamp_naive_tzinfo",
+      "base": "fail:TypeError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_isoparse_basic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_isoparse_fraction_overprecise",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_isoparse_fractional_seconds",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_isoparse_timezone_suffix",
+      "base": "fail:ValueError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_parse_timedelta_rejects_garbage",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_us_timezone_dst_fold",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_timeutils.py::test_us_timezone_fromutc_sets_fold",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_timeutils.py::test_daterange_years": "pass",
+    "tests/test_timeutils.py::test_daterange_years_step": "pass",
+    "tests/test_timeutils.py::test_daterange_infinite": "pass",
+    "tests/test_timeutils.py::test_daterange_with_same_start_stop": "pass",
+    "tests/test_timeutils.py::test_isoparse_basic": "pass",
+    "tests/test_timeutils.py::test_isoparse_fractional_seconds": "pass",
+    "tests/test_timeutils.py::test_isoparse_fraction_overprecise": "pass",
+    "tests/test_timeutils.py::test_isoparse_timezone_suffix": "pass",
+    "tests/test_timeutils.py::test_dt_to_timestamp_naive_tzinfo": "pass",
+    "tests/test_timeutils.py::test_parse_timedelta_rejects_garbage": "pass",
+    "tests/test_timeutils.py::test_daterange_month_step_clamps_day": "pass",
+    "tests/test_timeutils.py::test_daterange_step_does_not_advance": "pass",
+    "tests/test_timeutils.py::test_daterange_wrong_direction": "pass",
+    "tests/test_timeutils.py::test_daterange_datetime_hourly": "pass",
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone": "pass",
+    "tests/test_timeutils.py::test_us_timezone_dst_fold": "pass",
+    "tests/test_timeutils.py::test_us_timezone_fromutc_sets_fold": "pass"
+  },
+  "require_fix": true,
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

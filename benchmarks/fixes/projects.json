@@ -74,5 +74,105 @@
       "tests/test_api/test_main.py::test_reset_rules_on_keyboard_interrupt"
     ],
     "expected_total": 70
+  },
+  {
+    "repo": "tkem/cachetools",
+    "base": "f281fbf9b3d403586327ef559dba546b114bda2d",
+    "head": "ec33a65abac52f1e04a3946274b3ccbfcd819f0b",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_ttl.py",
+    "expected_fixed": [
+      "tests/test_ttl.py::TTLCacheTest::test_ttl_timer_backwards"
+    ],
+    "expected_total": 49
+  },
+  {
+    "repo": "python-semver/python-semver",
+    "base": "72aba3e5f24239a1e7e6494d4a0845c59e33559e",
+    "head": "011d37aced80bd24b6744717132b0126aa537967",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_index.py",
+    "expected_fixed": [
+      "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index10]",
+      "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index11]",
+      "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index12]",
+      "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index14]",
+      "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index15]",
+      "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index16]",
+      "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index18]"
+    ],
+    "expected_total": 60,
+    "copy_file_links": true
+  },
+  {
+    "repo": "mahmoud/boltons",
+    "base": "59bd0fbc60352f5fe1ca96b758f363fb67729a66",
+    "head": "1e6c79503e0926a64618b840d009aab58e176abb",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_timeutils.py",
+    "expected_fixed": [
+      "tests/test_timeutils.py::test_daterange_month_step_clamps_day",
+      "tests/test_timeutils.py::test_dt_to_timestamp_naive_tzinfo",
+      "tests/test_timeutils.py::test_isoparse_timezone_suffix",
+      "tests/test_timeutils.py::test_parse_timedelta_rejects_garbage"
+    ],
+    "expected_total": 17
+  },
+  {
+    "repo": "jquast/wcwidth",
+    "base": "d137ffb846aaca92615491f73d7cfda2076d9d2e",
+    "head": "f22d4652897824fc2fbabdc11181d233f8445ace",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_grapheme.py",
+    "expected_fixed": [
+      "tests/test_grapheme.py::test_wide_unicode_graphemes[\\n\\U0001f1fa\\U0001f1f8-expected10]",
+      "tests/test_grapheme.py::test_wide_unicode_graphemes[\\n\\U0001f1fa\\U0001f1f8\\U0001f1e6\\U0001f1fa-expected15]",
+      "tests/test_grapheme.py::test_wide_unicode_graphemes[\\r\\U0001f1fa\\U0001f1f8-expected12]",
+      "tests/test_grapheme.py::test_wide_unicode_graphemes[\\t\\U0001f1fa\\U0001f1f8-expected11]",
+      "tests/test_grapheme.py::test_wide_unicode_graphemes[\\u0600\\U0001f1fa\\U0001f1f8-expected16]",
+      "tests/test_grapheme.py::test_wide_unicode_graphemes[\\u0600\\U0001f1fa\\U0001f1f8\\U0001f1e6\\U0001f1fa-expected17]",
+      "tests/test_grapheme.py::test_wide_unicode_graphemes[\\x00\\U0001f1fa\\U0001f1f8-expected13]",
+      "tests/test_grapheme.py::test_wide_unicode_graphemes[\\x1b\\U0001f1fa\\U0001f1f8-expected14]"
+    ],
+    "expected_total": 24,
+    "pytest_k": "test_wide_unicode_graphemes",
+    "copy_file_links": true,
+    "pure_python_flag": "WCWIDTH_PYTHON"
+  },
+  {
+    "repo": "cpburnz/python-pathspec",
+    "base": "b3e385d8e5cfe39f19e211b3acc66a94ef9b6d13",
+    "head": "44df5ef6cab78130482d100e25c16d1d8e4bddd9",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_02_gitignore_base.py",
+    "expected_fixed": [
+      "tests/test_02_gitignore_base.py::BracketRangeTest::test_2_parse_2_invalid"
+    ],
+    "expected_total": 4,
+    "pytest_k": "BracketRangeTest"
+  },
+  {
+    "repo": "tox-dev/platformdirs",
+    "base": "47422a946bd8ac67c1bd3a63794dcbecf594b92a",
+    "head": "0b4de5f51b8ca3c8b33264eb650aed0254fd21e5",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_api.py",
+    "expected_fixed": [
+      "tests/test_api.py::test_find_does_not_match_file_with_directory_suffix[multiple-trailing-slashes-file]",
+      "tests/test_api.py::test_find_does_not_match_file_with_directory_suffix[multiple-trailing-slashes-files]",
+      "tests/test_api.py::test_find_does_not_match_file_with_directory_suffix[trailing-dot-file]",
+      "tests/test_api.py::test_find_does_not_match_file_with_directory_suffix[trailing-dot-files]",
+      "tests/test_api.py::test_find_does_not_match_file_with_directory_suffix[trailing-slash-file]",
+      "tests/test_api.py::test_find_does_not_match_file_with_directory_suffix[trailing-slash-files]"
+    ],
+    "expected_total": 6,
+    "pytest_k": "test_find_does_not_match_file_with_directory_suffix and not backslash",
+    "build_version_file": "src/platformdirs/version.py"
   }
 ]

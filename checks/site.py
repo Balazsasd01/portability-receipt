@@ -36,8 +36,8 @@ li{margin:18px 0}p{color:#b4b8c2}small{color:#999}</style>
 <p>Follow two tests through three releases. See <a href="humanize-regression.html">where they broke</a> and <a href="humanize-fix.html">where they recovered</a>. Expand the intermediate revisions to inspect each probe.</p>
 <h2>Which dependency changed the output?</h2>
 <p><a href="rich-matrix.html">Compare four Pygments versions</a> on the same Rich commit. Filter by differences to isolate the inline code test.</p>
-<h2>Six bug fixes</h2>
-<p>Select Fixed in each report to see which tests failed on the parent commit.</p>
+<h2>Twelve upstream changes</h2>
+<p>35 of 560 selected tests failed before the fixes. Select Fixed in a report to inspect those cases.</p>
 <ul>
 <li><a href="jinja.html">Jinja</a> handles a number too large to convert to an integer.</li>
 <li><a href="werkzeug.html">Werkzeug</a> drops the extra space after Bearer.</li>
@@ -45,6 +45,12 @@ li{margin:18px 0}p{color:#b4b8c2}small{color:#999}</style>
 <li><a href="python-dotenv.html">python-dotenv</a> recovers after invalid lines with Windows line endings.</li>
 <li><a href="rich.html">Rich</a> highlights inline code inside Markdown tables.</li>
 <li><a href="markdown-it-py.html">markdown-it-py</a> restores parser rules after exceptions.</li>
+<li><a href="cachetools.html">cachetools</a> / TTL ordering when the timer moves backwards</li>
+<li><a href="python-semver.html">python-semver</a> / Undefined version components in slices</li>
+<li><a href="boltons.html">boltons</a> / Month boundaries, time zones and duration parsing</li>
+<li><a href="wcwidth.html">wcwidth</a> / Flag emoji after control characters</li>
+<li><a href="python-pathspec.html">python-pathspec</a> / Nested POSIX character classes</li>
+<li><a href="platformdirs.html">platformdirs</a> / Directory suffixes in file lookups</li>
 </ul>
 <h2>What can a green test run miss?</h2>
 <p>All 31 native tests passed after a Werkzeug change. <a href="werkzeug-send-file.html">Compare the old expectations</a> to see why three failed. The change was intentional. Select <strong>Regression missed by head tests</strong> to isolate the ETag assertion that kept the same test ID.</p>

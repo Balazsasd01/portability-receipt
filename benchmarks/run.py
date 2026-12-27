@@ -27,7 +27,7 @@ def run(case, root):
                     *git,
                     "fetch",
                     "-q",
-                    "--depth=1",
+                    "--tags" if case.get("build_version_file") else "--depth=1",
                     "https://github.com/" + case["repo"] + ".git",
                     sha,
                 ],
@@ -57,7 +57,14 @@ def run(case, root):
     ]
     if "expected_fixed" in case:
         args.extend(["--require-fix", "--fail-on-skip"])
-        for key in ("pytest_k", "exclude_dir"):
+        if case.get("copy_file_links"):
+            args.append("--copy-file-links")
+        for key in (
+            "pytest_k",
+            "exclude_dir",
+            "pure_python_flag",
+            "build_version_file",
+        ):
             if key in case:
                 args.extend(["--" + key.replace("_", "-"), case[key]])
     start = time.perf_counter()
@@ -70,7 +77,14 @@ def run(case, root):
     if "expected_fixed" in case:
         actual = [r["test"] for r in data["rows"] if r["change"] == "fixed"]
         if (
-            actual != case["expected_fixed"]
+            code != 0
+            or data["verdict"] != "passed"
+            or data["base"] != case["base"]
+            or data["head"] != case["head"]
+            or data["suite"] != case["head"]
+            or data["trials"] < 2
+            or set(data["status"].values()) != {"stable"}
+            or actual != case["expected_fixed"]
             or len(data["rows"]) != case["expected_total"]
             or any(r["head"] != "pass" or r["native"] != "pass" for r in data["rows"])
         ):
@@ -90,7 +104,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
     parser.add_argument(
-        "--fixes", action="store_true", help="Check six pinned upstream fixes"
+        "--fixes", action="store_true", help="Check pinned upstream fixes"
     )
     args = parser.parse_args()
     args.work.mkdir(exist_ok=True, parents=True)

@@ -1,0 +1,420 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "f281fbf9b3d403586327ef559dba546b114bda2d",
+  "head": "ec33a65abac52f1e04a3946274b3ccbfcd819f0b",
+  "suite": "ec33a65abac52f1e04a3946274b3ccbfcd819f0b",
+  "directory": "tests",
+  "pattern": "test_ttl.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_clear",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_clear_empty",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_clear_getsizeof",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_copy",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_copy_attributes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_copy_getsizeof",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_copy_maxsize",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_deepcopy",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_deepcopy_maxsize",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_defaults",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_delete",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_negative",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_param",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_replace_grow",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_replace_same_size",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_replace_shrink",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_getsizeof_subclass",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_insert",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_iter_update",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_maxsize_infinite",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_maxsize_negative",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_maxsize_zero",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_missing",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_missing_getsizeof",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_pickle",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_pickle_maxsize",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_pop",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_popitem",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_popitem_exception_context",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_atomic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_clear",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_copy",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_datetime",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_datetime_overflow",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_deepcopy_timer",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_expire",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_expire_repr_currsize",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_iter_atomic",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_iter_expired",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_iter_modify",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_lru",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_timer",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_timed_tuple_key",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_ttl",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_ttl_datetime_stubs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_ttl_default_timer_stubs",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_ttl_timer_backwards",
+      "base": "fail:KeyError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_ttl.py::TTLCacheTest::test_update",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_ttl.py::TTLCacheTest::test_clear": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_clear_empty": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_clear_getsizeof": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_copy": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_copy_attributes": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_copy_getsizeof": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_copy_maxsize": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_deepcopy": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_deepcopy_maxsize": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_defaults": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_delete": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_getsizeof_negative": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_getsizeof_param": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_getsizeof_replace_grow": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_getsizeof_replace_same_size": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_getsizeof_replace_shrink": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_getsizeof_subclass": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_insert": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_iter_update": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_maxsize_infinite": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_maxsize_negative": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_maxsize_zero": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_missing": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_missing_getsizeof": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_pickle": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_pickle_maxsize": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_pop": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_popitem": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_popitem_exception_context": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_atomic": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_clear": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_copy": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_datetime": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_datetime_overflow": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_deepcopy_timer": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_expire": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_expire_repr_currsize": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_iter_atomic": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_iter_expired": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_iter_modify": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_lru": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_timer": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_timed_tuple_key": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_ttl": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_ttl_datetime_stubs": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_ttl_default_timer_stubs": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_ttl_timer_backwards": "pass",
+    "tests/test_ttl.py::TTLCacheTest::test_update": "pass"
+  },
+  "require_fix": true,
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

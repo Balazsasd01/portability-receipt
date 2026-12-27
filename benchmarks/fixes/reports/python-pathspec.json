@@ -1,0 +1,61 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "b3e385d8e5cfe39f19e211b3acc66a94ef9b6d13",
+  "head": "44df5ef6cab78130482d100e25c16d1d8e4bddd9",
+  "suite": "44df5ef6cab78130482d100e25c16d1d8e4bddd9",
+  "directory": "tests",
+  "pattern": "test_02_gitignore_base.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_02_gitignore_base.py::BracketRangeTest::test_1_reverse_1_match",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_02_gitignore_base.py::BracketRangeTest::test_1_reverse_2_no_match",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_02_gitignore_base.py::BracketRangeTest::test_2_parse_1_valid",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_02_gitignore_base.py::BracketRangeTest::test_2_parse_2_invalid",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    }
+  ],
+  "native_tests": {
+    "tests/test_02_gitignore_base.py::BracketRangeTest::test_1_reverse_1_match": "pass",
+    "tests/test_02_gitignore_base.py::BracketRangeTest::test_1_reverse_2_no_match": "pass",
+    "tests/test_02_gitignore_base.py::BracketRangeTest::test_2_parse_1_valid": "pass",
+    "tests/test_02_gitignore_base.py::BracketRangeTest::test_2_parse_2_invalid": "pass"
+  },
+  "require_fix": true,
+  "pytest_k": "BracketRangeTest",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

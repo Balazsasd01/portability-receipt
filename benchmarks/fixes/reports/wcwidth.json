@@ -1,0 +1,223 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "d137ffb846aaca92615491f73d7cfda2076d9d2e",
+  "head": "f22d4652897824fc2fbabdc11181d233f8445ace",
+  "suite": "f22d4652897824fc2fbabdc11181d233f8445ace",
+  "directory": "tests",
+  "pattern": "test_grapheme.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\U0001f1fa\\U0001f1f8-expected4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\U0001f1fa\\U0001f1f8\\U0001f1e6-expected6]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\U0001f1fa\\U0001f1f8\\U0001f1e6\\U0001f1fa-expected8]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\U0001f44b\\U0001f3fb-expected20]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\U0001f468\\u200d\\U0001f469\\u200d\\U0001f467-expected18]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\n\\U0001f1fa\\U0001f1f8-expected10]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\n\\U0001f1fa\\U0001f1f8\\U0001f1e6\\U0001f1fa-expected15]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\r\\U0001f1fa\\U0001f1f8-expected12]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\t\\U0001f1fa\\U0001f1f8-expected11]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\u0600\\U0001f1fa\\U0001f1f8-expected16]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\u0600\\U0001f1fa\\U0001f1f8\\U0001f1e6\\U0001f1fa-expected17]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\u1100\\u1161-expected0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\u2764\\ufe0f-expected22]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\uac00\\u11a8-expected2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\x00\\U0001f1fa\\U0001f1f8-expected13]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[\\x1b\\U0001f1fa\\U0001f1f8-expected14]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\U0001f1fa\\U0001f1f8\\U0001f1e6\\U0001f1faok-expected9]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\U0001f1fa\\U0001f1f8\\U0001f1e6ok-expected7]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\U0001f1fa\\U0001f1f8ok-expected5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\U0001f44b\\U0001f3fbok-expected21]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\U0001f468\\u200d\\U0001f469\\u200d\\U0001f467ok-expected19]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\u1100\\u1161ok-expected1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\u2764\\ufe0fok-expected23]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\uac00\\u11a8ok-expected3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\u1100\\u1161-expected0]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\u1100\\u1161ok-expected1]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\uac00\\u11a8-expected2]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\uac00\\u11a8ok-expected3]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\U0001f1fa\\U0001f1f8-expected4]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\U0001f1fa\\U0001f1f8ok-expected5]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\U0001f1fa\\U0001f1f8\\U0001f1e6-expected6]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\U0001f1fa\\U0001f1f8\\U0001f1e6ok-expected7]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\U0001f1fa\\U0001f1f8\\U0001f1e6\\U0001f1fa-expected8]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\U0001f1fa\\U0001f1f8\\U0001f1e6\\U0001f1faok-expected9]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\n\\U0001f1fa\\U0001f1f8-expected10]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\t\\U0001f1fa\\U0001f1f8-expected11]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\r\\U0001f1fa\\U0001f1f8-expected12]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\x00\\U0001f1fa\\U0001f1f8-expected13]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\x1b\\U0001f1fa\\U0001f1f8-expected14]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\n\\U0001f1fa\\U0001f1f8\\U0001f1e6\\U0001f1fa-expected15]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\u0600\\U0001f1fa\\U0001f1f8-expected16]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\u0600\\U0001f1fa\\U0001f1f8\\U0001f1e6\\U0001f1fa-expected17]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\U0001f468\\u200d\\U0001f469\\u200d\\U0001f467-expected18]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\U0001f468\\u200d\\U0001f469\\u200d\\U0001f467ok-expected19]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\U0001f44b\\U0001f3fb-expected20]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\U0001f44b\\U0001f3fbok-expected21]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[\\u2764\\ufe0f-expected22]": "pass",
+    "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\u2764\\ufe0fok-expected23]": "pass"
+  },
+  "pure_python_flag": "WCWIDTH_PYTHON",
+  "copy_file_links": true,
+  "require_fix": true,
+  "pytest_k": "test_wide_unicode_graphemes",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

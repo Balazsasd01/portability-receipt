@@ -1,0 +1,509 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "72aba3e5f24239a1e7e6494d4a0845c59e33559e",
+  "head": "011d37aced80bd24b6744717132b0126aa537967",
+  "suite": "011d37aced80bd24b6744717132b0126aa537967",
+  "directory": "tests",
+  "pattern": "test_index.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_index.py::test_invalid_version_index_type[1.0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_invalid_version_index_type[1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_invalid_version_index_type[None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_accepts_index_protocol",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.0.2-1-0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-0-1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-1-2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-2-3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0+build.0-0-1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0+build.0-1-2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0+build.0-2-3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0+build.0-3-rc.0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0+build.0-4-build.0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0-0-1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0-1-2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0-2-3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0-3-rc.0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.0-rc.0+build.0-slice_object17-expected17]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object0-expected0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object1-expected1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object10-expected10]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object13-expected13]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object14-expected14]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object15-expected15]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object16-expected16]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object2-expected2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object3-expected3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object4-expected4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0-slice_object12-expected12]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0-slice_object5-expected5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0-slice_object6-expected6]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0-slice_object7-expected7]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-slice_object11-expected11]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-slice_object8-expected8]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-slice_object9-expected9]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index10]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index11]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index12]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index13]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index14]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index15]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index19]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-5]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-6]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index16]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index17]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index18]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index7]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index9]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error_when_negative_index[1.2.3--1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error_when_negative_index[1.2.3--2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error_when_negative_index[1.2.3-index2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error_when_negative_index[1.2.3-index3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_index.py::test_version_info_should_throw_index_error_when_negative_index[1.2.3-index4]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0+build.0-0-1]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0+build.0-1-2]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0+build.0-2-3]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0+build.0-3-rc.0]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0+build.0-4-build.0]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0-0-1]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0-1-2]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0-2-3]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-rc.0-3-rc.0]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-0-1]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-1-2]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.2.3-2-3]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_index[1.0.2-1-0]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object0-expected0]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object1-expected1]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object2-expected2]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object3-expected3]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object4-expected4]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0-slice_object5-expected5]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0-slice_object6-expected6]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0-slice_object7-expected7]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-slice_object8-expected8]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-slice_object9-expected9]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object10-expected10]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-slice_object11-expected11]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0-slice_object12-expected12]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object13-expected13]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object14-expected14]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object15-expected15]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.3-rc.0+build.0-slice_object16-expected16]": "pass",
+    "tests/test_index.py::test_version_info_should_be_accessed_with_slice_object[1.2.0-rc.0+build.0-slice_object17-expected17]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-3]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index1]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-4]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index3]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-5]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index5]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-5]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index7]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-6]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index9]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index10]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index11]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index12]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index13]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index14]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index15]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index16]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index17]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index18]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-index19]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error_when_negative_index[1.2.3--1]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error_when_negative_index[1.2.3--2]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error_when_negative_index[1.2.3-index2]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error_when_negative_index[1.2.3-index3]": "pass",
+    "tests/test_index.py::test_version_info_should_throw_index_error_when_negative_index[1.2.3-index4]": "pass",
+    "tests/test_index.py::test_version_accepts_index_protocol": "pass",
+    "tests/test_index.py::test_invalid_version_index_type[None]": "pass",
+    "tests/test_index.py::test_invalid_version_index_type[1]": "pass",
+    "tests/test_index.py::test_invalid_version_index_type[1.0]": "pass"
+  },
+  "copy_file_links": true,
+  "require_fix": true,
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}
