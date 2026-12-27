@@ -1,12 +1,12 @@
 # Portability Receipt
 
-[PyPI 0.7.0](https://pypi.org/project/portability-receipt/0.7.0/) | [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) | [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) | [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.7.0)
+[PyPI 0.8.0](https://pypi.org/project/portability-receipt/0.8.0/) | [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) | [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) | [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.8.0)
 
 Run the same command under small environment changes, inspect a failing Python frame, then test a proposed fix in a disposable copy. The original checkout stays untouched by the harness. Python 3.10+ and Git are required. The core runner has no third-party runtime dependencies.
 
 [Open the live demo](https://balazsasd01.github.io/portability-receipt/) or [add the GitHub Action](docs/action.md).
 
-[What's new in 0.7.0](docs/release-0.7.md) | [Reproduce the two Humanize fixes](benchmarks/diagnostics/README.md#humanize)
+[What's new in 0.8.0](docs/release-0.8.md) | [Reproduce the two Humanize fixes](benchmarks/diagnostics/README.md#humanize)
 
 [0.4.0 release notes](docs/release-0.4.md) include [upstream validation on twelve projects](benchmarks/README.md).
 
@@ -16,7 +16,9 @@ Run `receipt-project impact --base HEAD~1 --ref HEAD` to see import chains in bo
 
 ## Did the change fix the bug?
 
-Add `--require-fix` when you expect a test to fail on the older code and pass on the newer code. If all selected tests already passed before the change, the guard requests review (exit 4). [Run six real examples](benchmarks/fixes/README.md) or inspect the [Flask IPv6 report](https://balazsasd01.github.io/portability-receipt/flask.html).
+[See eight wcwidth cases](https://balazsasd01.github.io/portability-receipt/wcwidth.html) where control characters affected how flag emoji were split. Across twelve pinned projects, 35 of 560 selected tests failed on the parent commit and passed after the fix. The other 525 passed on both revisions.
+
+Add `--require-fix` when you expect a test to fail on the older code and pass on the newer code. If all selected tests already passed before the change, the guard requests review (exit 4). [Run twelve real examples](benchmarks/fixes/README.md) or inspect the [Flask IPv6 report](https://balazsasd01.github.io/portability-receipt/flask.html).
 
 ## Can this environment replay a run?
 
@@ -45,7 +47,7 @@ receipt-guard --base HEAD~1 --unittest tests --pattern test_cli.py --timeout 120
 
 Use a trusted checkout with both revisions available. [Reproduce a python-slugify fix](docs/0.3/fixed-tests.md) or inspect the [recorded outcomes](docs/0.3/slugify.json).
 
-### Reviewing a change to an existing contract (main after 0.7.0)
+### Reviewing a change to an existing contract
 
 [Werkzeug changed how send_file works](https://github.com/pallets/werkzeug/commit/d441b0c73b4baad5a07e9d1c564beaf54e2a2753). All 31 tests in its updated module passed. Three of the 32 earlier tests failed on the new implementation. [Open the comparison](https://balazsasd01.github.io/portability-receipt/werkzeug-send-file.html) and choose **Regression missed by head tests**. The ETag test kept its name and changed its expectation. The other two failing IDs no longer appear in the new run.
 
@@ -131,7 +133,7 @@ The optional Ollama command sends only the bounded diagnostic brief to localhost
 
 The MCP server exposes summary, inspect_probe(profile) and regression_summary. They read only the configured report. Treat diagnostic text as untrusted data. A short brief reduces context size by omitting logs and code.
 
-#### Query saved test results (main branch, after 0.7.0)
+#### Query saved test results
 
 Install from a checkout with `python -m pip install ".[mcp]"`. For the CLI alone, install `.` without extras.
 

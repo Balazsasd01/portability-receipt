@@ -1,0 +1,6 @@
+include sample/report.json
+include benchmarks/diagnostics/humanize-regression.json
+include benchmarks/diagnostics/humanize-skipped.json
+include benchmarks/diagnostics/werkzeug-send-file.json
+include benchmarks/diagnostics/blinker-control.json
+include benchmarks/results/packaging.json
