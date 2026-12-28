@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revision Lens | Test comparisons</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{color-scheme:dark;--bg:#101113;--panel:#17181b;--line:#303136;--text:#f4f4f5;--muted:#a6a8b1;--orange:#ff915d;--green:#73deb2;--hover:#212328}
+:root.light{color-scheme:light;--bg:#fafafa;--panel:white;--line:#dcdde1;--text:#17181b;--muted:#565963;--orange:#ad4006;--green:#076e4a;--hover:#f1f2f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+main,nav,footer{width:min(1160px,91%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+nav,nav b,.intro,.tools,.metrics,footer,.story{display:flex;align-items:center}
+nav{height:70px;gap:25px;font-size:14px}
+nav b{margin-right:auto;gap:10px;font-size:19px;letter-spacing:-.7px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button{cursor:pointer;display:grid;place-items:center;padding:8px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+a:hover,button:hover{color:var(--orange)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.intro,footer,.tools,.story{justify-content:space-between;gap:18px}
+.intro{padding:48px 0 38px}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(34px,4vw,48px);letter-spacing:-.055em;line-height:1.15;margin-bottom:12px}
+p,small,footer,nav a,code,.head,.metrics span,#count{color:var(--muted)}
+.metrics{gap:26px}
+.metrics span{display:grid;font-size:13px;border-left:1px solid var(--line);padding-left:24px}
+.metrics b{color:var(--text);font-size:30px;font-weight:600;line-height:1.3;letter-spacing:-1px}
+.metrics span:last-child b,strong{color:var(--green)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px}
+h2{font-size:20px;letter-spacing:-.6px}
+.tools,aside>h2{height:44px;margin-bottom:16px;line-height:44px}
+label{position:relative;width:min(50%,270px);line-height:1.5}
+label svg{position:absolute;top:11px;left:12px;color:var(--muted)}
+input{padding-left:38px;width:100%;font-size:14px}
+input::placeholder{color:var(--muted)}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:13px}
+.head,li a{display:grid;align-items:center;gap:16px;grid-template-columns:1fr 85px 56px 56px 12px;padding:14px 20px;font-variant-numeric:tabular-nums}
+.head{font-size:13px;padding-block:12px}
+.head span:nth-child(n+3),li span:nth-child(3),strong{text-align:right}
+ul{list-style:none;padding:0}
+li a,.story{border-top:1px solid var(--line)}
+li a:hover,.story:hover,button:hover{background:var(--hover)}
+li:last-child a:hover,.story:last-child:hover{border-radius:0 0 13px 13px}
+small{display:block;font-size:13px;margin-top:3px}
+code,.tag{font:13px ui-monospace,Consolas,monospace}
+i{width:8px;height:8px;border:solid var(--muted);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);flex:none}
+li a:hover i,.story:hover i{border-color:var(--orange)}
+#empty{padding:25px;border-top:1px solid var(--line)}
+#count{display:block;margin-top:12px;font-size:13px}
+.feature{padding:22px}
+.tag{color:var(--orange);text-transform:uppercase;letter-spacing:1px;font-size:11px}
+h3{font-size:22px;letter-spacing:-.7px;margin:10px 0 6px}
+aside p,.story,footer{font-size:14px}
+.trace{display:flex;align-items:center;gap:12px;position:relative;padding:12px 0;font-size:14px}
+.trace:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green)}
+.trace.bad:before{background:#ff786f}
+.bad:after{content:"";position:absolute;left:4px;width:1px;height:28px;top:32px;background:var(--line)}
+.bad{margin-top:12px}
+.trace code{margin-left:auto}
+.trace:hover code{color:var(--orange);text-decoration:underline}
+aside h2:not(:first-child){margin:24px 0 6px}
+.story{padding:15px 19px}
+.story:first-child{border:0;border-radius:13px 13px 0 0}
+.story b,li b{font-weight:600}
+footer{padding:24px 0;margin-top:42px;border-top:1px solid var(--line)}
+footer a{color:var(--text)}
+@media(max-width:980px){.layout{grid-template-columns:1fr;gap:22px}.intro{align-items:flex-start;flex-direction:column;padding:32px 0}.metrics span:first-child{padding:0;border:0}}
+@media(max-width:620px){
+nav{height:60px;gap:14px}nav b{font-size:16px;gap:5px}nav b img{width:27px;height:27px}nav a:first-of-type{display:none}
+.metrics{gap:16px}.metrics span{padding-left:16px}.metrics b{font-size:25px}
+.head,li a{grid-template-columns:minmax(0,1fr) 40px 40px 9px;gap:9px;padding:12px}
+.head span:nth-child(2),li code{display:none}
+.tools,footer{flex-direction:column;align-items:stretch;height:auto;gap:8px}label{width:100%}input{font-size:16px}
+small{overflow-wrap:anywhere}li b{font-size:14px}.intro{padding-bottom:18px}
+}
+</style>
+</head>
+<body>
+<header><nav><b><img src="logo.png" width="34" height="34" alt="">Revision Lens</b>
+<a href="https://github.com/Balazsasd01/portability-receipt/tree/main/benchmarks/fixes">Reproduce tests</a>
+<a href="https://github.com/Balazsasd01/portability-receipt">GitHub &#8599;</a>
+<button id="theme" aria-label="Light mode" aria-pressed="false" title="Toggle light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>
+<main>
+<div class="intro">
+<div><h1>Test comparisons</h1><p>Compare recorded Python test results before and after each fix.</p></div>
+<div class="metrics"><span><b>{{projects}}</b>Projects</span><span><b>{{total}}</b>Tests</span><span><b>{{fixed}}</b>Fixed tests</span></div>
+</div>
+<div class="layout">
+<section>
+<div class="tools"><h2>Project reports</h2>
+<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Search projects, fixes or commits" placeholder="Search projects or fixes" autocomplete="off"></label>
+</div>
+<div class="box">
+<div class="head"><span>Project</span><span>Commit</span><span>Tests</span><span>Fixed</span></div>
+<ul id="reports">{{rows}}</ul>
+<p hidden id="empty">No matching reports. Try a project name or commit.</p>
+</div>
+<output id="count" aria-live="polite"></output>
+</section>
+<aside>
+<h2>Commit history</h2>
+<div class="box feature">
+<span class="tag">Humanize</span>
+<h3>When did it break?</h3>
+<p>Follow two file size tests through three releases. Open a commit to inspect the bisect results.</p>
+<a class="trace bad" href="humanize-regression.html">First failure <code>{{bad}}</code><i></i></a>
+<a class="trace" href="humanize-fix.html">First fix <code>{{good}}</code><i></i></a>
+</div>
+<h2>More investigations</h2>
+<div class="box">
+<a class="story" href="rich-matrix.html"><span><b>Rich dependency matrix</b><small>Compare four Pygments versions</small></span><i></i></a>
+<a class="story" href="werkzeug-send-file.html"><span><b>Werkzeug test changes</b><small>Why 31 passing tests missed a change</small></span><i></i></a>
+<a class="story" href="comparison.html"><span><b>python-slugify</b><small>Check how delimiters affect length</small></span><i></i></a>
+<a class="story" href="environment/"><span><b>Environment checks</b><small>Working directories and encoding</small></span><i></i></a>
+</div>
+<h2>Test setup</h2>
+<div class="box">
+<a class="story" href="blinker-control.html">Blinker without its plugin<i></i></a>
+<a class="story" href="blinker-compat.html">Blinker with all 19 tests passing<i></i></a>
+<a class="story" href="humanize.html">Missing Humanize version file<i></i></a>
+<a class="story" href="humanize-compat.html">After building version files<i></i></a>
+<a class="story" href="humanize-skipped.html">24 skipped translation tests<i></i></a>
+<a class="story" href="humanize-complete.html">All 631 Humanize tests passing<i></i></a>
+</div>
+</aside>
+</div>
+</main>
+<footer><span>Recorded test results. Search and export run locally in your browser.</span><a href="https://pypi.org/project/portability-receipt/">Portability Receipt on PyPI &#8599;</a></footer>
+<script>
+const input=document.querySelector('#query');
+const rows=Array.from(document.querySelectorAll('#reports li'));
+function filter(){
+ const q=input.value.trim().toLowerCase();
+ let n=0;
+ for(const row of rows){
+   row.hidden=!row.textContent.toLowerCase().includes(q);
+   if(!row.hidden)n++;
+ }
+ document.querySelector('#empty').hidden=n!==0;
+ document.querySelector('#count').textContent=n+' of '+rows.length+' projects';
+}
+input.addEventListener('input',filter);
+window.addEventListener('pageshow',filter);
+const theme=document.querySelector('#theme');
+theme.onclick=()=>theme.setAttribute('aria-pressed',String(document.documentElement.classList.toggle('light')));
+</script>
+</body></html>
