@@ -6,7 +6,7 @@ Install `python -m pip install "portability-receipt[clock]==0.10.0"`. Add `--pyt
 
 ## Arrow
 
-[The partial run](https://balazsasd01.github.io/portability-receipt/arrow.html) failed the 99% coverage requirement. [The full Windows run](https://balazsasd01.github.io/portability-receipt/arrow-full.html) preserves that threshold. Starting in February exposes two month-length failures in the parent revision. Both pass after the change. Arrow skips its negative timestamp test on Windows. The guard still asks for review because upstream removed test_month_plus_4_days. The [Linux check](https://github.com/Balazsasd01/portability-receipt/blob/v0.10.0/.github/workflows/arrow.yml) requires all 1857 cases to pass on the newer revision and checks the removal explicitly.
+[The partial run](https://balazsasd01.github.io/portability-receipt/arrow.html) failed the 99% coverage requirement. [The full Windows run](https://balazsasd01.github.io/portability-receipt/arrow-full.html) preserves that threshold. Starting in February exposes two month-length failures in the parent revision. Both pass after the change. Arrow skips its negative timestamp test on Windows. The guard still asks for review because upstream removed test_month_plus_4_days. The [Linux check](https://github.com/Balazsasd01/portability-receipt/blob/v0.10.0/.github/workflows/arrow.yml) requires all 1859 cases (including two localtime cases specific to the Linux runner) to pass on the newer revision and checks the removal explicitly.
 
 ## Selected upstream fixes
 
