@@ -26,9 +26,9 @@ with sync_playwright() as pw:
         page.fill("#query", "")
         assert rows.count() == 12
         page.click("#theme")
-        assert page.locator("html.light").count() == 1
+        assert page.locator("html.dark").count() == 0
         page.click("#theme")
-        assert not page.locator("html.light").count()
+        assert page.locator("html.dark").count() == 1
         links = {a.get_attribute("href") for a in page.locator("main a").all()}
         assert len(links) == 24
         for link in links:

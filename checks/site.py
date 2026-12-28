@@ -6,12 +6,19 @@ from pathlib import Path
 
 from portability_receipt.frozen import publish
 from portability_receipt.project import render_matrix
-from portability_receipt.reports import save
+from portability_receipt.reports import render_dashboard
 
 out = Path("site")
 out.mkdir(exist_ok=True)
-for path in sorted(Path("sample/history").glob("*.json")):
-    save(json.loads(path.read_bytes()), out / "environment")
+environment = out / "environment"
+environment.mkdir(exist_ok=True)
+history = [
+    json.loads(path.read_bytes())
+    for path in sorted(Path("sample/history").glob("*.json"), reverse=True)
+]
+for filename in ("report.json", "brief.txt", "candidate.patch"):
+    (environment / filename).write_bytes((Path("sample") / filename).read_bytes())
+(environment / "index.html").write_text(render_dashboard(history), encoding="utf8")
 for source in [
     *Path("benchmarks/diagnostics").glob("*.json"),
     *Path("benchmarks/fixes/reports").glob("*.json"),
@@ -53,7 +60,37 @@ for item in json.loads(Path("benchmarks/fixes/projects.json").read_bytes()):
     <span><b>{escape(name)}</b><small>{escape(titles[name])}</small></span>
     <code>{escape(result["head"][:7])}</code><span>{count}</span>
     <strong>+{changes}</strong><i aria-hidden="true"></i></a></li>""")
+# Only the hosted gallery has a directory to navigate back to.
+for path in [*out.glob("*.html"), out / "environment/index.html"]:
+    if path == out / "index.html":
+        continue
+    home = "../index.html" if path.parent != out else "index.html"
+    html = path.read_text(encoding="utf8").replace(
+        "<!--HOME-->", f'<a class="back" href="{home}">&larr; All reports</a>', 1
+    )
+    project = path.stem
+    if project not in titles:
+        project = {
+            "rich-matrix": "Rich",
+            "comparison": "python-slugify",
+            "index": "Environment",
+        }.get(project, project.split("-")[0].capitalize())
+    html = html.replace(
+        "<!--PROJECT-->",
+        '<span class="project">' + escape(project) + "</span>",
+        1,
+    )
+    html = html.replace(
+        "<title>Revision Lens | ",
+        "<title>" + escape(project) + " | Revision Lens | ",
+        1,
+    )
+    path.write_text(html, encoding="utf8")
+
+assets = Path("src/portability_receipt")
 page = Path("checks/index.html").read_text(encoding="utf8")
+page = page.replace("/*DESIGN*/", (assets / "design.css").read_text(encoding="utf8"))
+page = page.replace("/*THEME*/", (assets / "theme.js").read_text(encoding="utf8"))
 for key, value in {
     "rows": "".join(rows),
     "projects": len(rows),
