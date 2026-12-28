@@ -44,8 +44,14 @@ def offline_template(name):
     root = Path(__file__).parent
     template = (root / name).read_text(encoding="utf8")
     logo = base64.b64encode((root / "logo.png").read_bytes()).decode("ascii")
-    css = (root / "lens.css").read_text(encoding="utf8")
-    script = (root / "lens.js").read_text(encoding="utf8")
+    css = (root / "design.css").read_text(encoding="utf8") + (
+        root / "lens.css"
+    ).read_text(encoding="utf8")
+    script = (
+        (root / "lens.js").read_text(encoding="utf8")
+        + "\n"
+        + (root / "theme.js").read_text(encoding="utf8")
+    )
     return (
         template.replace("LOGO_DATA", logo)
         .replace("</style>", css + "</style>")
@@ -85,11 +91,14 @@ def save(report, out):
                 history.append(prev)
         except (ValueError, AttributeError):
             continue
+    (out / "index.html").write_text(render_dashboard(history), encoding="utf8")
+
+
+def render_dashboard(history):
+    """Render existing runs without recording another run."""
     template = offline_template("dashboard.html")
     payload = json.dumps(history, ensure_ascii=True).replace("<", r"\u003c")
-    (out / "index.html").write_text(
-        template.replace("/*HISTORY*/", payload), encoding="utf8"
-    )
+    return template.replace("/*HISTORY*/", payload)
 
 
 def read(path):

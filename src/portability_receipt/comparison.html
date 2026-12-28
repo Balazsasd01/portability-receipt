@@ -3,12 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Revision Lens | Test comparison</title>
 <style>
-:root{color-scheme:light;--bg:#f8f9fa;--ink:#17232a;--sub:#52646f;--line:#d6dfe3;--accent:#066955;--bad:#b43221;--warn:#895005;--surface:white}
-:root.dark{color-scheme:dark;--bg:#11161a;--ink:#f1f5f7;--sub:#aabdc8;--line:#35434d;--accent:#61deba;--bad:#ff9382;--warn:#ffd080;--surface:#182127}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui;margin:auto;max-width:1180px;padding:0 4vw 50px}
-header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header{padding:24px 0;border-bottom:1px solid var(--line)}
-strong{letter-spacing:-.4px}header strong{margin-right:auto;font-size:17px}
+nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 code,.mono,small{font:13px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 button,input,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px 12px;max-width:100%;box-sizing:border-box}
 button,select{cursor:pointer}button:hover,:focus-visible{outline:2px solid var(--accent)}
@@ -31,10 +26,15 @@ table,tbody,tr,td{display:block}tr{padding:12px;border-bottom:1px solid var(--li
 td{padding:4px 0;border:0}td:not(:first-child){display:flex;justify-content:space-between;gap:8px}
 td:not(:first-child):before{content:attr(data-label);color:var(--sub)}input{flex-basis:100%}}
 </style>
-<a class="skip" href="#main">Skip to results</a><header><strong><img width="32" height="32" alt="" src="data:image/png;base64,LOGO_DATA">Revision Lens</strong><button id="theme">Light mode</button><button id="export">Export JSON</button></header>
-<main id="main"><section>
+<a class="skip" href="#main">Skip to results</a><header><div class="mast">
+<span class="brand"><img alt="" src="data:image/png;base64,LOGO_DATA">Revision Lens</span><!--HOME-->
+<button id="theme" aria-label="Switch theme"></button>
+<button id="export">Export JSON</button>
+</div></header>
+<main id="main"><section class="summary"><div class="overview"><div><!--PROJECT-->
 <small id="range"></small><h1 id="title"></h1>
-<p id="info"></p><div id="strip" aria-hidden="true"></div><div id="stats"></div>
+<p id="info"></p></div><div class="metrics"></div></div>
+<div id="strip" aria-hidden="true"></div><div id="stats"></div>
 <div id="diagnostics" hidden></div>
 <p id="searchResult"></p>
 <details id="signals" hidden open><summary>Test changes to review</summary><ul></ul></details>
@@ -58,7 +58,7 @@ const colors={pass:'good',fixed:'good',regression:'bad',fail:'bad',uncertain:'wa
 const titles={passed:'Comparison passed',review:'Review the head tests',regression:'Regression detected',inconclusive:'Comparison inconclusive'};
 byId('title').textContent=titles[data.verdict];
 byId('range').textContent='Base '+data.base.slice(0,10)+' to head '+data.head.slice(0,10);
-byId('info').textContent='Both revisions ran '+data.directory+' from '+data.suite.slice(0,10)+'. Native results use the head revision’s own tests.';
+byId('info').textContent='Both revisions used the tests from '+data.suite.slice(0,10)+'. Native results use the head revision’s own tests.';
 byId('trials').textContent=(data.runner||'unittest')+', '+data.trials+' trials per comparison';
 byId('details').textContent=['base','head','suite','directory','pattern'].map(key=>key+'  '+data[key]).join('\n')+'\n'+JSON.stringify(data.status,null,2);
 if(data.bisect){
@@ -131,6 +131,9 @@ if(omitted){
  if(data.fail_on_skip && data.verdict==='review')byId('title').textContent='Review skipped tests';
 }
 if(data.gettext)byId('details').textContent+='\nGettext catalogs per commit\n'+JSON.stringify(data.gettext.catalogs,null,2);
+if(data.rows.length)metrics(['Test IDs',data.rows.length],['Passed on head',data.rows.filter(row=>row.head==='pass').length,'positive'],
+ ['Regressions',data.rows.filter(row=>row.change==='regression').length,'negative']);
+else document.querySelector('.metrics').remove();
 const stats=byId('stats');
 for(const label of ['regression','fixed','uncertain','new','unchanged']){
  const n=data.rows.filter(row=>row.change===label).length;
@@ -217,7 +220,6 @@ function showPage(start){
  byId('empty').hidden=rows.children.length>0||!data.rows.length;
 }
 byId('filter').onchange=byId('query').oninput=render;
-byId('theme').onclick=()=>{byId('theme').textContent=document.documentElement.classList.toggle('dark')?'Light mode':'Dark mode'};
 byId('export').onclick=()=>{
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));

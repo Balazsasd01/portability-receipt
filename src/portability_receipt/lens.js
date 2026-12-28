@@ -89,3 +89,16 @@ for(const button of document.querySelectorAll('#export, #json, #patch')){
   icon.innerHTML='<path d="M10 2.5V12m-4-4 4 4 4-4M3 12.5V15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';
   button.prepend(icon);
 }
+
+function metrics(...items) {
+  const box = document.querySelector('.metrics');
+  box.replaceChildren();
+  for (const [label, count, tone] of items) {
+    const item = document.createElement('span');
+    const number = document.createElement('b');
+    number.textContent = count;
+    if (tone && count) item.className = tone;
+    item.append(number, label);
+    box.append(item);
+  }
+}
