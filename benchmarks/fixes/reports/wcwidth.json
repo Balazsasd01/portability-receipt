@@ -210,6 +210,9 @@
     "tests/test_grapheme.py::test_wide_unicode_graphemes[ok\\u2764\\ufe0fok-expected23]": "pass"
   },
   "pure_python_flag": "WCWIDTH_PYTHON",
+  "pytest_plugins": [
+    "pytest_cov.plugin"
+  ],
   "copy_file_links": true,
   "require_fix": true,
   "pytest_k": "test_wide_unicode_graphemes",

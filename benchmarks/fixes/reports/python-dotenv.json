@@ -481,6 +481,7 @@
     "tests/test_parser.py::test_parse_stream[\\ufeffa=b-expected56]": "pass",
     "tests/test_parser.py::test_parse_stream[\\ufeffa=b\\nc=d-expected57]": "pass"
   },
+  "pytest_plugins": [],
   "require_fix": true,
   "exclude_dir": "docs",
   "fail_on_skip": true,

@@ -9,7 +9,8 @@
     "expected_fixed": [
       "tests/test_filters.py::TestFilter::test_int[1e10000-0]"
     ],
-    "expected_total": 132
+    "expected_total": 132,
+    "pytest_plugins": []
   },
   {
     "repo": "pallets/werkzeug",
@@ -21,7 +22,8 @@
     "expected_fixed": [
       "tests/test_http.py::TestHTTPUtility::test_www_authenticate_header"
     ],
-    "expected_total": 124
+    "expected_total": 124,
+    "pytest_plugins": []
   },
   {
     "repo": "pallets/flask",
@@ -34,7 +36,8 @@
     "expected_fixed": [
       "tests/test_basic.py::test_run_from_config[None-None-[::1]:8080-::1-8080]"
     ],
-    "expected_total": 8
+    "expected_total": 8,
+    "pytest_plugins": []
   },
   {
     "repo": "theskumar/python-dotenv",
@@ -48,7 +51,8 @@
       "tests/test_parser.py::test_parse_stream[a: b\\r\\nc=d-expected42]",
       "tests/test_parser.py::test_parse_stream[a: b\\r\\nc=d\\r\\ne: f-expected43]"
     ],
-    "expected_total": 58
+    "expected_total": 58,
+    "pytest_plugins": []
   },
   {
     "repo": "Textualize/rich",
@@ -60,7 +64,8 @@
     "expected_fixed": [
       "tests/test_markdown.py::test_inline_code_in_table_cells"
     ],
-    "expected_total": 8
+    "expected_total": 8,
+    "pytest_plugins": []
   },
   {
     "repo": "executablebooks/markdown-it-py",
@@ -73,7 +78,11 @@
       "tests/test_api/test_main.py::test_reset_rules_on_exception",
       "tests/test_api/test_main.py::test_reset_rules_on_keyboard_interrupt"
     ],
-    "expected_total": 70
+    "expected_total": 70,
+    "pytest_plugins": [
+      "pytest_datadir.plugin",
+      "pytest_regressions.plugin"
+    ]
   },
   {
     "repo": "tkem/cachetools",
@@ -85,7 +94,8 @@
     "expected_fixed": [
       "tests/test_ttl.py::TTLCacheTest::test_ttl_timer_backwards"
     ],
-    "expected_total": 49
+    "expected_total": 49,
+    "pytest_plugins": []
   },
   {
     "repo": "python-semver/python-semver",
@@ -104,7 +114,10 @@
       "tests/test_index.py::test_version_info_should_throw_index_error[1.2.3-rc.0-index18]"
     ],
     "expected_total": 60,
-    "copy_file_links": true
+    "copy_file_links": true,
+    "pytest_plugins": [
+      "pytest_cov.plugin"
+    ]
   },
   {
     "repo": "mahmoud/boltons",
@@ -119,7 +132,8 @@
       "tests/test_timeutils.py::test_isoparse_timezone_suffix",
       "tests/test_timeutils.py::test_parse_timedelta_rejects_garbage"
     ],
-    "expected_total": 17
+    "expected_total": 17,
+    "pytest_plugins": []
   },
   {
     "repo": "jquast/wcwidth",
@@ -141,7 +155,10 @@
     "expected_total": 24,
     "pytest_k": "test_wide_unicode_graphemes",
     "copy_file_links": true,
-    "pure_python_flag": "WCWIDTH_PYTHON"
+    "pure_python_flag": "WCWIDTH_PYTHON",
+    "pytest_plugins": [
+      "pytest_cov.plugin"
+    ]
   },
   {
     "repo": "cpburnz/python-pathspec",
@@ -154,7 +171,8 @@
       "tests/test_02_gitignore_base.py::BracketRangeTest::test_2_parse_2_invalid"
     ],
     "expected_total": 4,
-    "pytest_k": "BracketRangeTest"
+    "pytest_k": "BracketRangeTest",
+    "pytest_plugins": []
   },
   {
     "repo": "tox-dev/platformdirs",
@@ -173,6 +191,95 @@
     ],
     "expected_total": 6,
     "pytest_k": "test_find_does_not_match_file_with_directory_suffix and not backslash",
-    "build_version_file": "src/platformdirs/version.py"
+    "build_version_file": "src/platformdirs/version.py",
+    "pytest_plugins": [
+      "pytest_mock"
+    ]
+  },
+  {
+    "repo": "marshmallow-code/marshmallow",
+    "base": "d08471b17880c62b789971ada638707a11d3f8d4",
+    "head": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_fields.py",
+    "expected_fixed": [
+      "tests/test_fields.py::TestPluckFiekd::test_pluck_empty_data_key[False]",
+      "tests/test_fields.py::TestPluckFiekd::test_pluck_empty_data_key[True]"
+    ],
+    "expected_total": 2,
+    "pytest_k": "test_pluck",
+    "pytest_plugins": []
+  },
+  {
+    "repo": "dateutil/dateutil",
+    "base": "5391455e7c7839e300b63649041806fb5219432e",
+    "head": "d23ff760f8448b51579016d96f39590018445724",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_relativedelta.py",
+    "expected_fixed": [
+      "tests/test_relativedelta.py::test_yearday_is_ordinal_day[2000]",
+      "tests/test_relativedelta.py::test_yearday_is_ordinal_day[2024]"
+    ],
+    "expected_total": 92,
+    "pytest_plugins": []
+  },
+  {
+    "repo": "pypa/distlib",
+    "base": "3848465905fb2a071139bff4a9543e6d9f40fa30",
+    "head": "d95742e11df8bccd89b20b41ccddb11a7a1b45e7",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_version.py",
+    "expected_fixed": [
+      "tests/test_version.py::VersionTestCase::test_matcher_prefix_release"
+    ],
+    "expected_total": 12,
+    "pytest_k": "test_matcher",
+    "pytest_plugins": []
+  },
+  {
+    "repo": "pyparsing/pyparsing",
+    "base": "d979037e1851d3535884989f00dd45f9ad6f28fd",
+    "head": "cd15b715182d2f8eb31ea1d511c3f755209ef35f",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_unit.py",
+    "expected_fixed": [
+      "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringRawNumericEscapes",
+      "tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+      "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringRawNumericEscapes",
+      "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringRawNumericEscapes",
+      "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringRawNumericEscapes",
+      "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringRawNumericEscapes"
+    ],
+    "expected_total": 48,
+    "pytest_k": "testQuotedString",
+    "copy_file_links": true,
+    "pytest_plugins": []
+  },
+  {
+    "repo": "tox-dev/filelock",
+    "base": "61f3ee3c000d0842ed86d4e8948ed880ea67c070",
+    "head": "5249496f29f849cf764e0c059da709ffb294a98c",
+    "runner": "pytest",
+    "directory": "tests",
+    "pattern": "test_lock_singleton.py",
+    "expected_fixed": [
+      "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[all]",
+      "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[default-poll]",
+      "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[heartbeat]",
+      "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[stale]"
+    ],
+    "expected_total": 4,
+    "pytest_k": "test_singleton_rejects_different_intervals",
+    "build_version_file": "src/filelock/version.py",
+    "pytest_plugins": [
+      "pytest_asyncio.plugin",
+      "pytest_mock",
+      "pytest_timeout",
+      "pytest_cov.plugin"
+    ]
   }
 ]

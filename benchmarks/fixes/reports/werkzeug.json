@@ -1009,6 +1009,7 @@
     "tests/test_http.py::test_content_range_invalid_int[1-+2/3]": "pass",
     "tests/test_http.py::test_content_range_invalid_int[1_23-125/*]": "pass"
   },
+  "pytest_plugins": [],
   "require_fix": true,
   "fail_on_skip": true,
   "skipped": {

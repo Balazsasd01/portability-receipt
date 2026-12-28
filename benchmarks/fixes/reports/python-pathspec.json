@@ -49,6 +49,7 @@
     "tests/test_02_gitignore_base.py::BracketRangeTest::test_2_parse_1_valid": "pass",
     "tests/test_02_gitignore_base.py::BracketRangeTest::test_2_parse_2_invalid": "pass"
   },
+  "pytest_plugins": [],
   "require_fix": true,
   "pytest_k": "BracketRangeTest",
   "fail_on_skip": true,

@@ -57,6 +57,10 @@ def run(case, root):
     ]
     if "expected_fixed" in case:
         args.extend(["--require-fix", "--fail-on-skip"])
+        if "pytest_plugins" in case:
+            args.append("--pytest-no-autoload")
+            for plugin in case["pytest_plugins"]:
+                args.extend(["--pytest-plugin", plugin])
         if case.get("copy_file_links"):
             args.append("--copy-file-links")
         for key in (
@@ -84,6 +88,7 @@ def run(case, root):
             or data["suite"] != case["head"]
             or data["trials"] < 2
             or set(data["status"].values()) != {"stable"}
+            or data.get("pytest_plugins") != case.get("pytest_plugins")
             or actual != case["expected_fixed"]
             or len(data["rows"]) != case["expected_total"]
             or any(r["head"] != "pass" or r["native"] != "pass" for r in data["rows"])

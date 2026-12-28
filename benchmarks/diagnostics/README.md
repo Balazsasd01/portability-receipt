@@ -79,3 +79,14 @@ receipt-guard --repo ../humanize-history --suite-ref 2968d44280a68f775db73ddeb2f
 Two tests from 4.12.3 check that a float and a string both produce "1 Byte". The [regression report](humanize-regression.json) brackets the failure between fd230cf and [fb61d5a](https://github.com/python-humanize/humanize/commit/fb61d5aae902e4526cd733a90d7a96ecded11b0e), where integer formatting changed. The 4.12.1 native suite used the same parameter indices for different inputs. Their different node IDs appear separately. The [fix report](humanize-fix.json) brackets recovery between 8059ebe and [2968d44](https://github.com/python-humanize/humanize/commit/2968d44280a68f775db73ddeb2f2fc6c05edac84).
 
 Both searches assume one transition along the first-parent chain. Each probe checks the same set of changed tests. Mixed results, missing tests and different exception types are unknown. The search tries nearby revisions, stopping after eight unknown probes or when no testable midpoint remains. A blocked search reports bounds instead of naming a culprit. Setup errors such as a failed wheel build still stop the command. The fix search implies --require-fix and requests review when the transition cannot be isolated. Only run this on trusted history. Each probe can execute builds and tests.
+
+## Arrow
+
+[The saved comparison](arrow.json) records an inconclusive run. At [05cd9b4](https://github.com/arrow-py/arrow/commit/05cd9b47d0db1c22b44cb739832f1b9701855313) both selected tests passed in a direct Windows run, but pytest measured 41.58% coverage against a 99% threshold. The guard reports a failed session without inferring which policy caused it. No test IDs from this run count toward the upstream fix totals.
+
+With the Arrow repository cloned at ../arrow and the [benchmark dependencies](../fixes/requirements.txt) installed, use these commands from this repository. Expect guard exit 3.
+
+```sh
+python -m pip install python-dateutil==4.0.0 pytz==2026.6
+receipt-guard --repo ../arrow --base ea756ea779468b0c6a9f45439dc05cfd5e71ee1e --head 05cd9b47d0db1c22b44cb739832f1b9701855313 --pytest tests --suite-ref 05cd9b47d0db1c22b44cb739832f1b9701855313 --pattern test_arrow.py --pytest-k "TestArrowHumanize and test_month" --require-fix --fail-on-skip --output arrow.json
+```

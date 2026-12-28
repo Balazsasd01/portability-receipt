@@ -46,6 +46,11 @@ titles = {
     "wcwidth": "Flag emoji after control characters",
     "python-pathspec": "Nested POSIX character classes",
     "platformdirs": "Directory suffixes in file lookups",
+    "marshmallow": "Empty data keys in Pluck fields",
+    "dateutil": "Day 366 in leap years",
+    "distlib": "Matching version prefixes",
+    "pyparsing": "Numeric escapes in quoted strings",
+    "filelock": "Conflicting intervals on a shared lock",
 }
 rows = []
 total = fixed = 0

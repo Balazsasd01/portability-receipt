@@ -1,0 +1,43 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "ea756ea779468b0c6a9f45439dc05cfd5e71ee1e",
+  "head": "05cd9b47d0db1c22b44cb739832f1b9701855313",
+  "suite": "05cd9b47d0db1c22b44cb739832f1b9701855313",
+  "directory": "tests",
+  "pattern": "test_arrow.py",
+  "trials": 2,
+  "status": {
+    "base": "failed",
+    "head": "failed",
+    "native": "failed"
+  },
+  "verdict": "inconclusive",
+  "rows": [],
+  "native_tests": {},
+  "require_fix": true,
+  "pytest_k": "TestArrowHumanize and test_month",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "diagnostics": {
+    "base": {
+      "code": "session_failed",
+      "hint": "pytest exited with a failure despite no recorded test failures. Check session hooks and project-wide policies such as coverage thresholds when running a subset."
+    },
+    "head": {
+      "code": "session_failed",
+      "hint": "pytest exited with a failure despite no recorded test failures. Check session hooks and project-wide policies such as coverage thresholds when running a subset."
+    },
+    "native": {
+      "code": "session_failed",
+      "hint": "pytest exited with a failure despite no recorded test failures. Check session hooks and project-wide policies such as coverage thresholds when running a subset."
+    }
+  },
+  "tests": {
+    "tests/test_arrow.py::TestArrowHumanize::test_month_plus_4_days": "removed or renamed"
+  }
+}

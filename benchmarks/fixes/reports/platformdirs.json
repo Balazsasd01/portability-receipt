@@ -65,6 +65,9 @@
     "tests/test_api.py::test_find_does_not_match_file_with_directory_suffix[multiple-trailing-slashes-file]": "pass",
     "tests/test_api.py::test_find_does_not_match_file_with_directory_suffix[multiple-trailing-slashes-files]": "pass"
   },
+  "pytest_plugins": [
+    "pytest_mock"
+  ],
   "require_fix": true,
   "pytest_k": "test_find_does_not_match_file_with_directory_suffix and not backslash",
   "fail_on_skip": true,

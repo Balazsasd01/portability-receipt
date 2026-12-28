@@ -81,6 +81,7 @@
     "tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0]": "pass",
     "tests/test_basic.py::test_run_from_config[None-None-[::1]:8080-::1-8080]": "pass"
   },
+  "pytest_plugins": [],
   "require_fix": true,
   "pytest_k": "test_run_from_config",
   "fail_on_skip": true,

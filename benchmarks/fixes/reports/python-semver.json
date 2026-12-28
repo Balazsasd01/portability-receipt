@@ -497,6 +497,9 @@
     "tests/test_index.py::test_invalid_version_index_type[1]": "pass",
     "tests/test_index.py::test_invalid_version_index_type[1.0]": "pass"
   },
+  "pytest_plugins": [
+    "pytest_cov.plugin"
+  ],
   "copy_file_links": true,
   "require_fix": true,
   "fail_on_skip": true,

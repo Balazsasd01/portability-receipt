@@ -1,0 +1,415 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "d979037e1851d3535884989f00dd45f9ad6f28fd",
+  "head": "cd15b715182d2f8eb31ea1d511c3f755209ef35f",
+  "suite": "cd15b715182d2f8eb31ea1d511c3f755209ef35f",
+  "directory": "tests",
+  "pattern": "test_unit.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringEscapedExtendedChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringEscapedQuotes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringLoc",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringRawNumericEscapes",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringUnquotesAndConvertWhitespaceEscapes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringUnterminatedBacktracking",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringWithWhitespaceInQuoteChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStrings",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test04_WithPackrat::testQuotedStringEscapedExtendedChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test04_WithPackrat::testQuotedStringEscapedQuotes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test04_WithPackrat::testQuotedStringLoc",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_unit.py::Test04_WithPackrat::testQuotedStringUnquotesAndConvertWhitespaceEscapes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test04_WithPackrat::testQuotedStringUnterminatedBacktracking",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test04_WithPackrat::testQuotedStringWithWhitespaceInQuoteChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test04_WithPackrat::testQuotedStrings",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringEscapedExtendedChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringEscapedQuotes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringLoc",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringRawNumericEscapes",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringUnquotesAndConvertWhitespaceEscapes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringUnterminatedBacktracking",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringWithWhitespaceInQuoteChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStrings",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringEscapedExtendedChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringEscapedQuotes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringLoc",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringRawNumericEscapes",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringUnquotesAndConvertWhitespaceEscapes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringUnterminatedBacktracking",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringWithWhitespaceInQuoteChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStrings",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringEscapedExtendedChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringEscapedQuotes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringLoc",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringRawNumericEscapes",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringUnquotesAndConvertWhitespaceEscapes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringUnterminatedBacktracking",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringWithWhitespaceInQuoteChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStrings",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringEscapedExtendedChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringEscapedQuotes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringLoc",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringRawNumericEscapes",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringUnquotesAndConvertWhitespaceEscapes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringUnterminatedBacktracking",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringWithWhitespaceInQuoteChars",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStrings",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringEscapedExtendedChars": "pass",
+    "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringEscapedQuotes": "pass",
+    "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringLoc": "pass",
+    "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringRawNumericEscapes": "pass",
+    "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringUnquotesAndConvertWhitespaceEscapes": "pass",
+    "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringUnterminatedBacktracking": "pass",
+    "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringWithWhitespaceInQuoteChars": "pass",
+    "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStrings": "pass",
+    "tests/test_unit.py::Test04_WithPackrat::testQuotedStringEscapedExtendedChars": "pass",
+    "tests/test_unit.py::Test04_WithPackrat::testQuotedStringEscapedQuotes": "pass",
+    "tests/test_unit.py::Test04_WithPackrat::testQuotedStringLoc": "pass",
+    "tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes": "pass",
+    "tests/test_unit.py::Test04_WithPackrat::testQuotedStringUnquotesAndConvertWhitespaceEscapes": "pass",
+    "tests/test_unit.py::Test04_WithPackrat::testQuotedStringUnterminatedBacktracking": "pass",
+    "tests/test_unit.py::Test04_WithPackrat::testQuotedStringWithWhitespaceInQuoteChars": "pass",
+    "tests/test_unit.py::Test04_WithPackrat::testQuotedStrings": "pass",
+    "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringEscapedExtendedChars": "pass",
+    "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringEscapedQuotes": "pass",
+    "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringLoc": "pass",
+    "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringRawNumericEscapes": "pass",
+    "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringUnquotesAndConvertWhitespaceEscapes": "pass",
+    "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringUnterminatedBacktracking": "pass",
+    "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringWithWhitespaceInQuoteChars": "pass",
+    "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStrings": "pass",
+    "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringEscapedExtendedChars": "pass",
+    "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringEscapedQuotes": "pass",
+    "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringLoc": "pass",
+    "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringRawNumericEscapes": "pass",
+    "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringUnquotesAndConvertWhitespaceEscapes": "pass",
+    "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringUnterminatedBacktracking": "pass",
+    "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringWithWhitespaceInQuoteChars": "pass",
+    "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStrings": "pass",
+    "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringEscapedExtendedChars": "pass",
+    "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringEscapedQuotes": "pass",
+    "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringLoc": "pass",
+    "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringRawNumericEscapes": "pass",
+    "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringUnquotesAndConvertWhitespaceEscapes": "pass",
+    "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringUnterminatedBacktracking": "pass",
+    "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringWithWhitespaceInQuoteChars": "pass",
+    "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStrings": "pass",
+    "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringEscapedExtendedChars": "pass",
+    "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringEscapedQuotes": "pass",
+    "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringLoc": "pass",
+    "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringRawNumericEscapes": "pass",
+    "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringUnquotesAndConvertWhitespaceEscapes": "pass",
+    "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringUnterminatedBacktracking": "pass",
+    "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringWithWhitespaceInQuoteChars": "pass",
+    "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStrings": "pass"
+  },
+  "pytest_plugins": [],
+  "copy_file_links": true,
+  "require_fix": true,
+  "pytest_k": "testQuotedString",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

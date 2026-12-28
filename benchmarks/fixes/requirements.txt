@@ -37,3 +37,7 @@ python-sbom-backend==0.1.2
 setuptools==84.2.1
 setuptools-scm==10.3.4
 vcs-versioning==2.6.0
+pytest-asyncio==1.5.0
+six==1.17.0
+simplejson==3.20.2
+tzdata==2026.6

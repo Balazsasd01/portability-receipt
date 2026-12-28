@@ -153,6 +153,7 @@
     "tests/test_timeutils.py::test_us_timezone_dst_fold": "pass",
     "tests/test_timeutils.py::test_us_timezone_fromutc_sets_fold": "pass"
   },
+  "pytest_plugins": [],
   "require_fix": true,
   "fail_on_skip": true,
   "skipped": {

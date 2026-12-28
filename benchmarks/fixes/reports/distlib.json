@@ -1,0 +1,126 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "3848465905fb2a071139bff4a9543e6d9f40fa30",
+  "head": "d95742e11df8bccd89b20b41ccddb11a7a1b45e7",
+  "suite": "d95742e11df8bccd89b20b41ccddb11a7a1b45e7",
+  "directory": "tests",
+  "pattern": "test_version.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_arbitrary_equality",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_equality_and_hash",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_exclusive_ordered_comparison",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_exclusive_ordered_comparison_matrix",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_invalid_requirements",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_local",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_local_constraints",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_name",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_prefix_release",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_requires_version_class_and_operator",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_version.py::VersionTestCase::test_matcher_single_component_compatible_release",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_version.py::VersionTestCase::test_matcher": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_arbitrary_equality": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_equality_and_hash": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_exclusive_ordered_comparison": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_exclusive_ordered_comparison_matrix": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_invalid_requirements": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_local": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_local_constraints": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_name": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_prefix_release": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_requires_version_class_and_operator": "pass",
+    "tests/test_version.py::VersionTestCase::test_matcher_single_component_compatible_release": "pass"
+  },
+  "pytest_plugins": [],
+  "require_fix": true,
+  "pytest_k": "test_matcher",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

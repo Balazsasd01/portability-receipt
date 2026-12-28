@@ -409,6 +409,7 @@
     "tests/test_ttl.py::TTLCacheTest::test_ttl_timer_backwards": "pass",
     "tests/test_ttl.py::TTLCacheTest::test_update": "pass"
   },
+  "pytest_plugins": [],
   "require_fix": true,
   "fail_on_skip": true,
   "skipped": {

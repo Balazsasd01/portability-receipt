@@ -1,0 +1,765 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "5391455e7c7839e300b63649041806fb5219432e",
+  "head": "d23ff760f8448b51579016d96f39590018445724",
+  "suite": "d23ff760f8448b51579016d96f39590018445724",
+  "directory": "tests",
+  "pattern": "test_relativedelta.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::test15thISOYearWeek",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAbsoluteAddition",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAbsoluteValueNegative",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAbsoluteValuePositive",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAddMoreThan12Months",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAddNegativeMonths",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAddTimedeltaToPopulatedRelativeDelta",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAddTimedeltaToUnpopulatedRelativedelta",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAddition",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAdditionFloatFractionals",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAdditionFloatValue",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAdditionInvalidType",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAdditionToDatetime",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testAdditionUnsupportedType",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testBoolean",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testComparison",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testDayOfMonthMinus",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testDayOfMonthPlus",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testDivision",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testDivisionUnsupportedType",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testHashable",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testInequalityNoneType",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testInequalityTypeMismatch",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testInequalityUnsupportedType",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testInequalityWeekdays",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testInheritance",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testInvalidYearDay",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testJohnAge",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testJohnAgeWithDate",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testLastDayOfFebruary",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testLastDayOfFebruaryLeapYear",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testLastDayOfMonthMinus",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testLastDayOfMonthPlus",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testLastFridayInThisMonth",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testMillenniumAge",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testMonthEndMonthBeginning",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testMonthEndMonthBeginningLeapYear",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testMonthOverflow",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testMonthsOfDiffNumOfDays",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testMonthsOfDiffNumOfDaysWithYears",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testMultiplication",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testMultiplicationUnsupportedType",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testNextFriday",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testNextFridayInt",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testNextMonth",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testNextMonthPlusOneWeek",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testNextMonthPlusOneWeek10am",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testNextMonthPlusOneWeek10amDiff",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testNextWednesdayIsToday",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testNextWednesdayNotToday",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testNonLeapYearDay",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testOneMonthBeforeOneYear",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalAbsolutes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalDays",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalHours",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalMinutes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalMonth",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalNegativeDays",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalNegativeOverflow",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalPositiveOverflow",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalPositiveOverflow2",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalRepr",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalSeconds",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalWeeks",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalYear",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaInvalidDatetimeObject",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaNormalizeFractionalDays",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaNormalizeFractionalDays2",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaNormalizeFractionalMinutes",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaNormalizeFractionalSeconds",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaRepr",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRightAdditionToDatetime",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testRightSubtractionFromDatetime",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testSubractionWithDatetime",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testSubtraction",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testSubtractionInvalidType",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testSubtractionUnsupportedType",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testWeeks",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testYearDay",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaTest::testYearDayBug",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaWeeksPropertyGetterTest::test_height_days",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaWeeksPropertyGetterTest::test_minus_height_days",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaWeeksPropertyGetterTest::test_minus_one_day",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaWeeksPropertyGetterTest::test_one_day",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaWeeksPropertySetterTest::test_height_days_set_minus_one_week",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaWeeksPropertySetterTest::test_minus_height_days_set_minus_one_week",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaWeeksPropertySetterTest::test_minus_one_day_set_one_week",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::RelativeDeltaWeeksPropertySetterTest::test_one_day_set_one_week",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::test_yearday_is_ordinal_day[1900]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::test_yearday_is_ordinal_day[2000]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_relativedelta.py::test_yearday_is_ordinal_day[2001]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_relativedelta.py::test_yearday_is_ordinal_day[2024]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    }
+  ],
+  "native_tests": {
+    "tests/test_relativedelta.py::RelativeDeltaTest::test15thISOYearWeek": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAbsoluteAddition": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAbsoluteValueNegative": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAbsoluteValuePositive": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAddMoreThan12Months": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAddNegativeMonths": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAddTimedeltaToPopulatedRelativeDelta": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAddTimedeltaToUnpopulatedRelativedelta": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAddition": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAdditionFloatFractionals": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAdditionFloatValue": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAdditionInvalidType": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAdditionToDatetime": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testAdditionUnsupportedType": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testBoolean": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testComparison": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testDayOfMonthMinus": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testDayOfMonthPlus": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testDivision": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testDivisionUnsupportedType": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testHashable": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testInequalityNoneType": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testInequalityTypeMismatch": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testInequalityUnsupportedType": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testInequalityWeekdays": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testInheritance": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testInvalidYearDay": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testJohnAge": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testJohnAgeWithDate": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testLastDayOfFebruary": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testLastDayOfFebruaryLeapYear": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testLastDayOfMonthMinus": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testLastDayOfMonthPlus": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testLastFridayInThisMonth": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testMillenniumAge": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testMonthEndMonthBeginning": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testMonthEndMonthBeginningLeapYear": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testMonthOverflow": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testMonthsOfDiffNumOfDays": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testMonthsOfDiffNumOfDaysWithYears": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testMultiplication": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testMultiplicationUnsupportedType": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testNextFriday": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testNextFridayInt": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testNextMonth": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testNextMonthPlusOneWeek": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testNextMonthPlusOneWeek10am": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testNextMonthPlusOneWeek10amDiff": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testNextWednesdayIsToday": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testNextWednesdayNotToday": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testNonLeapYearDay": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testOneMonthBeforeOneYear": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalAbsolutes": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalDays": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalHours": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalMinutes": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalMonth": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalNegativeDays": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalNegativeOverflow": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalPositiveOverflow": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalPositiveOverflow2": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalRepr": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalSeconds": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalWeeks": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaFractionalYear": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaInvalidDatetimeObject": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaNormalizeFractionalDays": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaNormalizeFractionalDays2": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaNormalizeFractionalMinutes": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaNormalizeFractionalSeconds": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRelativeDeltaRepr": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRightAdditionToDatetime": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testRightSubtractionFromDatetime": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testSubractionWithDatetime": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testSubtraction": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testSubtractionInvalidType": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testSubtractionUnsupportedType": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testWeeks": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testYearDay": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaTest::testYearDayBug": "pass",
+    "tests/test_relativedelta.py::test_yearday_is_ordinal_day[1900]": "pass",
+    "tests/test_relativedelta.py::test_yearday_is_ordinal_day[2000]": "pass",
+    "tests/test_relativedelta.py::test_yearday_is_ordinal_day[2001]": "pass",
+    "tests/test_relativedelta.py::test_yearday_is_ordinal_day[2024]": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaWeeksPropertyGetterTest::test_height_days": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaWeeksPropertyGetterTest::test_minus_height_days": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaWeeksPropertyGetterTest::test_minus_one_day": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaWeeksPropertyGetterTest::test_one_day": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaWeeksPropertySetterTest::test_height_days_set_minus_one_week": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaWeeksPropertySetterTest::test_minus_height_days_set_minus_one_week": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaWeeksPropertySetterTest::test_minus_one_day_set_one_week": "pass",
+    "tests/test_relativedelta.py::RelativeDeltaWeeksPropertySetterTest::test_one_day_set_one_week": "pass"
+  },
+  "pytest_plugins": [],
+  "require_fix": true,
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

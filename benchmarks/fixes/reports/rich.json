@@ -81,6 +81,7 @@
     "tests/test_markdown.py::test_table_with_empty_cells": "pass",
     "tests/test_markdown.py::test_inline_code_in_table_cells": "pass"
   },
+  "pytest_plugins": [],
   "require_fix": true,
   "fail_on_skip": true,
   "skipped": {

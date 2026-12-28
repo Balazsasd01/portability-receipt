@@ -1,0 +1,74 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "61f3ee3c000d0842ed86d4e8948ed880ea67c070",
+  "head": "5249496f29f849cf764e0c059da709ffb294a98c",
+  "suite": "5249496f29f849cf764e0c059da709ffb294a98c",
+  "directory": "tests",
+  "pattern": "test_lock_singleton.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[all]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[default-poll]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[heartbeat]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[stale]",
+      "base": "fail:Failed",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    }
+  ],
+  "native_tests": {
+    "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[heartbeat]": "pass",
+    "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[stale]": "pass",
+    "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[default-poll]": "pass",
+    "tests/soft/read_write/test_lock_singleton.py::test_singleton_rejects_different_intervals[all]": "pass"
+  },
+  "pytest_plugins": [
+    "pytest_asyncio.plugin",
+    "pytest_mock",
+    "pytest_timeout",
+    "pytest_cov.plugin"
+  ],
+  "require_fix": true,
+  "pytest_k": "test_singleton_rejects_different_intervals",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "build": {
+    "version_file": "src/filelock/version.py",
+    "sha256": {
+      "61f3ee3c000d0842ed86d4e8948ed880ea67c070": "dd335120c94d8ea2fd204d2a8a7ed7783f78183b67815556fdb83bfe70ecc295",
+      "5249496f29f849cf764e0c059da709ffb294a98c": "bf3de07212f036b13e3face069fb0a98a3926022dd93413459c318178ed0cdf7"
+    }
+  },
+  "tests": {}
+}

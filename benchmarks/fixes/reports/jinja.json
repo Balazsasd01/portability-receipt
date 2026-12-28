@@ -1073,6 +1073,7 @@
     "tests/test_filters.py::TestFilter::test_filter_undefined_in_nested_if": "pass",
     "tests/test_filters.py::TestFilter::test_filter_undefined_in_condexpr": "pass"
   },
+  "pytest_plugins": [],
   "require_fix": true,
   "fail_on_skip": true,
   "skipped": {

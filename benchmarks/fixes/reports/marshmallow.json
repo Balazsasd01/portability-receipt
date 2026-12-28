@@ -1,0 +1,46 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "d08471b17880c62b789971ada638707a11d3f8d4",
+  "head": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+  "suite": "5761beab3985d654d712f9326e08bfb2e2ec9c4c",
+  "directory": "tests",
+  "pattern": "test_fields.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_fields.py::TestPluckFiekd::test_pluck_empty_data_key[False]",
+      "base": "fail:ValidationError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_fields.py::TestPluckFiekd::test_pluck_empty_data_key[True]",
+      "base": "fail:ValidationError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    }
+  ],
+  "native_tests": {
+    "tests/test_fields.py::TestPluckFiekd::test_pluck_empty_data_key[False]": "pass",
+    "tests/test_fields.py::TestPluckFiekd::test_pluck_empty_data_key[True]": "pass"
+  },
+  "pytest_plugins": [],
+  "require_fix": true,
+  "pytest_k": "test_pluck",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}
