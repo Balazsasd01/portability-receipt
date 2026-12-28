@@ -102,7 +102,10 @@ def render_dashboard(history):
 
 
 def read(path):
-    data = json.loads(path.read_text(encoding="utf8"))
+    return checked_report(json.loads(path.read_text(encoding="utf-8-sig")))
+
+
+def checked_report(data):
     if not isinstance(data, dict):
         raise InputError("Expected a JSON report object")
     if data.get("schema") == "receipt-suite/v1":
@@ -195,3 +198,87 @@ def explain(path, model):
         print(json.loads(response.read(1000000))["response"])
     finally:
         conn.close()
+
+
+def render_saved(path):
+    """Render a recorded report in memory without running its project or writing history."""
+    from .evidence import commit_id
+    from .frozen import comparison_html
+    from .project import compare_matrix, matrix_html
+
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    if isinstance(data, dict) and "matrix" in data and "schema" not in data:
+        rows = data["matrix"]
+        if (
+            data.get("runner") != "pytest"
+            or not commit_id(data.get("commit"))
+            or not all(
+                isinstance(data.get(k), str) for k in ("file", "system", "python")
+            )
+            or not isinstance(rows, list)
+            or not rows
+        ):
+            raise InputError("Expected a pytest dependency matrix")
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("wheel"), str):
+                raise InputError("Invalid wheel record")
+            for key in ("tests", "installed"):
+                values = row.get(key, {})
+                if not isinstance(values, dict) or not all(
+                    isinstance(v, str) for v in values.values()
+                ):
+                    raise InputError("Invalid matrix data")
+        if "differences" not in data or data["differences"] != compare_matrix(rows):
+            raise InputError("Differences do not match the recorded outcomes")
+        return matrix_html(data)
+
+    checked_report(data)
+    if data["schema"] == "receipt-suite/v1":
+        search = data.get("bisect")
+        if search is not None:
+            probes = search.get("probes", [])
+            if (
+                (
+                    not any(
+                        a in search and b in search
+                        for a, b in (
+                            ("first_fixed", "last_failing"),
+                            ("first_bad", "last_good"),
+                            ("older", "newer"),
+                        )
+                    )
+                    and "blocked" not in search
+                )
+                or not isinstance(probes, list)
+                or any(
+                    not isinstance(probe, dict) or not commit_id(probe.get("commit"))
+                    for probe in probes
+                )
+            ):
+                raise InputError("Invalid revision search")
+        return comparison_html(data)
+
+    def valid_cases(cases):
+        return (
+            isinstance(cases, list)
+            and bool(cases)
+            and all(
+                isinstance(case, dict)
+                and isinstance(case.get("profile"), str)
+                and isinstance(case.get("verdict"), str)
+                for case in cases
+            )
+        )
+
+    if not isinstance(data.get("commit"), str) or not valid_cases(data.get("cases")):
+        raise InputError("Invalid environment checks")
+    repair = data.get("repair")
+    if repair is not None and (
+        not isinstance(repair, dict)
+        or not isinstance(repair.get("diff"), str)
+        or not valid_cases(repair.get("cases"))
+        or [c["profile"] for c in repair["cases"]]
+        != [c["profile"] for c in data["cases"]]
+    ):
+        raise InputError("Invalid repair results")
+    return render_dashboard([data])

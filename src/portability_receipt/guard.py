@@ -375,6 +375,18 @@ def main():
         help="Require review if any fixed or native test is skipped",
     )
     parser.add_argument(
+        "--pytest-no-autoload",
+        action="store_true",
+        help="Disable automatic discovery of installed pytest plugins",
+    )
+    parser.add_argument(
+        "--pytest-plugin",
+        action="append",
+        default=[],
+        metavar="MODULE",
+        help="With --pytest-no-autoload, explicitly load a trusted plugin module (repeatable)",
+    )
+    parser.add_argument(
         "--pytest-k",
         metavar="EXPR",
         help="Apply the same pytest -k expression to all runs",
@@ -426,6 +438,16 @@ def main():
     args = parser.parse_args()
     if args.bisect_fix:
         args.require_fix = True
+    if args.pytest_no_autoload and not args.pytest:
+        parser.error("--pytest-no-autoload requires --pytest")
+    if args.pytest_plugin and (
+        not args.pytest_no_autoload
+        or any(
+            not re.fullmatch(r"[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)*", name)
+            for name in args.pytest_plugin
+        )
+    ):
+        parser.error("--pytest-plugin requires --pytest-no-autoload and a module name")
     if args.pytest_k is not None and (not args.pytest or not args.pytest_k.strip()):
         parser.error("--pytest-k requires --pytest and a nonempty expression")
     if args.pure_python_flag is not None and not re.fullmatch(

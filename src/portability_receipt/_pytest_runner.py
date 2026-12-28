@@ -100,5 +100,7 @@ if __name__ == "__main__":
     if result == 1 and not any(
         v.startswith(("error:", "fail:")) for v in collector.records.values()
     ):
+        if collector.records:
+            Path(sys.argv[3]).write_text("session_failed", encoding="ascii")
         raise SystemExit(1)
     Path(sys.argv[3]).write_text(json.dumps(collector.records), encoding="utf8")

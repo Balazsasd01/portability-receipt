@@ -58,6 +58,39 @@ class FrozenTests(unittest.TestCase):
         return json.loads(p.stdout)
 
     @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest extra")
+    def test_plugin_selection(self):
+        (self.root / "src" / "local_plugin.py").write_text(
+            "import os\nimport pytest\n@pytest.fixture\ndef mode(): return os.environ['PYTEST_DISABLE_PLUGIN_AUTOLOAD']\n"
+        )
+        (self.root / "tests" / "test_price.py").write_text(
+            "def test_mode(mode): assert mode == '1'\n"
+        )
+        self.git("add", ".")
+        self.git("commit", "-qm", "plugin fixture")
+        self.base = self.git("rev-parse", "HEAD")
+        self.git("commit", "--allow-empty", "-qm", "repeat")
+        report = self.guard(
+            0,
+            "--pytest-no-autoload",
+            "--pytest-plugin",
+            "local_plugin",
+            runner="--pytest",
+        )
+        self.assertEqual(report["pytest_plugins"], ["local_plugin"])
+        self.assertEqual(report["rows"][0]["head"], "pass")
+
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest extra")
+    def test_session_policy_failure(self):
+        (self.root / "tests" / "conftest.py").write_text(
+            "def pytest_sessionfinish(session): session.exitstatus = 1\n"
+        )
+        self.base = self.commit(1, "self.assertTrue(True)")
+        self.commit(2, "self.assertTrue(True)")
+        result = self.guard(3, runner="--pytest")
+        self.assertEqual(result["diagnostics"]["head"]["code"], "session_failed")
+        self.assertEqual(result["rows"], [])
+
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest extra")
     def test_pytest_parameters(self):
         test = self.root / "tests" / "test_price.py"
         test.write_text(

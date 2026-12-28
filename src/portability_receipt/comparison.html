@@ -121,6 +121,9 @@ if(data.require_fix && data.verdict==='review' && !data.rows.some(row=>row.chang
  byId('info').textContent+=' This run requires at least one test to fail on base and pass on head.';
 }
 if(data.pytest_k)byId('info').textContent+=' Pytest selection: '+data.pytest_k+'.';
+if(Array.isArray(data.pytest_plugins)){
+ byId('details').textContent+='\nPlugin autoload disabled. Explicit modules: '+(data.pytest_plugins.join(', ')||'none');
+}
 if(data.copy_file_links)byId('info').textContent+=' Internal file links were read as independent copies.';
 if(data.pure_python_flag)byId('info').textContent+=' Test environment: '+data.pure_python_flag+'=1.';
 if(data.exclude_dir)byId('info').textContent+=' Excluded directory: '+data.exclude_dir+'.';

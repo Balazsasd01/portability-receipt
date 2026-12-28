@@ -23,6 +23,7 @@ HINTS = {
     "interrupted": "pytest was interrupted before the suite completed. Check collection and runner logs.",
     "internal": "pytest stopped with an internal error. Check plugin compatibility in the project environment.",
     "usage": "pytest rejected its arguments or configuration. Check the test directory and pytest options.",
+    "session_failed": "pytest exited with a failure despite no recorded test failures. Check session hooks and project-wide policies such as coverage thresholds when running a subset.",
     "runner": "The runner stopped before it could record test results.",
     "timeout": "The trial exceeded its time limit. Check for blocked tests before increasing --timeout.",
     "empty": "No tests were discovered. Check the test directory and --pattern.",
@@ -195,6 +196,14 @@ def compare(args, base, head, locate):
         generated = {}
         translations = {}
 
+        test_env = {}
+        if args.pure_python_flag:
+            test_env[args.pure_python_flag] = "1"
+        if args.pytest_no_autoload:
+            test_env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+            if args.pytest_plugin:
+                test_env["PYTEST_PLUGINS"] = ",".join(args.pytest_plugin)
+
         def run(sha, native=False):
             archive_commit(args.repo, sha, archive, args.exclude_dir)
             if args.compile_messages and sha not in translations:
@@ -217,9 +226,7 @@ def compare(args, base, head, locate):
                     command,
                     args.timeout,
                     patch=patch,
-                    custom={"baseline": {args.pure_python_flag: "1"}}
-                    if args.pure_python_flag
-                    else None,
+                    custom={"baseline": test_env},
                     catalogs=translations.get(sha),
                     copy_file_links=args.copy_file_links,
                     suite=None if native else (source, relative),
@@ -320,6 +327,8 @@ def compare(args, base, head, locate):
         }
         if args.pure_python_flag:
             result["pure_python_flag"] = args.pure_python_flag
+        if args.pytest_no_autoload:
+            result["pytest_plugins"] = args.pytest_plugin
         if args.copy_file_links:
             result["copy_file_links"] = True
         if args.require_fix:
@@ -403,25 +412,26 @@ def safe_cell(value):
     return re.sub(r"[^\w .:-]", "_", value)[:240]
 
 
+def comparison_html(result):
+    from .reports import offline_template
+
+    template = offline_template("comparison.html")
+    payload = json.dumps(result, ensure_ascii=True).replace("<", r"\u003c")
+    labels = {
+        "names": [label(row["test"]) for row in result["rows"]],
+        "outcomes": {
+            v: outcome(v)
+            for row in result["rows"]
+            for v in (row["base"], row["head"], row["native"])
+        },
+    }
+    display = json.dumps(labels, ensure_ascii=True).replace("<", r"\u003c")
+    return template.replace("/*DATA*/", payload + ", display=" + display)
+
+
 def publish(result, html, summary):
     if html:
-        from .reports import offline_template
-
-        template = offline_template("comparison.html")
-        payload = json.dumps(result, ensure_ascii=True).replace("<", r"\u003c")
-        labels = {
-            "names": [label(row["test"]) for row in result["rows"]],
-            "outcomes": {
-                v: outcome(v)
-                for row in result["rows"]
-                for v in (row["base"], row["head"], row["native"])
-            },
-        }
-        display = json.dumps(labels, ensure_ascii=True).replace("<", r"\u003c")
-        html.write_text(
-            template.replace("/*DATA*/", payload + ", display=" + display),
-            encoding="utf8",
-        )
+        html.write_text(comparison_html(result), encoding="utf8")
     if summary:
         lines = [
             f"## Regression Guard: {result['verdict']}",
@@ -456,6 +466,11 @@ def publish(result, html, summary):
         if result.get("require_fix"):
             lines.append(
                 f"Required fix check: {sum(row['change'] == 'fixed' for row in result['rows'])} failing tests now pass."
+            )
+        if "pytest_plugins" in result:
+            plugins = ", ".join(safe_cell(name) for name in result["pytest_plugins"])
+            lines.append(
+                f"Plugin autoload disabled. Explicit modules: {plugins or 'none'}."
             )
         if result.get("copy_file_links"):
             lines.append("Internal file links were read as independent copies.")

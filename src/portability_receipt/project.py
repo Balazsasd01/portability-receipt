@@ -338,7 +338,7 @@ def matrix(archive, wheels, script, *, pytest=False, shared=()):
     return results
 
 
-def render_matrix(result, output):
+def matrix_html(result):
     from .reports import offline_template
 
     payload = (
@@ -346,12 +346,13 @@ def render_matrix(result, output):
         + ", inventory="
         + json.dumps(package_changes(result.get("matrix", [])))
     )
-    output.write_text(
-        offline_template("matrix.html").replace(
-            "/*DATA*/", payload.replace("<", r"\u003c")
-        ),
-        encoding="utf8",
+    return offline_template("matrix.html").replace(
+        "/*DATA*/", payload.replace("<", r"\u003c")
     )
+
+
+def render_matrix(result, output):
+    output.write_text(matrix_html(result), encoding="utf8")
 
 
 def run(parser):

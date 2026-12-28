@@ -93,6 +93,7 @@ jobs:
       - run: python checks/comparison.py docs/0.3/slugify.html
       - run: python checks/comparison.py benchmarks/results/packaging.html
       - run: python checks/site.py
+      - run: python checks/render.py
       - run: python checks/comparison.py site/humanize-skipped.html
       - run: python checks/comparison.py site/werkzeug-send-file.html
       - run: python checks/comparison.py site/wcwidth.html
