@@ -1,0 +1,27 @@
+name: Verify Arrow month boundaries
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install . pytest==9.2.0 pytest-mock==3.17.0 pytest-cov==7.1.0 coverage==7.18.1 time-machine==3.6.0 dateparser==1.5.1 python-dateutil==2.9.0.post0 pytz==2025.2 simplejson==3.20.2 tzdata==2026.6
+      - run: |
+          git init -q ../arrow
+          git -C ../arrow fetch --depth=2 https://github.com/arrow-py/arrow.git 05cd9b47d0db1c22b44cb739832f1b9701855313
+          receipt-guard --repo ../arrow --base ea756ea779468b0c6a9f45439dc05cfd5e71ee1e --head 05cd9b47d0db1c22b44cb739832f1b9701855313 --suite-ref 05cd9b47d0db1c22b44cb739832f1b9701855313 --pytest tests --pytest-no-autoload --pytest-plugin pytest_cov.plugin --pytest-plugin pytest_mock --pytest-start 2025-02-14T12:00:00Z --require-fix --fail-on-skip --timeout 120 --output full.json > /dev/null || test $? = 4
+          python checks/verify_arrow.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: arrow-comparison
+          path: full.json

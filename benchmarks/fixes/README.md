@@ -1,6 +1,6 @@
-# Seventeen upstream fixes
+# Twenty upstream fixes
 
-Each comparison runs the newer commit's original tests twice against its parent and twice against the fix. On Windows with Python 3.14.6 and Portability Receipt 0.9.0, 668 selected tests passed on both commits. Fifty failed on the parent and passed on the fix. None skipped. These are selected tests, not complete upstream suites. Project links open the upstream changes and counts open the reports.
+Each comparison runs the newer commit's original tests twice against its parent and twice against the fix. On Windows with Python 3.14.6 and Portability Receipt 0.10.0, 833 selected tests passed on both commits. Sixty-two failed on the parent and passed on the fix. None skipped. These are selected tests, not complete upstream suites. Project links open the upstream changes and counts open the reports.
 
 | Project | Bug | Tests | Fixed |
 |---|---|---:|---:|
@@ -21,6 +21,9 @@ Each comparison runs the newer commit's original tests twice against its parent 
 | [distlib](https://github.com/pypa/distlib/commit/d95742e11df8bccd89b20b41ccddb11a7a1b45e7) | Matching version prefixes | 12 | [1](https://balazsasd01.github.io/portability-receipt/distlib.html) |
 | [pyparsing](https://github.com/pyparsing/pyparsing/commit/cd15b715182d2f8eb31ea1d511c3f755209ef35f) | Numeric escapes in quoted strings | 48 | [6](https://balazsasd01.github.io/portability-receipt/pyparsing.html) |
 | [filelock](https://github.com/tox-dev/filelock/commit/5249496f29f849cf764e0c059da709ffb294a98c) | Conflicting intervals on a shared lock | 4 | [4](https://balazsasd01.github.io/portability-receipt/filelock.html) |
+| [more-itertools](https://github.com/more-itertools/more-itertools/commit/c629214760c78c0a2235e896d335cccfb3a64466) | Numeric ranges above sys.maxsize | 2 | [2](https://balazsasd01.github.io/portability-receipt/more-itertools.html) |
+| [click](https://github.com/pallets/click/commit/c53d3732b98c764932e146c007146ad402acb229) | Empty environment variable names | 163 | [9](https://balazsasd01.github.io/portability-receipt/click.html) |
+| [attrs](https://github.com/python-attrs/attrs/commit/c9efbf15a44d364989286658100390849db5aa72) | Missing exports in star imports | 12 | [1](https://balazsasd01.github.io/portability-receipt/attrs.html) |
 
 ## Selection and limits
 

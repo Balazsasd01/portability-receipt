@@ -82,6 +82,8 @@ Both searches assume one transition along the first-parent chain. Each probe che
 
 ## Arrow
 
+For the complete suite see the [February replay](arrow-full.json), [workflow](../../.github/workflows/arrow.yml) and [clock settings](../../docs/release-0.10.md).
+
 [The saved comparison](arrow.json) records an inconclusive run. At [05cd9b4](https://github.com/arrow-py/arrow/commit/05cd9b47d0db1c22b44cb739832f1b9701855313) both selected tests passed in a direct Windows run, but pytest measured 41.58% coverage against a 99% threshold. The guard reports a failed session without inferring which policy caused it. No test IDs from this run count toward the upstream fix totals.
 
 With the Arrow repository cloned at ../arrow and the [benchmark dependencies](../fixes/requirements.txt) installed, use these commands from this repository. Expect guard exit 3.

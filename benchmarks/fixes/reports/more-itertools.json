@@ -1,0 +1,46 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "08dca284ba5446a026afdc34067b658f9da989eb",
+  "head": "c629214760c78c0a2235e896d335cccfb3a64466",
+  "suite": "c629214760c78c0a2235e896d335cccfb3a64466",
+  "directory": "tests",
+  "pattern": "test_more.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_more.py::NumericRangeTests::test_eq_above_maxsize",
+      "base": "fail:OverflowError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_more.py::NumericRangeTests::test_hash_above_maxsize",
+      "base": "fail:OverflowError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    }
+  ],
+  "native_tests": {
+    "tests/test_more.py::NumericRangeTests::test_eq_above_maxsize": "pass",
+    "tests/test_more.py::NumericRangeTests::test_hash_above_maxsize": "pass"
+  },
+  "pytest_plugins": [],
+  "require_fix": true,
+  "pytest_k": "above_maxsize",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

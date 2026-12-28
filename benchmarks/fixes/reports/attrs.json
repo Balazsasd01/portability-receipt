@@ -1,0 +1,126 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "f5e1e68893daa4186f2a099979c23527347f6998",
+  "head": "c9efbf15a44d364989286658100390849db5aa72",
+  "suite": "c9efbf15a44d364989286658100390849db5aa72",
+  "directory": "tests",
+  "pattern": "test_packaging.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_packaging.py::test_import_star[attr-.converters]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attr-.exceptions]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attr-.filters]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attr-.setters]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attr-.validators]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attr-root]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attrs-.converters]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attrs-.exceptions]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attrs-.filters]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attrs-.setters]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attrs-.validators]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_packaging.py::test_import_star[attrs-root]",
+      "base": "fail:AttributeError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    }
+  ],
+  "native_tests": {
+    "tests/test_packaging.py::test_import_star[attr-root]": "pass",
+    "tests/test_packaging.py::test_import_star[attr-.converters]": "pass",
+    "tests/test_packaging.py::test_import_star[attr-.exceptions]": "pass",
+    "tests/test_packaging.py::test_import_star[attr-.filters]": "pass",
+    "tests/test_packaging.py::test_import_star[attr-.setters]": "pass",
+    "tests/test_packaging.py::test_import_star[attr-.validators]": "pass",
+    "tests/test_packaging.py::test_import_star[attrs-root]": "pass",
+    "tests/test_packaging.py::test_import_star[attrs-.converters]": "pass",
+    "tests/test_packaging.py::test_import_star[attrs-.exceptions]": "pass",
+    "tests/test_packaging.py::test_import_star[attrs-.filters]": "pass",
+    "tests/test_packaging.py::test_import_star[attrs-.setters]": "pass",
+    "tests/test_packaging.py::test_import_star[attrs-.validators]": "pass"
+  },
+  "pytest_plugins": [],
+  "require_fix": true,
+  "pytest_k": "test_import_star",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

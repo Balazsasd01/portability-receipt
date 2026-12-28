@@ -1,0 +1,1334 @@
+{
+  "schema": "receipt-suite/v1",
+  "runner": "pytest",
+  "base": "bb695aaecdef95832d167fc1d508921745aa824e",
+  "head": "c53d3732b98c764932e146c007146ad402acb229",
+  "suite": "c53d3732b98c764932e146c007146ad402acb229",
+  "directory": "tests",
+  "pattern": "test_options.py",
+  "trials": 2,
+  "status": {
+    "base": "stable",
+    "head": "stable",
+    "native": "stable"
+  },
+  "verdict": "passed",
+  "rows": [
+    {
+      "test": "tests/test_options.py::test_bool_flag_group_competition_with_envvar[0-args1-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_bool_flag_group_competition_with_envvar[0-args2-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_bool_flag_group_competition_with_envvar[1-args0-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_bool_flag_group_competition_with_envvar[1-args3-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[ 1 2 ]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values['None']",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[0.0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[00]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[01]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[1.1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[10]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[11]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[9.3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[A B]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[a;n]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[fa lse]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[i/o]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[randomstring]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[tr ue]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_envvar_bad_values[x:y]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[    SHOUT-False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[    SHOUT-True-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[  SHOUT  -False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[  SHOUT  -True-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[NOSHOUT-False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[NOSHOUT-True-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[NO_SHOUT-False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[NO_SHOUT-True-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[RANDOM-True-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SH    OUT-False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SH    OUT-True-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT    -False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT    -True-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-       -False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-    true-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-   false-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-  T  -True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-  false -False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-  true  -True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT- -False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT--False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-0-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-1-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-FALSE-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-FaLsE-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-None-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-T-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-TRUE-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-TruE-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-True-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-f-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-falsE-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-false   -False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-false-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-n-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-no-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-off-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-on-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-t-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-truE-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-true    -True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-true-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-y-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_boolean_flag_envvar[SHOUT-yes-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_empty_envvar[AUTO_MYPATH]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_empty_envvar[MYPATH]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_container_type",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[ 1 2 - 1 2 - 1 2 ]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[ bar - bar - bar ]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[ bar --None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[ bar -BAR-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[ bar -None-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[ bar -bar-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[42--None0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[42--None1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[42-42-42]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[42-42-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[42-None-None0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[42-None-None1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[42-foo-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[9.3-9.3-9.3]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[A B-A B-A B]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[BAR--None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[BAR-BAR-BAR]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[BAR-None-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[BAR-bar-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[False--None0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[False--None1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[False-False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[False-None-None0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[False-None-None1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[None--None0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[None--None1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[None-None-None0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[None-None-None1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[None-None-None2]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[None-foo-None0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[None-foo-None1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[True--None0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[True--None1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[True-None-None0]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[True-None-None1]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[True-True-True]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[a;n-a;n-a;n]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-  FALSE  -False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-  TRUE  -bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar- bar -None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar--None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-0-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-1-bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-BAR-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-False-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-None-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-True-bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-bar random-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-bar-bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-f-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-faLse-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-false-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-n-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-no-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-off-False]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-on-bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-random bar-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-random-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-t-bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-trUe-bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-true-bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-y-bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[bar-yes-bar]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[false--None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[false-None-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[false-false-false]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[i/o-i/o-i/o]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[true--None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[true-None-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[true-true-true]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_envvar_string_flag_value[x:y-x:y-x:y]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[auto-envvar-prefix-beats-default]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[auto-envvar-prefix-loses-to-cmdline]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[real-default-map-beats-explicit-default]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[unset-default-map-falls-through-to-explicit-default]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_missing_envvar",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_missing_envvar_sequence[-'--units']",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_options.py::test_missing_envvar_sequence[UNITS-'--units' (env var: 'UNITS')]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_options.py::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_options.py::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_options.py::test_missing_envvar_sequence[envvar4-'--units']",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_options.py::test_multiple_envvar",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_nargs_envvar",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_show_envvar",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_show_envvar_auto_prefix",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_show_envvar_auto_prefix_dash_in_command",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_show_envvar_empty[None-  --units TEXT\\n-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_show_envvar_empty[None-  --units TEXT\\n-]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_options.py::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-None]",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    },
+    {
+      "test": "tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]",
+      "base": "fail:AssertionError",
+      "head": "pass",
+      "native": "pass",
+      "change": "fixed"
+    },
+    {
+      "test": "tests/test_options.py::test_toupper_envvar_prefix",
+      "base": "pass",
+      "head": "pass",
+      "native": "pass",
+      "change": "unchanged"
+    }
+  ],
+  "native_tests": {
+    "tests/test_options.py::test_empty_envvar[MYPATH]": "pass",
+    "tests/test_options.py::test_empty_envvar[AUTO_MYPATH]": "pass",
+    "tests/test_options.py::test_multiple_envvar": "pass",
+    "tests/test_options.py::test_envvar_container_type": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-true-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-false-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-True-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-False-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-TRUE-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-FALSE-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-TruE-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-truE-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-FaLsE-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-falsE-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-true    -True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-  true  -True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-    true-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-false   -False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-  false -False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-   false-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-1-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-0-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-t-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-T-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-  T  -True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-f-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-y-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-n-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-yes-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-no-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-on-True]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-off-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-None-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT--False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT- -False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT-       -False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT    -True-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SHOUT    -False-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[  SHOUT  -True-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[  SHOUT  -False-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[    SHOUT-True-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[    SHOUT-False-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SH    OUT-True-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[SH    OUT-False-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[RANDOM-True-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[NO_SHOUT-True-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[NO_SHOUT-False-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[NOSHOUT-True-False]": "pass",
+    "tests/test_options.py::test_boolean_flag_envvar[NOSHOUT-False-False]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[tr ue]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[fa lse]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[10]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[01]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[00]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[11]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[0.0]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[1.1]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[randomstring]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[None]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values['None']": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[A B]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[ 1 2 ]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[9.3]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[a;n]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[x:y]": "pass",
+    "tests/test_options.py::test_boolean_envvar_bad_values[i/o]": "pass",
+    "tests/test_options.py::test_toupper_envvar_prefix": "pass",
+    "tests/test_options.py::test_nargs_envvar": "pass",
+    "tests/test_options.py::test_show_envvar": "pass",
+    "tests/test_options.py::test_show_envvar_auto_prefix": "pass",
+    "tests/test_options.py::test_show_envvar_auto_prefix_dash_in_command": "pass",
+    "tests/test_options.py::test_show_envvar_empty[None-  --units TEXT\\n-None]": "pass",
+    "tests/test_options.py::test_show_envvar_empty[None-  --units TEXT\\n-envvar1]": "pass",
+    "tests/test_options.py::test_show_envvar_empty[None-  --units TEXT\\n-]": "pass",
+    "tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-None]": "pass",
+    "tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-envvar1]": "pass",
+    "tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\\n-]": "pass",
+    "tests/test_options.py::test_missing_envvar": "pass",
+    "tests/test_options.py::test_missing_envvar_sequence[UNITS-'--units' (env var: 'UNITS')]": "pass",
+    "tests/test_options.py::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]": "pass",
+    "tests/test_options.py::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]": "pass",
+    "tests/test_options.py::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]": "pass",
+    "tests/test_options.py::test_missing_envvar_sequence[envvar4-'--units']": "pass",
+    "tests/test_options.py::test_missing_envvar_sequence[-'--units']": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-bar-bar]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[BAR-BAR-BAR]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[ bar - bar - bar ]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[42-42-42]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[None-None-None0]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[True-True-True]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[False-False-False]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[true-true-true]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[false-false-false]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[A B-A B-A B]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[ 1 2 - 1 2 - 1 2 ]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[9.3-9.3-9.3]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[a;n-a;n-a;n]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[x:y-x:y-x:y]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[i/o-i/o-i/o]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar--None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-None-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[BAR--None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[BAR-None-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[ bar --None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[ bar -None-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[42--None0]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[42-None-None0]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[42--None1]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[42-None-None1]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[None--None0]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[None-None-None1]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[None--None1]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[None-None-None2]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[True--None0]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[True-None-None0]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[True--None1]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[True-None-None1]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[true--None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[true-None-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[False--None0]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[False-None-None0]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[False--None1]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[False-None-None1]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[false--None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[false-None-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-True-bar]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-true-bar]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-trUe-bar]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-  TRUE  -bar]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-1-bar]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-yes-bar]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-on-bar]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-t-bar]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-y-bar]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-False-False]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-false-False]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-faLse-False]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-  FALSE  -False]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-0-False]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-no-False]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-off-False]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-f-False]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-n-False]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar- bar -None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-BAR-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-random-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-bar random-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[bar-random bar-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[BAR-bar-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[ bar -bar-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[ bar -BAR-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[42-42-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[42-foo-None]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[None-foo-None0]": "pass",
+    "tests/test_options.py::test_envvar_string_flag_value[None-foo-None1]": "pass",
+    "tests/test_options.py::test_bool_flag_group_competition_with_envvar[1-args0-True]": "pass",
+    "tests/test_options.py::test_bool_flag_group_competition_with_envvar[0-args1-False]": "pass",
+    "tests/test_options.py::test_bool_flag_group_competition_with_envvar[0-args2-True]": "pass",
+    "tests/test_options.py::test_bool_flag_group_competition_with_envvar[1-args3-False]": "pass",
+    "tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[auto-envvar-prefix-beats-default]": "pass",
+    "tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[auto-envvar-prefix-loses-to-cmdline]": "pass",
+    "tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[unset-default-map-falls-through-to-explicit-default]": "pass",
+    "tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[real-default-map-beats-explicit-default]": "pass"
+  },
+  "pytest_plugins": [],
+  "require_fix": true,
+  "pytest_k": "envvar",
+  "fail_on_skip": true,
+  "skipped": {
+    "base": 0,
+    "head": 0,
+    "native": 0
+  },
+  "tests": {}
+}

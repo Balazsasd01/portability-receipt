@@ -34,6 +34,9 @@ source = Path("docs/0.3/slugify.json")
 publish(json.loads(source.read_bytes()), out / "comparison.html", None)
 (out / "comparison.json").write_bytes(source.read_bytes())
 titles = {
+    "more-itertools": "Numeric ranges above sys.maxsize",
+    "click": "Empty environment variable names",
+    "attrs": "Missing exports in star imports",
     "jinja": "Integer overflow in the int filter",
     "werkzeug": "Trailing spaces in Bearer headers",
     "flask": "Port parsing for IPv6 addresses",
