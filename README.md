@@ -1,12 +1,18 @@
 # Portability Receipt
 
-[PyPI 0.8.0](https://pypi.org/project/portability-receipt/0.8.0/) | [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) | [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) | [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.8.0)
+[PyPI 0.9.0](https://pypi.org/project/portability-receipt/0.9.0/) | [Documentation](https://github.com/Balazsasd01/portability-receipt/blob/main/docs/0.3/guide.md) | [VS Code](https://github.com/Balazsasd01/portability-receipt/tree/main/vscode) | [Downloads](https://github.com/Balazsasd01/portability-receipt/releases/tag/v0.9.0)
 
 Run the same command under small environment changes, inspect a failing Python frame, then test a proposed fix in a disposable copy. The original checkout stays untouched by the harness. Python 3.10+ and Git are required. The core runner has no third-party runtime dependencies.
 
 [Open the live demo](https://balazsasd01.github.io/portability-receipt/) or [add the GitHub Action](docs/action.md).
 
-[What's new in 0.8.0](docs/release-0.8.md) | [Reproduce the two Humanize fixes](benchmarks/diagnostics/README.md#humanize)
+Open a saved comparison, environment check or dependency matrix offline with the current Revision Lens layout. The command creates a new file and leaves existing files untouched.
+
+```sh
+receipt-tools render saved.json --output review.html
+```
+
+[What's new in 0.9.0](docs/release-0.9.md) | [Reproduce the two Humanize fixes](benchmarks/diagnostics/README.md#humanize)
 
 [0.4.0 release notes](docs/release-0.4.md) include [upstream validation on twelve projects](benchmarks/README.md).
 
@@ -16,9 +22,9 @@ Run `receipt-project impact --base HEAD~1 --ref HEAD` to see import chains in bo
 
 ## Did the change fix the bug?
 
-[See eight wcwidth cases](https://balazsasd01.github.io/portability-receipt/wcwidth.html) where control characters affected how flag emoji were split. Across twelve pinned projects, 35 of 560 selected tests failed on the parent commit and passed after the fix. The other 525 passed on both revisions.
+[See eight wcwidth cases](https://balazsasd01.github.io/portability-receipt/wcwidth.html) where control characters affected how flag emoji were split. Across seventeen pinned projects, 50 of 718 selected tests failed on the parent commit and passed after the fix. The other 668 passed on both revisions.
 
-Add `--require-fix` when you expect a test to fail on the older code and pass on the newer code. If all selected tests already passed before the change, the guard requests review (exit 4). [Run twelve real examples](benchmarks/fixes/README.md) or inspect the [Flask IPv6 report](https://balazsasd01.github.io/portability-receipt/flask.html).
+Add `--require-fix` when you expect a test to fail on the older code and pass on the newer code. If all selected tests already passed before the change, the guard requests review (exit 4). [Run seventeen real examples](benchmarks/fixes/README.md) or inspect the [Flask IPv6 report](https://balazsasd01.github.io/portability-receipt/flask.html).
 
 ## Can this environment replay a run?
 

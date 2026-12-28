@@ -12,9 +12,9 @@ steps:
   - uses: actions/setup-python@v7
     with:
       python-version: '3.12'
-  - run: python -m pip install "portability-receipt[pytest]==0.8.0"
+  - run: python -m pip install "portability-receipt[pytest]==0.9.0"
   # Install your project's test dependencies here.
-  - uses: Balazsasd01/portability-receipt@v0.8.0
+  - uses: Balazsasd01/portability-receipt@v0.9.0
     with:
       base: HEAD~1
       tests: tests
