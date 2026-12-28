@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "portability-receipt"
-version = "0.9.0"
+version = "0.10.0"
 description = "Find environment-sensitive failures in committed Git projects with a differential smoke-test matrix."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -25,6 +25,7 @@ where = ["src"]
 
 [project.optional-dependencies]
 pytest = ["pytest>=8"]
+clock = ["pytest>=8", "time-machine>=2.16"]
 gettext = ["polib>=1.2,<2"]
 metrics = ["psutil>=5.9"]
 mcp = ["mcp>=1.12,<2"]

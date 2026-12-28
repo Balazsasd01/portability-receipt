@@ -91,6 +91,41 @@ class FrozenTests(unittest.TestCase):
         self.assertEqual(result["rows"], [])
 
     @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest extra")
+    def test_invalid_start(self):
+        p = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "portability_receipt.guard",
+                "--base",
+                self.base,
+                "--pytest",
+                "tests",
+                "--pytest-start",
+                "2025-02-29T12:00:00Z",
+            ],
+            check=False,
+            capture_output=True,
+        )
+        self.assertEqual(p.returncode, 2)
+        self.assertIn(b"--pytest-start expects", p.stderr)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("time_machine"), "requires clock extra"
+    )
+    def test_trial_start(self):
+        check = "self.assertTrue(1739534400 <= __import__('time').time() < 1739534460)"
+        self.base = self.commit(1, check)
+        self.commit(2, check)
+        start = "2025-02-14T12:00:00Z"
+        data = self.guard(
+            0, "--pytest-start", start, "--pytest-k", "delivery", runner="--pytest"
+        )
+        self.assertEqual(data["pytest_start"], start)
+        self.assertEqual(data["rows"][0]["base"], "pass")
+        self.assertEqual(data["rows"][0]["head"], "pass")
+
+    @unittest.skipUnless(importlib.util.find_spec("pytest"), "requires pytest extra")
     def test_pytest_parameters(self):
         test = self.root / "tests" / "test_price.py"
         test.write_text(

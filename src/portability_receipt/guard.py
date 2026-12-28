@@ -387,6 +387,11 @@ def main():
         help="With --pytest-no-autoload, explicitly load a trusted plugin module (repeatable)",
     )
     parser.add_argument(
+        "--pytest-start",
+        metavar="UTC",
+        help="Start each pytest trial at YYYY-MM-DDTHH:MM:SSZ with a ticking clock (clock extra)",
+    )
+    parser.add_argument(
         "--pytest-k",
         metavar="EXPR",
         help="Apply the same pytest -k expression to all runs",
@@ -448,6 +453,17 @@ def main():
         )
     ):
         parser.error("--pytest-plugin requires --pytest-no-autoload and a module name")
+    if args.pytest_start is not None:
+        from datetime import datetime
+
+        if not args.pytest:
+            parser.error("--pytest-start requires --pytest")
+        try:
+            stamp = datetime.strptime(args.pytest_start, "%Y-%m-%dT%H:%M:%SZ")
+            if stamp.strftime("%Y-%m-%dT%H:%M:%SZ") != args.pytest_start:
+                raise ValueError
+        except ValueError:
+            parser.error("--pytest-start expects UTC in YYYY-MM-DDTHH:MM:SSZ format")
     if args.pytest_k is not None and (not args.pytest or not args.pytest_k.strip()):
         parser.error("--pytest-k requires --pytest and a nonempty expression")
     if args.pure_python_flag is not None and not re.fullmatch(
@@ -462,6 +478,8 @@ def main():
     if args.pytest:
         import importlib.util
 
+        if args.pytest_start and importlib.util.find_spec("time_machine") is None:
+            parser.error("Install portability-receipt[clock] in the runner environment")
         if importlib.util.find_spec("pytest") is None:
             parser.error(
                 "Install portability-receipt[pytest] in the runner environment"

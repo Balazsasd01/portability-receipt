@@ -76,6 +76,17 @@ class Outcomes:
 
 
 if __name__ == "__main__":
+    # This interpreter runs one trial. Leave the parent clock and timezone alone.
+    start = os.environ.pop("RECEIPT_PYTEST_START", None)
+    if start:
+        from datetime import datetime, timezone
+
+        import time_machine
+
+        instant = datetime.strptime(start, "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=timezone.utc
+        )
+        time_machine.travel(instant.timestamp(), tick=True).start()
     root = Path.cwd()
     sys.path[:0] = [str(root / "src"), str(root)]
     os.environ["PYTHONPATH"] = os.pathsep.join(sys.path[:2])

@@ -199,6 +199,8 @@ def compare(args, base, head, locate):
         test_env = {}
         if args.pure_python_flag:
             test_env[args.pure_python_flag] = "1"
+        if args.pytest_start:
+            test_env["RECEIPT_PYTEST_START"] = args.pytest_start
         if args.pytest_no_autoload:
             test_env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
             if args.pytest_plugin:
@@ -337,6 +339,8 @@ def compare(args, base, head, locate):
                 r["change"] == "fixed" for r in rows
             ):
                 result["verdict"] = "review"
+        if args.pytest_start:
+            result["pytest_start"] = args.pytest_start
         if args.pytest_k:
             result["pytest_k"] = args.pytest_k
         if args.exclude_dir:
@@ -474,7 +478,7 @@ def publish(result, html, summary):
             )
         if result.get("copy_file_links"):
             lines.append("Internal file links were read as independent copies.")
-        for key in ("pytest_k", "exclude_dir", "pure_python_flag"):
+        for key in ("pytest_k", "pytest_start", "exclude_dir", "pure_python_flag"):
             if key in result:
                 lines.append(f"{key}: {safe_cell(result[key])}")
         if "skipped" in result:

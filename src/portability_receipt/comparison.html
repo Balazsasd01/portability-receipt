@@ -120,6 +120,7 @@ if(data.require_fix && data.verdict==='review' && !data.rows.some(row=>row.chang
  byId('title').textContent='No fix demonstrated';
  byId('info').textContent+=' This run requires at least one test to fail on base and pass on head.';
 }
+if(data.pytest_start)byId('info').textContent+=' Clock starts at '+data.pytest_start+' per trial.';
 if(data.pytest_k)byId('info').textContent+=' Pytest selection: '+data.pytest_k+'.';
 if(Array.isArray(data.pytest_plugins)){
  byId('details').textContent+='\nPlugin autoload disabled. Explicit modules: '+(data.pytest_plugins.join(', ')||'none');
